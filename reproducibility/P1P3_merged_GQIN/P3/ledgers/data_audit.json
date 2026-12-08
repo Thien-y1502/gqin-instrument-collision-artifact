@@ -1,0 +1,56 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "datasets": [
+  {
+   "id": "D1",
+   "name": "Gauge-randomised dissipative spin rings",
+   "version": "data.npz sha256 3aeecf263599d6f1dae44ba5fb70a63105be32199f14fc7608d8ff0256bdaf22",
+   "source": "this study (QuTiP mesolve/expm)",
+   "license": "generated",
+   "population_or_system": "N=6 rings with random SO(3) link rotations, fields, damping axes",
+   "observation_unit": "trajectory of local marginals",
+   "independent_statistical_unit": "system",
+   "target_definition": "single-site Bloch vectors at 40 steps",
+   "time_range": "40 steps",
+   "preprocessing_fit_scope": "none",
+   "split": {
+    "policy": "160/40/80 systems + gauge-randomised test copies + flux sweep",
+    "entity_grouping": "system",
+    "temporal_ordering": "full rollout from t=0",
+    "split_hash": "3aeecf263599d6f1",
+    "test_locked": true
+   },
+   "counts": {
+    "total": 280,
+    "train": 160,
+    "validation": 40,
+    "test": 80,
+    "positive_by_split": {}
+   },
+   "leakage_audit": {
+    "train_test_overlap": "CHECKED_NONE",
+    "duplicate_near_duplicate": "NOT_APPLICABLE",
+    "entity_identity_overlap": "CHECKED_NONE",
+    "future_information": "CHECKED_NONE",
+    "target_derived_features": "CHECKED_NONE",
+    "global_preprocessing_fit": "CHECKED_NONE",
+    "selection_on_test": "CHECKED_NONE",
+    "other": [
+     "gauge-randomised copies are transformations of test systems only"
+    ]
+   },
+   "missingness": "none",
+   "known_biases": [
+    "mean-field closure"
+   ],
+   "expected_shift": [
+    "gauge randomisation",
+    "flux"
+   ],
+   "exclusions": [
+    "none"
+   ],
+   "provenance_verified": true
+  }
+ ]
+}

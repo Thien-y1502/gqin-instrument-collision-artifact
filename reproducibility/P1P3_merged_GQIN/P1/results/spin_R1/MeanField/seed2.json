@@ -1,0 +1,16 @@
+{
+ "dataset": "spin_R1",
+ "model": "MeanField",
+ "seed": 2,
+ "lr": 0.001,
+ "steps": 1500,
+ "n_params": 1,
+ "device": "cpu",
+ "scientific_hash": "1a065ac4f96dd25b",
+ "resumed_from_step": 0,
+ "val_td": 0.3174486756324768,
+ "train_time_s": 0.00010251998901367188,
+ "hist": [],
+ "test_rollout_time_s": 1.704352855682373,
+ "test_N8_rollout_time_s": 1.7484731674194336
+}

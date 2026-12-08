@@ -1,0 +1,7 @@
+layer,block,role,equation
+1_physical_input,"Spin Ring G=(V,E)",Local density field rho_i and neighbor states rho_j,"eq:bloch, eq:marginal"
+1_information_boundary,Omitted Correlations,Global 2^N state rho and bipartite chi_ij hidden at inference,eq:marginal
+2_instrument,Quantum Instrument {I_ij},"CP branching sum_{j,r} K^dag K = I_2; Born weights a_ij",eq:instrument
+2_collision,Self & 2-Qubit Collisions,CPTP maps Psi_ii and Psi_ij via Stiefel-QR isometries,"eq:collision, eq:qin"
+3_output,Positive Marginal Output,"Sum of CP branches yields rho_i^+ >= 0, Tr rho_i^+ = 1",prop:valid
+4_gauge_band,Canonical Frame & Transport,"F_i in SO(3), R_tilde_ij = F_i^T R_ij F_j, return F_i","eq:frame, eq:transport, thm:equiv"

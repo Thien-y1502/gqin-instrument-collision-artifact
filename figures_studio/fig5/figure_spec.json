@@ -1,0 +1,11 @@
+{
+  "figure_id": "fig5",
+  "title": "Heterogeneous Spin Rings Under Local Gauge Transformations",
+  "palette": "Okabe-Ito",
+  "source_sha256": "e0705e67f08f3260f5fa71e5fd2766d78133450d39ca549ba488e45f5a809efd",
+  "upstream_sources": {
+    "P3/results/run/stats_paired.csv": "ee0695c49419027700123afffd10b1838c3961ce79526f3b91c394882734f5d5",
+    "P3/results/run/posthoc_aug_stats.csv": "7741aa269679b90c96b6b6003d3afd127edb6cf147c16d5c0406f26d168e9b77",
+    "P3/results/confirm/confirm_stats.csv": "5c13b1e6e4431dbb229e5d174af922946cd3f887058b0fd90d51b1a4fbf601b0"
+  }
+}

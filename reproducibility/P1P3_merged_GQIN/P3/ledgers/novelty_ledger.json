@@ -1,0 +1,66 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+ "candidate_contribution": "Gauge-covariant CPTP message passing on density-matrix fields (transport + canonical-frame Born instrument + canonical-frame CPTP collision channel) that is exactly equivariant under local SU(2) frames and valid for every input; a structural lemma (derived with standard covariant-channel theory) that data-free SU(2)-covariant collision channels form a 3-dimensional convex set and cannot encode directional physics; empirical evidence on open spin dynamics with spin-orbit/DM links (gauge-randomised tests, flux separation).",
+ "technical_obstruction": "Gauge-equivariant networks for lattice systems use unconstrained matrix features (no positivity, no trace, no open dynamics); generic CPTP surrogates are not equivariant under local frames; data-free covariance collapses expressivity (lemma).",
+ "new_technical_object": "Layer rho_i' = sum_j a_ij F_i Psi_0((F_i^dag (x) F_i^dag)(rho_hat_{i|j} (x) U_ij rho_j U_ij^dag)(F_i (x) F_i)) F_i^dag with transports U_ij and canonical frames F_i from covariant local data.",
+ "mechanism": "Transport and frame factors cancel under local gauge transformations; CPTP preserved by unitary conjugation and convex mixing; directional dependence enters only through covariant data.",
+ "algorithmic_consequence": "Exact equivariance for any learned Psi_0 at no extra cost beyond 2x2 frame rotations; flux (holonomy) information is available through transports.",
+ "gap_types": [
+  "representation_gap",
+  "theory_guarantee_gap",
+  "transfer_generalization_gap"
+ ],
+ "closest_work_ids": [
+  "Rayat2026",
+  "Favoni2022",
+  "Nguyen2024EQNN",
+  "Rudnicki2026",
+  "AlNuwairan2013",
+  "Kaba2023canon"
+ ],
+ "collision_searches": [
+  {
+   "type": "exact",
+   "query": "gauge equivariant CPTP message passing density matrix open spin dynamics",
+   "outcome": "NO_MATERIAL_EQUIVALENT_FOUND"
+  },
+  {
+   "type": "mathematical_equivalence",
+   "query": "SU(2) covariant quantum channels characterisation Choi commutant",
+   "outcome": "COLLISION_LEMMA_LEVEL_CREDITED (Rudnicki 2026; Al Nuwairan 2013; irreducible case 2105.00709)"
+  },
+  {
+   "type": "mechanism",
+   "query": "gauge-equivariant graph neural network lattice gauge theory matrix features",
+   "outcome": "PARTIAL_COLLISION_RAYAT2026_NO_STATES_NO_CPTP"
+  },
+  {
+   "type": "mechanism",
+   "query": "canonicalization frame averaging equivariance",
+   "outcome": "TECHNIQUE_PRIOR_CREDITED"
+  },
+  {
+   "type": "adjacent_field",
+   "query": "equivariant quantum neural networks SU(2) Schur-Weyl",
+   "outcome": "QUANTUM_CIRCUIT_SETTING_DIFFERENT_OBJECT"
+  },
+  {
+   "type": "physics",
+   "query": "Dzyaloshinskii-Moriya gauged away twisted XXZ",
+   "outcome": "PHYSICS_FOUNDATION_CREDITED"
+  }
+ ],
+ "reviewer2_attack": [
+  "Covariant channels are fully characterised already.",
+  "This is Rayat et al. with a positivity layer.",
+  "Canonicalisation is a known equivariance trick.",
+  "Six-qubit rings are small."
+ ],
+ "surviving_differentiator": "Prior gauge-equivariant networks act on unconstrained matrices of classical lattice data; prior covariant-channel theory characterises channels but does not build learned message passing. The proposed layer acts on density-matrix fields, is CPTP and exactly gauge-equivariant, and is evaluated on open quantum spin dynamics where gauge-invariant flux changes the dynamics.",
+ "documented_search_boundary": "paper3_gqin/notes/01_direction_novelty_theory.md and this ledger; full text read: Rayat 2026, Al Nuwairan 2013 (intro and theorems); abstracts: Rudnicki 2026 (MDPI blocked), Nguyen 2024, Favoni 2022.",
+ "unresolved_collision_risks": [
+  "Rudnicki et al. 2026 full text not accessible; may already cover reducible inputs (would make the lemma a direct corollary)."
+ ],
+ "decision": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY"
+}

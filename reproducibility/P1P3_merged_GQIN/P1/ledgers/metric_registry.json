@@ -1,0 +1,47 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "metrics": [
+  {
+   "metric_id": "extrap_trace_distance",
+   "formula": "mean over sites and k in (K_train, K] of (1/2)|r_hat - r|",
+   "population": "test trajectories",
+   "conditioning": "model, dataset",
+   "numerator": "none",
+   "denominator": "none",
+   "unit": "trace distance",
+   "orientation": "minimize",
+   "independent_unit": "trajectory",
+   "aggregation": "seed mean +- t-CI; paired bootstrap",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/analysis/summary.json"
+  },
+  {
+   "metric_id": "invalid_fraction",
+   "formula": "fraction of predicted states with |r| > 1 + 1e-6",
+   "population": "test predictions",
+   "conditioning": "model",
+   "numerator": "invalid",
+   "denominator": "predictions",
+   "unit": "fraction",
+   "orientation": "minimize",
+   "independent_unit": "trajectory",
+   "aggregation": "seed mean",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/analysis/summary.json"
+  },
+  {
+   "metric_id": "certificate_violation",
+   "formula": "1[e_T > B_T + 1e-5]",
+   "population": "QIN family test trajectories",
+   "conditioning": "model",
+   "numerator": "violations",
+   "denominator": "trajectory-steps",
+   "unit": "fraction",
+   "orientation": "minimize",
+   "independent_unit": "trajectory",
+   "aggregation": "fraction",
+   "undefined_policy": "NOT_APPLICABLE",
+   "data_source": "results/analysis/certificates.json"
+  }
+ ]
+}

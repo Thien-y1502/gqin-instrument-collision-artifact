@@ -1,0 +1,260 @@
+{
+ "experiment_id": "QIN-P3-v2",
+ "scientific_version": "2",
+ "frozen_before_final_test": true,
+ "freeze_timestamp": "2026-10-25 (v2 amendment before any data generation; see iteration_log AM1)",
+ "research_questions": [
+  {
+   "id": "RQ1",
+   "question": "Is GQIN exactly gauge-equivariant and CPTP-valid on held-out and gauge-randomised systems?",
+   "claim_ids": [
+    "C1"
+   ],
+   "supporting_result": "equivariance error <= 1e-5, invalid fraction 0",
+   "falsifier": "any violation"
+  },
+  {
+   "id": "RQ2",
+   "question": "Under random gauge transformations of test systems, does GQIN keep its error while non-equivariant baselines degrade?",
+   "claim_ids": [
+    "C2"
+   ],
+   "supporting_result": "paired error difference gauge-randomised minus original ~0 for GQIN, >0 for baselines (Holm)",
+   "falsifier": "baselines do not degrade (then no orbit-generalisation claim)"
+  },
+  {
+   "id": "RQ3",
+   "question": "Does transport matter: on the flux-sweep set, does GQIN resolve flux-dependent dynamics while the transport-free ablation cannot?",
+   "claim_ids": [
+    "C3"
+   ],
+   "supporting_result": "transport-free error grows with flux, GQIN does not",
+   "falsifier": "no difference"
+  },
+  {
+   "id": "RQ4",
+   "question": "Is in-distribution accuracy competitive with a gauge-covariant unconstrained matrix GNN and an unconstrained MPNN?",
+   "claim_ids": [
+    "C4"
+   ],
+   "supporting_result": "paired bootstrap; parity reported as parity",
+   "falsifier": "baselines significantly better (reported)"
+  },
+  {
+   "id": "RQ5",
+   "question": "Does the learned GQIN improve over the mean-field Lindblad integrator, which uses the same inputs plus the known functional form of the Hamiltonian and dissipators?",
+   "claim_ids": [
+    "C5"
+   ],
+   "supporting_result": "paired bootstrap ID, gauge-randomised and N=8",
+   "falsifier": "mean-field at parity or better (reported as negative result)"
+  }
+ ],
+ "datasets": [
+  {
+   "name": "Gauge-randomised dissipative spin rings (exact Lindblad, QuTiP)",
+   "version": "generated",
+   "provenance": "this study",
+   "license": "released with code",
+   "population_or_system": "N=6 rings in one gauge family for training (damping axes within 20 deg of +z, fields within 20 deg of +x with |h| in [0.5,1.5], links Rz(phi) with phi in [-pi/2,pi/2] times a random tilt <= 0.2 rad, J in [0.5,1.5], gamma in [0.05,0.3]); 4 Haar-random pure product initial states per system; dt = 0.25, 40 steps",
+   "statistical_unit": "system (independent random draw)",
+   "split_policy": "160 train / 40 val / 80 test systems; test also under one Haar-random local gauge per site; flux sweep: 10 base systems x flux {0, pi/4, pi/2, 3pi/4, pi} (uniform Rz twist); size transfer: 10 N=8 systems x 2 states (exploratory)",
+   "split_hash": "computed at generation",
+   "leakage_checks": [
+    "disjoint system seeds",
+    "gauge-randomised copies only in test"
+   ],
+   "known_biases": [
+    "mean-field closure",
+    "N=6 only"
+   ]
+  }
+ ],
+ "method": {
+  "name": "GQIN",
+  "scientific_identity": "code hash at run",
+  "config": {
+   "depth": 2,
+   "steps": 600,
+   "seeds": 3,
+   "kraus_rank": 4,
+   "lr_pilot": [
+    0.001,
+    0.003
+   ],
+   "pilot_steps": 200,
+   "loss": "Bloch MSE over 40-step rollout",
+   "equivariance_eval_precision": "complex128"
+  },
+  "information_access": "local marginals, link rotations, fields, axes"
+ },
+ "baselines": [
+  {
+   "name": "GQIN without transport",
+   "role": "ablation",
+   "source": "this study",
+   "tuning_budget": "shared LR pilot",
+   "compute_budget": "same",
+   "information_access": "same minus transports",
+   "fairness_notes": "isolates transport"
+  },
+  {
+   "name": "Non-equivariant QIN (Paper 1) with link/field features as inputs",
+   "role": "closest",
+   "source": "Paper 1",
+   "tuning_budget": "shared LR pilot",
+   "compute_budget": "same",
+   "information_access": "same",
+   "fairness_notes": "same validity, no equivariance"
+  },
+  {
+   "name": "Gauge-covariant matrix GNN (Rayat-style, no CPTP)",
+   "role": "closest",
+   "source": "Rayat et al. 2026",
+   "tuning_budget": "shared LR pilot",
+   "compute_budget": "same",
+   "information_access": "same",
+   "fairness_notes": "equivariant, not valid"
+  },
+  {
+   "name": "MPNN on Bloch vectors with all inputs",
+   "role": "strong_modern",
+   "source": "standard",
+   "tuning_budget": "shared LR pilot",
+   "compute_budget": "same",
+   "information_access": "same",
+   "fairness_notes": "unconstrained"
+  },
+  {
+   "name": "Mean-field Lindblad integrator (product-state ansatz, RK4)",
+   "role": "simple",
+   "source": "standard physics",
+   "tuning_budget": "none",
+   "compute_budget": "no training",
+   "information_access": "same inputs plus the true functional form of H and dissipators",
+   "fairness_notes": "same-information physics challenger; the learned models share its product-state closure"
+  },
+  {
+   "name": "Exact Lindblad",
+   "role": "oracle",
+   "source": "QuTiP",
+   "tuning_budget": "none",
+   "compute_budget": "exponential in N",
+   "information_access": "full",
+   "fairness_notes": "ground truth"
+  }
+ ],
+ "metrics": {
+  "primary": [
+   "trace_distance_test",
+   "trace_distance_gauge_randomised",
+   "equivariance_error",
+   "invalid_fraction"
+  ],
+  "secondary": [
+   "flux_sweep_error"
+  ],
+  "exploratory": [
+   "trace_distance_N8"
+  ],
+  "direction": {
+   "trace_distance_test": "lower_is_better"
+  }
+ },
+ "statistical_unit": "test system",
+ "replication_plan": {
+  "seeds_or_repetitions": [
+   0,
+   1,
+   2
+  ],
+  "paired_across_methods": true,
+  "justification": "same 80 test systems for all models"
+ },
+ "statistical_plan": {
+  "estimand": "mean paired difference in trajectory trace distance",
+  "uncertainty": "95% bootstrap over systems",
+  "tests": [
+   "bootstrap p"
+  ],
+  "effect_sizes": [
+   "absolute, relative"
+  ],
+  "multiplicity": "Holm within family",
+  "resampling_unit": "system"
+ },
+ "ablations": [
+  {
+   "id": "ABL1",
+   "component": "transport",
+   "control": "GQIN without transport",
+   "mechanism_claim": "C3"
+  }
+ ],
+ "negative_controls": [
+  "non-equivariant QIN under random gauges"
+ ],
+ "robustness": [
+  {
+   "id": "ROB1",
+   "shift_or_perturbation": "random local gauge",
+   "severity_values": [
+    0,
+    1
+   ],
+   "claim_id": "C2"
+  },
+  {
+   "id": "ROB2",
+   "shift_or_perturbation": "flux",
+   "severity_values": [
+    0,
+    0.785,
+    1.571,
+    2.356,
+    3.142
+   ],
+   "claim_id": "C3"
+  },
+  {
+   "id": "ROB3",
+   "shift_or_perturbation": "ring size N=6 -> 8 (exploratory)",
+   "severity_values": [
+    6,
+    8
+   ],
+   "claim_id": "C5"
+  }
+ ],
+ "cost_measurements": [
+  "wall_clock",
+  "parameters"
+ ],
+ "falsifiers": [
+  "equivariance or validity violation"
+ ],
+ "success_failure_rules": [
+  "C1 zero violations",
+  "C2/C3 only with Holm-significant differences",
+  "Budget <= 40 min Colab T4"
+ ],
+ "claim_map": {
+  "C1": [
+   "RQ1"
+  ],
+  "C2": [
+   "RQ2"
+  ],
+  "C3": [
+   "RQ3"
+  ],
+  "C4": [
+   "RQ4"
+  ],
+  "C5": [
+   "RQ5"
+  ]
+ },
+ "test_set_reuse_policy": "no redesign after test without log",
+ "deviations_require_log": true
+}

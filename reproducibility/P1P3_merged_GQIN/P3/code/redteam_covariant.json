@@ -1,0 +1,23 @@
+{
+ "commutant_complex_dim": 5,
+ "hermitian_real_dim": 5,
+ "twirl_residual_to_span": 0.016428316248969753,
+ "covariance_error": 0.004081425894698353,
+ "tp_constraints_rank": 4,
+ "affine_dim_cptp_covariant": 1,
+ "twirled_choi_min_eig": 0.27147124745985024,
+ "PASS": false,
+ "exact_covariance_error": 4.614405714887433e-16,
+ "keepR_in_commutant_resid": 6.211335643870813e-15,
+ "keepS_in_commutant_resid": 7.972732652082714e-15,
+ "twirled_random_as_affine_RS_resid": 1.0406425895303542,
+ "coeffs": [
+  0.12714478717685598,
+  0.3031412421999701
+ ],
+ "cp_interval": [
+  0.0,
+  1.0
+ ],
+ "PASS_exact": false
+}

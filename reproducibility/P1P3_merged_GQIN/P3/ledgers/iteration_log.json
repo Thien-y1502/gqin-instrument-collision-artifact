@@ -1,0 +1,42 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "iterations": [
+  {
+   "id": "AM1",
+   "date": "2026-10-25",
+   "trigger": "Lesson from the Paper 2 forensics: the frozen v1 contract lacked a same-information simple challenger and did not specify the training gauge family.",
+   "evidence_examined": [
+    "contract v1 only; no data or results exist"
+   ],
+   "final_test_examined": false,
+   "diagnosis": "Contract omission before execution.",
+   "change": "v2: add mean-field Lindblad baseline and RQ5; specify one-gauge training family (needed for RQ2 to be a real shift); flux sweep with 5 values and 10 bases; exploratory N=8 size transfer; LR pilot and Kraus rank fixed.",
+   "scientific_justification": "Amendment before any data generation or training; adds a challenger and makes RQ2 testable; cannot be outcome-driven.",
+   "seeds_removed": [],
+   "metrics_removed": [],
+   "previous_test_demoted_to_development": false,
+   "independent_confirmation_plan": "NOT_REQUIRED (no test inspected)",
+   "decision": "FREEZE"
+  },
+  {
+   "id": "DEV1",
+   "date": "2026-10-25",
+   "trigger": "Reviewer red-team after the frozen run: (i) can random-gauge augmentation of a non-equivariant model match GQIN; (ii) does GQIN track flux, given that the transport-free error did not grow with flux.",
+   "evidence_examined": [
+    "results/run/report.md",
+    "stats_paired.csv",
+    "flux.csv"
+   ],
+   "final_test_examined": true,
+   "diagnosis": "Missing equivalence baseline (augmentation) and missing direct flux-response measurement; no model or data defect.",
+   "change": "Post-hoc code/posthoc_checks.py trains QIN-noneq+aug and MPNN+aug (same steps, frozen pilot LR, seeds 0-2) and measures prediction change vs flux. No change to frozen models, data, metrics or seeds. Compute moved from Colab T4 to local CPU (launch-bound model: 0.9 vs 0.25 s/step); the Kraus layer is evaluated in its exact Pauli-transfer form (identical to 2e-16; validation values reproduced exactly).",
+   "scientific_justification": "Adds the obvious equivalence challenger and a direct mechanism measurement; the outcome narrows C2 and C3 and cannot inflate them.",
+   "seeds_removed": [],
+   "metrics_removed": [],
+   "previous_test_demoted_to_development": true,
+   "independent_confirmation_plan": "Augmentation comparison is development-level; confirmation on a fresh test draw (80 new systems, new seed, generated after this entry) evaluated once with all frozen models (about 5 min CPU).",
+   "decision": "RESCOPE",
+   "decision_detail": "C2 restated: exact equivariance vs augmentation gives a modest (about 5%) accuracy gain plus exactness; RQ3 growth criterion reported as falsified; transport evidence via paired gap and flux tracking."
+  }
+ ]
+}

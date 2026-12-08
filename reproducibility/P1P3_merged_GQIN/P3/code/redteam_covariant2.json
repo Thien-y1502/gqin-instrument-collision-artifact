@@ -1,0 +1,47 @@
+{
+ "covariant_hermitian_real_dim": 5,
+ "tp_constraint_rank": 2,
+ "affine_dim": 3,
+ "n_cp_grid_points": 12244,
+ "cp_region_bbox": [
+  [
+   -2.4,
+   -0.7999999999999998,
+   -1.9
+  ],
+  [
+   0.8000000000000003,
+   2.4000000000000004,
+   1.4000000000000004
+  ]
+ ],
+ "keep_receiver": {
+  "coords": [
+   0.2177,
+   2.3136,
+   -0.7746
+  ],
+  "resid": 2.132802501736864e-15,
+  "min_eig": 0.0
+ },
+ "keep_sender": {
+  "coords": [
+   -2.4145,
+   0.3159,
+   0.2649
+  ],
+  "resid": 2.2595205591070367e-15,
+  "min_eig": 0.0
+ },
+ "singlet_reset": {
+  "coords": [
+   -1.0984,
+   1.3148,
+   -0.2548
+  ],
+  "resid": 1.5016234118053402e-15,
+  "min_eig": -1.7899070593675014e-16
+ },
+ "covariance_error_interior_point": 1.2012662066444707e-16,
+ "PASS": true
+}

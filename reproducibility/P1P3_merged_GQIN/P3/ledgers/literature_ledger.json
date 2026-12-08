@@ -1,0 +1,161 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "search_boundary": {
+  "date_started": "2026-10-25",
+  "last_refreshed": "2026-10-25",
+  "sources": [
+   "arXiv",
+   "APS (PRL, PRX Quantum)",
+   "MDPI Symmetry",
+   "Nature (npj QI)"
+  ],
+  "date_range": "2013-2026",
+  "query_families": [
+   "gauge-equivariant networks lattice",
+   "SU(2)-covariant channels",
+   "equivariant QNN",
+   "canonicalisation equivariance",
+   "DM gauge transformation"
+  ],
+  "forward_backward_snowballing": true,
+  "unresolved_access_gaps": [
+   "Rudnicki et al. Symmetry 18, 1146 (2026) full text (HTTP 403)"
+  ]
+ },
+ "papers": [
+  {
+   "id": "Rayat2026",
+   "title": "Gauge-Equivariant Graph Neural Networks for Lattice Gauge Theories (arXiv 2604.20797)",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "publication_type": "preprint",
+   "doi": "10.48550/arXiv.2604.20797",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "learning on lattice gauge configurations",
+   "assumptions": [
+    "classical configurations"
+   ],
+   "technical_object": "matrix-valued covariant node/edge features",
+   "method": "gauge-covariant message passing",
+   "guarantee": "architectural argument only",
+   "evaluation": "SU(2)/SU(3) action, densities, link forces",
+   "limitations": [
+    "no positivity/trace",
+    "no open dynamics",
+    "no ML baselines"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Favoni2022",
+   "title": "Lattice gauge equivariant convolutional neural networks",
+   "year": 2022,
+   "venue": "Physical Review Letters 128, 032003",
+   "publication_type": "journal",
+   "doi": "10.1103/PhysRevLett.128.032003",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "ML for lattice gauge theory",
+   "assumptions": [
+    "regular lattice"
+   ],
+   "technical_object": "L-CNN",
+   "method": "bilinear Wilson-loop layers",
+   "guarantee": "equivariance, expressivity argument",
+   "evaluation": "Wilson loops, topological charge",
+   "limitations": [
+    "no quantum states"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Nguyen2024EQNN",
+   "title": "Theory for Equivariant Quantum Neural Networks",
+   "year": 2024,
+   "venue": "PRX Quantum 5, 020328",
+   "publication_type": "journal",
+   "doi": "10.1103/PRXQuantum.5.020328",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "building equivariant quantum layers",
+   "assumptions": [
+    "quantum circuits"
+   ],
+   "technical_object": "equivariant unitaries/channels",
+   "method": "twirling, nullspace, Lie algebra",
+   "guarantee": "equivariance",
+   "evaluation": "SU(2) QCNN phases",
+   "limitations": [
+    "global symmetries in circuits, not learned classical surrogates of local-frame dynamics"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Rudnicki2026",
+   "title": "SU(2)-Covariant Quantum Channels",
+   "year": 2026,
+   "venue": "Symmetry 18(7), 1146",
+   "publication_type": "journal",
+   "doi": "10.3390/sym18071146",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "characterising SU(2)-covariant channels",
+   "assumptions": [
+    "SU(2) representations"
+   ],
+   "technical_object": "covariant channels",
+   "method": "Choi spectral decomposition, Kraus forms",
+   "guarantee": "complete characterisation (abstract)",
+   "evaluation": "theory",
+   "limitations": [
+    "scope for reducible inputs unverified"
+   ],
+   "verification_status": "UNVERIFIED"
+  },
+  {
+   "id": "AlNuwairan2013",
+   "title": "SU(2)-irreducibly covariant and EPOSIC channels (arXiv 1306.5321)",
+   "year": 2013,
+   "venue": "arXiv / Int. J. Math.",
+   "publication_type": "preprint",
+   "doi": "10.48550/arXiv.1306.5321",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "extreme points of irreducibly covariant channels",
+   "assumptions": [
+    "irreducible input and output"
+   ],
+   "technical_object": "EPOSIC channels",
+   "method": "representation theory",
+   "guarantee": "extreme points",
+   "evaluation": "theory",
+   "limitations": [
+    "irreducible spaces only"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Kaba2023canon",
+   "title": "Equivariance with learned canonicalization functions",
+   "year": 2023,
+   "venue": "ICML 2023",
+   "publication_type": "conference",
+   "doi": "10.48550/arXiv.2211.06489",
+   "primary_source": true,
+   "closest_work": false,
+   "problem": "equivariance by canonicalisation",
+   "assumptions": [
+    "group action on inputs"
+   ],
+   "technical_object": "canonicalisation function",
+   "method": "canonicalise then apply arbitrary network",
+   "guarantee": "equivariance",
+   "evaluation": "vision/point clouds",
+   "limitations": [
+    "not quantum states"
+   ],
+   "verification_status": "UNVERIFIED"
+  }
+ ]
+}

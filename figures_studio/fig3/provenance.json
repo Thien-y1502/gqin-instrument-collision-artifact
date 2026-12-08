@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:03:30.698199+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "ac8ffc32f6c6929cb81ee1cca3d3bacb14a938c53ec643696b76cfe1d08c4358"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "cfeae4808d4f60c03b94392762c9b6c5f32debadb8b1f45c259834673f825855"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "04a84c933dab5f9e72653250263f4cbdf217067935b23d8778db26c630c54cc2"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "a6bdc34fe11f6d467087ba1c0bc085cd88391b9209b547d9e5aa9116d1e94a3e"
+    }
+  ],
+  "notes": "V2 IEEE STIX figure for parameter count vs. extrapolation error on XXZ and FakeLagosV2."
+}

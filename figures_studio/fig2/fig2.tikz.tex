@@ -1,0 +1,103 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiSlate}{HTML}{4A5568}
+
+\definecolor{fillBlue}{HTML}{EEF5FB}
+\definecolor{fillGreen}{HTML}{ECF7F3}
+\definecolor{fillVerm}{HTML}{FDF3EC}
+\definecolor{fillAmber}{HTML}{FEF8EC}
+\definecolor{fillPurple}{HTML}{FAF0F6}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Latex,
+    font=\rmfamily\fontsize{10}{12}\selectfont,
+    box/.style={
+        draw=#1, thick, rounded corners=3pt, fill=white,
+        align=center, inner sep=7pt
+    },
+    flow/.style={->, thick, line width=1.15pt},
+    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, fill=white, inner sep=1.5pt}
+]
+
+% Panel Titles
+\node[font=\rmfamily\fontsize{11}{13}\selectfont\bfseries] at (3.2, 6.2)
+    {(a) Oriented Ring, Local Frames, and Loop Holonomy};
+\node[font=\rmfamily\fontsize{11}{13}\selectfont\bfseries] at (13.0, 6.2)
+    {(b) Gauge Covariance vs. Transport-Free Obstruction};
+
+% Left Panel (a): 4-Site Ring
+\coordinate (c1) at (1.1, 4.7);
+\coordinate (c2) at (5.3, 4.7);
+\coordinate (c3) at (5.3, 1.0);
+\coordinate (c4) at (1.1, 1.0);
+
+\foreach \pt/\ang/\lab in {c1/0/$F_1$, c2/52/$F_2$, c3/-38/$F_3$, c4/135/$F_4$}{
+    \node[circle, draw=oiBlue, thick, fill=fillBlue, minimum size=1.8cm] (\pt node) at (\pt) {};
+    \node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at ($(\pt)+(0,-0.55)$) {\lab};
+    \begin{scope}[shift={(\pt)}, yshift=0.14cm, rotate=\ang]
+        \draw[->, thick, oiVerm] (0,0) -- (115:0.42);
+        \draw[->, thick, black] (0,0) -- (78:0.34);
+        \draw[->, thick, oiGreen] (0,0) -- (22:0.44);
+    \end{scope}
+}
+
+% Central Loop Holonomy box
+\node[box=oiAmber, fill=fillAmber, minimum width=3.1cm, minimum height=1.25cm] (hol) at (3.2, 2.85) {
+    {\color{oiVerm}\textbf{Loop Holonomy}}\\[3pt]
+    $W_1 = R_{12} R_{23} R_{34} R_{41}$
+};
+
+% Cycle arrows (strictly horizontal/vertical)
+\draw[flow, oiBlue] (c1node.east) -- node[lbl, above] {$R_{12}$} (c2node.west);
+\draw[flow, oiBlue] (c2node.south) -- node[lbl, right] {$R_{23}$} (c3node.north);
+\draw[flow, oiBlue] (c3node.west) -- node[lbl, below] {$R_{34}$} (c4node.east);
+\draw[flow, oiBlue] (c4node.north) -- node[lbl, left] {$R_{41}$} (c1node.south);
+
+\node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at (3.2, -0.35)
+    {Site triad: $F_i = [\mathbf{e}_{1,i}\;\;\mathbf{e}_{2,i}\;\;\mathbf{e}_{3,i}] \in SO(3)$,\;\;state $\mathbf{r}_i$};
+
+% Right Panel (b): Top Gauge Transformation Box
+\node[box=oiPurple, fill=fillPurple, minimum width=11.8cm, minimum height=2.0cm] (gtop) at (13.0, 4.75) {
+    {\color{oiPurple!75!black}\textbf{Local Gauge Transformation $Q_i \in SO(3)$ (Theorem 2)}}\\[6pt]
+    Site state \& frame:\;\;$\mathbf{r}'_i = Q_i \mathbf{r}_i,\;\;F'_i = Q_i F_i \implies \widetilde{\mathbf{r}}'_i = \widetilde{\mathbf{r}}_i$\\[4pt]
+    Edge \& holonomy:\;\;$R'_{ij} = Q_i R_{ij} Q_j^\top,\;\;W'_1 = Q_1 W_1 Q_1^\top$\;\;(angle $\varphi$ invariant)
+};
+
+% Bottom Left: GQIN
+\node[box=oiGreen, fill=fillGreen, minimum width=5.5cm, minimum height=3.8cm] (gqinbox) at (9.85, 0.9) {
+    {\color{oiGreen}\textbf{GQIN (With Link Transport)}}\\[7pt]
+    Canonical link $\widetilde{R}_{ij} = F_i^\top R_{ij} F_j$\\[2pt]
+    Sender $\widetilde{\mathbf{r}}_{j\to i} = \widetilde{R}_{ij}\widetilde{\mathbf{r}}_j$\\[8pt]
+    {\color{oiBlue}\textbf{Equivariance err. $5.5\times 10^{-15}$}}\\[2pt]
+    {\color{oiBlue}\textbf{Tracks $71.5\%$ of exact flux shift}}\\[8pt]
+    $\varphi=\pi$: $D = 0.04405$ (Exact $0.06162$)
+};
+
+% Bottom Right: GQIN-noT
+\node[box=oiVerm, dashed, fill=fillVerm, minimum width=5.5cm, minimum height=3.8cm] (notbox) at (16.15, 0.9) {
+    {\color{oiVerm}\textbf{GQIN-noT (Transport-Free)}}\\[7pt]
+    Discards $R_{ij}$ and $\widetilde{R}_{ij}$\\[2pt]
+    Site frames $(\widetilde{\mathbf{r}}_i, \widetilde{\mathbf{r}}_j)$ only\\[8pt]
+    {\color{oiVerm}\textbf{Blind to loop holonomy $W_1$}}\\[2pt]
+    {\color{oiVerm}\textbf{Zero flux response (Proposition 7)}}\\[8pt]
+    Error $\ge \frac{1}{2} D(\rho^{(a)}, \rho^{(b)})$ bound
+};
+
+% Strict orthogonal split arrows from gtop to gqinbox and notbox
+\coordinate (split) at (13.0, 3.30);
+\draw[thick, oiSlate] (gtop.south) -- (split);
+\draw[flow, oiGreen] (split) -| (gqinbox.north);
+\draw[flow, oiVerm] (split) -| (notbox.north);
+
+\end{tikzpicture}
+\end{document}

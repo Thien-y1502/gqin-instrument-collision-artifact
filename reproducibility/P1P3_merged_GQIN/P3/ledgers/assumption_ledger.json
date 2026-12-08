@@ -1,0 +1,45 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "assumptions": [
+  {
+   "id": "A1",
+   "statement": "Local reduced states evolve under a Markov closure of product (mean-field) marginals, as in Paper 1.",
+   "proof_role": [
+    "model class"
+   ],
+   "domain_meaning": "Inter-site entanglement not represented.",
+   "testable": true,
+   "plausibility_evidence": "Paper 1 setting; exact many-body ground truth contains correlations.",
+   "violation_consequence": "error floor for all models",
+   "stress_test": "report error floor relative to exact",
+   "relaxation_path": "pair density matrices"
+  },
+  {
+   "id": "A2",
+   "statement": "Covariant local data (fields, dissipation axes) are non-zero so canonical frames exist.",
+   "proof_role": [
+    "T1"
+   ],
+   "domain_meaning": "every site has a preferred direction",
+   "testable": true,
+   "plausibility_evidence": "data generator draws non-zero fields",
+   "violation_consequence": "frame undefined; fallback to 3-parameter covariant family",
+   "stress_test": "sites with h_i = 0 in a test subset",
+   "relaxation_path": "frame from neighbour transports"
+  },
+  {
+   "id": "A3",
+   "statement": "Physics is invariant under local SU(2) frame changes of the stated form (R_ij, h_i, n_i, rho_i transform together).",
+   "proof_role": [
+    "T1",
+    "T4"
+   ],
+   "domain_meaning": "gauge redundancy of spin-orbit exchange",
+   "testable": true,
+   "plausibility_evidence": "verified numerically on exact Lindblad data (gauge-transformed systems give rotated marginals)",
+   "violation_consequence": "equivariance would be the wrong prior",
+   "stress_test": "exact-data gauge check in the data audit",
+   "relaxation_path": "partial equivariance"
+  }
+ ]
+}

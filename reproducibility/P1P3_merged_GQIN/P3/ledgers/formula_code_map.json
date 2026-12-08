@@ -1,0 +1,90 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "objects": [
+  {
+   "id": "F1",
+   "origin": "PROPOSED",
+   "equation_label": "eq:gqin",
+   "scientific_role": "gauge-covariant CPTP layer",
+   "assumptions": [
+    "A2",
+    "A3"
+   ],
+   "algorithm_step": "forward",
+   "code_location": "code/p3gqin.py:QIN(mode=canon).prepare/step; feats; neighbour_states",
+   "inputs": [
+    "rho",
+    "U_ij",
+    "v_i"
+   ],
+   "outputs": [
+    "rho'"
+   ],
+   "unit_or_range": "density matrices",
+   "approximation_or_stabilization": "frame fallback when |v_i| small",
+   "tests": [
+    "stage_tests equivariance at random init (complex128)",
+    "stage_eval equivariance 80 systems x 8 gauges",
+    "max_norm <= 1"
+   ],
+   "experiment_refs": [
+    "RQ1"
+   ],
+   "known_deviations": []
+  },
+  {
+   "id": "F2",
+   "origin": "ADAPTED",
+   "source": "covariant-channel theory (Rudnicki 2026; Al Nuwairan 2013); commutant method",
+   "equation_label": "lem:covariant3",
+   "scientific_role": "structure lemma",
+   "assumptions": [],
+   "algorithm_step": "theory",
+   "code_location": "code/redteam_covariant2.py",
+   "inputs": [
+    "random SU(2) elements",
+    "Hermitian basis of C^8"
+   ],
+   "outputs": [
+    "dimension 3 family"
+   ],
+   "unit_or_range": "Choi matrices",
+   "approximation_or_stabilization": "none",
+   "tests": [
+    "redteam_covariant2.json PASS"
+   ],
+   "experiment_refs": [
+    "design of GQIN (motivates canonical frames)",
+    "RQ1"
+   ],
+   "known_deviations": []
+  },
+  {
+   "id": "F3",
+   "origin": "ADAPTED",
+   "source": "learned canonicalisation (Kaba et al. 2023); frame averaging",
+   "equation_label": "eq:frame",
+   "scientific_role": "canonical frame from covariant data",
+   "assumptions": [
+    "A2"
+   ],
+   "algorithm_step": "frame construction",
+   "code_location": "code/p3gqin.py:frames",
+   "inputs": [
+    "v_i"
+   ],
+   "outputs": [
+    "F_i in SU(2)"
+   ],
+   "unit_or_range": "SU(2)",
+   "approximation_or_stabilization": "epsilon guard",
+   "tests": [
+    "frame covariance test"
+   ],
+   "experiment_refs": [
+    "RQ1"
+   ],
+   "known_deviations": []
+  }
+ ]
+}

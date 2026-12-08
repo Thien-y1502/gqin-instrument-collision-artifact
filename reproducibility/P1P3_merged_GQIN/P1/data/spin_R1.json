@@ -1,0 +1,36 @@
+{
+  "regime": "R1",
+  "params": {
+    "J": 1.0,
+    "Delta": 0.5,
+    "hx": 0.6,
+    "g1": 0.1,
+    "gphi": 0.05
+  },
+  "dt": 0.25,
+  "K": 40,
+  "K_train": 10,
+  "splits": {
+    "train": {
+      "N": 6,
+      "n_traj": 256,
+      "seed": 1
+    },
+    "val": {
+      "N": 6,
+      "n_traj": 64,
+      "seed": 2
+    },
+    "test": {
+      "N": 6,
+      "n_traj": 128,
+      "seed": 3
+    },
+    "test_N8": {
+      "N": 8,
+      "n_traj": 64,
+      "seed": 4
+    }
+  },
+  "mesolve_crosscheck_max_abs_bloch_err": 4.220631589224588e-07
+}

@@ -1,0 +1,60 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+ "candidate_contribution": "Quantum Instrument Neuron: a message-passing layer whose attention weights are Born probabilities of a learned quantum instrument on the receiver and whose messages are CPTP collision channels on (post-measurement receiver, sender); exact validity, unification of classical attention, open quantum walks, collision models and density-matrix RNNs as special cases, and a computable trace-norm contraction certificate with rollout bounds.",
+ "technical_obstruction": "Density-matrix neural models are single-node recurrences (DM-RNN) or unlearned physical models (open quantum walks, collision models); learned surrogates of local quantum dynamics are unconstrained or validity-by-projection, with no a-priori rollout stability bound.",
+ "new_technical_object": "Instrument-routed collision layer rho_i' = sum_j Psi_ij(I_ij(rho_i) (x) rho_j).",
+ "mechanism": "Instrument normalisation makes routing a probability; CPTP collisions keep messages valid; mean-field (product) closure explains the nonlinearity; Bloch-matrix operator norms give contraction constants for qubits.",
+ "algorithmic_consequence": "Always-valid predictions and a computable Lipschitz certificate kappa_R + kappa_S.",
+ "gap_types": [
+  "representation_gap",
+  "theory_guarantee_gap"
+ ],
+ "closest_work_ids": [
+  "DMRNN2026",
+  "Attal2012",
+  "Dernbach2019",
+  "Ahmed2023",
+  "Inferring2022",
+  "EventGraph2026"
+ ],
+ "collision_searches": [
+  {
+   "type": "exact",
+   "query": "attention density matrix CPTP message passing quantum instrument",
+   "outcome": "NO_MATERIAL_EQUIVALENT_FOUND"
+  },
+  {
+   "type": "mathematical_equivalence",
+   "query": "open quantum walk graph CPTP; mean-field collision model",
+   "outcome": "SPECIAL_CASES_CREDITED (Attal et al.; collision models)"
+  },
+  {
+   "type": "mechanism",
+   "query": "density matrix RNN CPTP Choi parameterisation",
+   "outcome": "PARTIAL_COLLISION_DMRNN_SINGLE_NODE_CONCEPTUAL (full text read: no experiments)"
+  },
+  {
+   "type": "representation",
+   "query": "Born rule POVM attention weights",
+   "outcome": "INTERPRETIVE_ANALOGIES_ONLY"
+  },
+  {
+   "type": "adjacent_field",
+   "query": "Kraus channel message passing event graph",
+   "outcome": "CONCEPTUAL_FRAMEWORK_NO_VALIDATION (arXiv 2608.06058)"
+  }
+ ],
+ "reviewer2_attack": [
+  "Validity is a trivial convexity fact.",
+  "This is an open quantum walk with learned weights.",
+  "The certificate is loose.",
+  "Mean-field closure cannot represent entanglement."
+ ],
+ "surviving_differentiator": "Prior density-matrix networks are single-node recurrences without experiments; open quantum walks and collision models are not learned and have state-independent routing. QIN learns state-dependent Born routing and CPTP collision messages on graphs, reduces exactly to those models, and provides a computable contraction certificate.",
+ "documented_search_boundary": "paper1_qin/notes/01_idea_novelty.md (8 query families); full text: DM-RNN arXiv 2601.04592; abstracts: others.",
+ "unresolved_collision_risks": [
+  "Quantum-inspired graph networks with density-matrix nodes under other names (e.g. 'quantum probability GNN')."
+ ],
+ "decision": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY"
+}

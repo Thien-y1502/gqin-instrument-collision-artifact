@@ -1,0 +1,13 @@
+gauge_regime,model,orig_80,fresh_80
+training_gauge,GQIN,0.05490818,0.05783737
+training_gauge,QIN-noneq,0.05515338,0.05802246
+training_gauge,QIN-noneq+aug,0.05793576,0.06117072
+training_gauge,CanonGNN,0.08249235,0.08526023
+training_gauge,GQIN-noT,0.09232124,0.09423266
+training_gauge,MPNN,0.08607300,0.08874054
+random_gauge,GQIN,0.05490818,0.05783737
+random_gauge,QIN-noneq,0.18238962,0.17833117
+random_gauge,QIN-noneq+aug,0.05771964,0.06071115
+random_gauge,CanonGNN,0.08249235,0.08526023
+random_gauge,GQIN-noT,0.09232124,0.09423266
+random_gauge,MPNN,0.36289272,0.35004562

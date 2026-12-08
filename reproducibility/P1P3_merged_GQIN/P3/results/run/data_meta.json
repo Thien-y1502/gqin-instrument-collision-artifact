@@ -1,0 +1,12 @@
+{
+ "sha256": "3aeecf263599d6f1dae44ba5fb70a63105be32199f14fc7608d8ff0256bdaf22",
+ "seconds": 361.88763785362244,
+ "counts": {
+  "train": 160,
+  "val": 40,
+  "test": 80,
+  "flux": 50,
+  "n8": 10
+ },
+ "sim_seconds_total": 1400.6100521087646
+}

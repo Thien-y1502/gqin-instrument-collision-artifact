@@ -1,0 +1,44 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "assumptions": [
+  {
+   "id": "A1",
+   "statement": "Product (mean-field) closure of local states.",
+   "proof_role": [
+    "state space"
+   ],
+   "domain_meaning": "no inter-site entanglement",
+   "testable": true,
+   "plausibility_evidence": "exact many-body ground truth",
+   "violation_consequence": "error floor",
+   "stress_test": "report floor",
+   "relaxation_path": "pair states"
+  },
+  {
+   "id": "A2",
+   "statement": "Markov closure of local dynamics.",
+   "proof_role": [
+    "one-step model"
+   ],
+   "domain_meaning": "next local states from current local states",
+   "testable": true,
+   "plausibility_evidence": "GRU baseline with memory",
+   "violation_consequence": "memory models win",
+   "stress_test": "GRU-MPNN comparison",
+   "relaxation_path": "Paper 2 memory"
+  },
+  {
+   "id": "A3",
+   "statement": "Qubit sites for exact certificate computation.",
+   "proof_role": [
+    "Theorem 1 computability"
+   ],
+   "domain_meaning": "Bloch representation",
+   "testable": true,
+   "plausibility_evidence": "construction",
+   "violation_consequence": "certificate requires SDP for d>2",
+   "stress_test": "none",
+   "relaxation_path": "SDP"
+  }
+ ]
+}

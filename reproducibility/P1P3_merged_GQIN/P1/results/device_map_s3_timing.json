@@ -1,0 +1,17 @@
+{
+ "device_lagos|NODE-MPNN": {
+  "cpu": 16.30946660041809
+ },
+ "spin_R1|QIN-fixed": {
+  "cpu": 3.6417453289031982
+ },
+ "device_lagos|QIN-value": {
+  "cpu": 17.44269108772278
+ },
+ "spin_R1|MPNN": {
+  "cpu": 2.2944443225860596
+ },
+ "device_lagos|MPNN-proj": {
+  "cpu": 2.9236366748809814
+ }
+}

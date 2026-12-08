@@ -1,0 +1,20 @@
+{
+ "spin_R1|NODE-MPNN": {
+  "cpu": 21.539493560791016
+ },
+ "spin_R1|QIN": {
+  "cpu": 5.155111789703369
+ },
+ "device_lagos|QIN": {
+  "cpu": 20.670534133911133
+ },
+ "spin_R1|QIN-free": {
+  "cpu": 5.20479679107666
+ },
+ "device_lagos|GRU-MPNN": {
+  "cpu": 2.2108473777770996
+ },
+ "spin_R1|Transformer": {
+  "cpu": 2.903654098510742
+ }
+}

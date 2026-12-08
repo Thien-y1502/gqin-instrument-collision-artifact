@@ -1,0 +1,9 @@
+{
+ "device_lagos|NODE-MPNN": "cpu",
+ "spin_R1|QIN-fixed": "cpu",
+ "device_lagos|QIN-value": "cpu",
+ "spin_R1|MPNN": "cpu",
+ "device_lagos|MPNN-proj": "cpu",
+ "spin_R1|Persistence": "cpu",
+ "device_lagos|Persistence": "cpu"
+}

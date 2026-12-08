@@ -1,0 +1,7 @@
+{
+ "device_lagos|QIN-fixed": "cpu",
+ "spin_R1|QIN-value": "cpu",
+ "device_lagos|QIN-free": "cpu",
+ "spin_R1|GRU-MPNN": "cuda",
+ "device_lagos|Transformer": "cuda"
+}

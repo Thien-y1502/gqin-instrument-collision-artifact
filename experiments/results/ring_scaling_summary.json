@@ -1,0 +1,660 @@
+{
+  "status": "EXECUTED_LOCALLY_VERIFIED_CPU_ONLY",
+  "device": "cpu",
+  "runtime_seconds": 126.7995585000026,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "pandas": "3.1.0",
+    "torch": "2.15.0+cpu",
+    "cuda_used": false
+  },
+  "train_meta_n6_cpu": {
+    "GQIN": {
+      "model": "GQIN",
+      "seed": 0,
+      "lr": 0.003,
+      "steps": 600,
+      "val": 0.05575067922472954,
+      "train_s": 84.97263646125793,
+      "n_params": 67824
+    },
+    "GQIN-noT": {
+      "model": "GQIN-noT",
+      "seed": 0,
+      "lr": 0.003,
+      "steps": 600,
+      "val": 0.09140105545520782,
+      "train_s": 110.16093516349792,
+      "n_params": 65520
+    },
+    "QIN-noneq": {
+      "model": "QIN-noneq",
+      "seed": 0,
+      "lr": 0.003,
+      "steps": 600,
+      "val": 0.056168779730796814,
+      "train_s": 100.72527194023132,
+      "n_params": 69360
+    },
+    "CanonGNN": {
+      "model": "CanonGNN",
+      "seed": 0,
+      "lr": 0.003,
+      "steps": 600,
+      "val": 0.0836092159152031,
+      "train_s": 95.18075513839722,
+      "n_params": 43782
+    },
+    "MPNN": {
+      "model": "MPNN",
+      "seed": 0,
+      "lr": 0.003,
+      "steps": 600,
+      "val": 0.08362797647714615,
+      "train_s": 90.03643894195557,
+      "n_params": 46854
+    },
+    "MeanField": {
+      "model": "MeanField",
+      "n_params": 0,
+      "val": null
+    }
+  },
+  "ptm_vs_kraus_checks": [
+    {
+      "N": 6,
+      "ptm_vs_kraus_max_abs": 7.771561172376096e-16
+    },
+    {
+      "N": 8,
+      "ptm_vs_kraus_max_abs": 5.551115123125783e-16
+    },
+    {
+      "N": 10,
+      "ptm_vs_kraus_max_abs": 5.551115123125783e-16
+    },
+    {
+      "N": 12,
+      "ptm_vs_kraus_max_abs": 6.661338147750939e-16
+    }
+  ],
+  "gq_runtime_loglog_slope": -0.004235875269250388,
+  "exact_n8_lindblad_flux_pi_shift_sample0": 0.0517654160048478,
+  "n8_exact_eval": [
+    {
+      "model": "GQIN",
+      "n_systems": 10,
+      "td_mean": 0.05528015270829201,
+      "td_last10": 0.02740182913839817,
+      "invalid_frac": 0.0
+    },
+    {
+      "model": "GQIN-noT",
+      "n_systems": 10,
+      "td_mean": 0.09462987631559372,
+      "td_last10": 0.05177154392004013,
+      "invalid_frac": 0.0
+    },
+    {
+      "model": "QIN-noneq",
+      "n_systems": 10,
+      "td_mean": 0.05627967044711113,
+      "td_last10": 0.02865210920572281,
+      "invalid_frac": 0.0
+    },
+    {
+      "model": "CanonGNN",
+      "n_systems": 10,
+      "td_mean": 0.08713498711585999,
+      "td_last10": 0.038781359791755676,
+      "invalid_frac": 0.0
+    },
+    {
+      "model": "MPNN",
+      "n_systems": 10,
+      "td_mean": 0.086855947971344,
+      "td_last10": 0.03909217193722725,
+      "invalid_frac": 0.0
+    },
+    {
+      "model": "MeanField",
+      "n_systems": 10,
+      "td_mean": 0.2237907350063324,
+      "td_last10": 0.2055118978023529,
+      "invalid_frac": 0.0
+    }
+  ],
+  "holonomy_detection_at_phi_pi": [
+    {
+      "N": 6,
+      "model": "GQIN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.04877685755491257,
+      "pred_flux_shift_std": 0.0046068658120930195,
+      "pred_flux_shift_rand_gauge_mean": 0.04877682775259018,
+      "pred_flux_shift_rand_gauge_std": 0.004606901202350855
+    },
+    {
+      "N": 6,
+      "model": "GQIN-noT",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.0,
+      "pred_flux_shift_std": 0.0,
+      "pred_flux_shift_rand_gauge_mean": 0.0,
+      "pred_flux_shift_rand_gauge_std": 0.0
+    },
+    {
+      "N": 6,
+      "model": "QIN-noneq",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.04803929477930069,
+      "pred_flux_shift_std": 0.004631516057997942,
+      "pred_flux_shift_rand_gauge_mean": 0.04709272459149361,
+      "pred_flux_shift_rand_gauge_std": 0.007361198775470257
+    },
+    {
+      "N": 6,
+      "model": "CanonGNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.0360066220164299,
+      "pred_flux_shift_std": 0.0026596281677484512,
+      "pred_flux_shift_rand_gauge_mean": 0.0360066182911396,
+      "pred_flux_shift_rand_gauge_std": 0.0026596402749419212
+    },
+    {
+      "N": 6,
+      "model": "MPNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.03907965496182442,
+      "pred_flux_shift_std": 0.0031366320326924324,
+      "pred_flux_shift_rand_gauge_mean": 0.12207575142383575,
+      "pred_flux_shift_rand_gauge_std": 0.033844199031591415
+    },
+    {
+      "N": 6,
+      "model": "MeanField",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.15982766449451447,
+      "pred_flux_shift_std": 0.0373053178191185,
+      "pred_flux_shift_rand_gauge_mean": 0.15982766449451447,
+      "pred_flux_shift_rand_gauge_std": 0.03730533644556999
+    },
+    {
+      "N": 8,
+      "model": "GQIN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.033987708389759064,
+      "pred_flux_shift_std": 0.0033442119602113962,
+      "pred_flux_shift_rand_gauge_mean": 0.03398772329092026,
+      "pred_flux_shift_rand_gauge_std": 0.0033441961277276278
+    },
+    {
+      "N": 8,
+      "model": "GQIN-noT",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.0,
+      "pred_flux_shift_std": 0.0,
+      "pred_flux_shift_rand_gauge_mean": 0.0,
+      "pred_flux_shift_rand_gauge_std": 0.0
+    },
+    {
+      "N": 8,
+      "model": "QIN-noneq",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.033614903688430786,
+      "pred_flux_shift_std": 0.003263666294515133,
+      "pred_flux_shift_rand_gauge_mean": 0.03407522290945053,
+      "pred_flux_shift_rand_gauge_std": 0.005494564305990934
+    },
+    {
+      "N": 8,
+      "model": "CanonGNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.02502904273569584,
+      "pred_flux_shift_std": 0.00200440501794219,
+      "pred_flux_shift_rand_gauge_mean": 0.02502903901040554,
+      "pred_flux_shift_rand_gauge_std": 0.002004386857151985
+    },
+    {
+      "N": 8,
+      "model": "MPNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.02835557982325554,
+      "pred_flux_shift_std": 0.003372940933331847,
+      "pred_flux_shift_rand_gauge_mean": 0.09663360565900803,
+      "pred_flux_shift_rand_gauge_std": 0.02318967506289482
+    },
+    {
+      "N": 8,
+      "model": "MeanField",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.1261638104915619,
+      "pred_flux_shift_std": 0.028341470286250114,
+      "pred_flux_shift_rand_gauge_mean": 0.1261638104915619,
+      "pred_flux_shift_rand_gauge_std": 0.02834147773683071
+    },
+    {
+      "N": 10,
+      "model": "GQIN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.025941435247659683,
+      "pred_flux_shift_std": 0.003375109750777483,
+      "pred_flux_shift_rand_gauge_mean": 0.025941401720046997,
+      "pred_flux_shift_rand_gauge_std": 0.003375072032213211
+    },
+    {
+      "N": 10,
+      "model": "GQIN-noT",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.0,
+      "pred_flux_shift_std": 0.0,
+      "pred_flux_shift_rand_gauge_mean": 0.0,
+      "pred_flux_shift_rand_gauge_std": 0.0
+    },
+    {
+      "N": 10,
+      "model": "QIN-noneq",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.02593838796019554,
+      "pred_flux_shift_std": 0.0029570169281214476,
+      "pred_flux_shift_rand_gauge_mean": 0.02897084690630436,
+      "pred_flux_shift_rand_gauge_std": 0.005423850379884243
+    },
+    {
+      "N": 10,
+      "model": "CanonGNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.01895136758685112,
+      "pred_flux_shift_std": 0.0020306685473769903,
+      "pred_flux_shift_rand_gauge_mean": 0.01895136572420597,
+      "pred_flux_shift_rand_gauge_std": 0.002030659466981888
+    },
+    {
+      "N": 10,
+      "model": "MPNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.02227078750729561,
+      "pred_flux_shift_std": 0.0019858144223690033,
+      "pred_flux_shift_rand_gauge_mean": 0.08525826036930084,
+      "pred_flux_shift_rand_gauge_std": 0.02258877642452717
+    },
+    {
+      "N": 10,
+      "model": "MeanField",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.091397225856781,
+      "pred_flux_shift_std": 0.016824157908558846,
+      "pred_flux_shift_rand_gauge_mean": 0.09139721095561981,
+      "pred_flux_shift_rand_gauge_std": 0.016824154183268547
+    },
+    {
+      "N": 12,
+      "model": "GQIN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.02232522703707218,
+      "pred_flux_shift_std": 0.002914122072979808,
+      "pred_flux_shift_rand_gauge_mean": 0.022325221449136734,
+      "pred_flux_shift_rand_gauge_std": 0.0029141237027943134
+    },
+    {
+      "N": 12,
+      "model": "GQIN-noT",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.0,
+      "pred_flux_shift_std": 0.0,
+      "pred_flux_shift_rand_gauge_mean": 0.0,
+      "pred_flux_shift_rand_gauge_std": 0.0
+    },
+    {
+      "N": 12,
+      "model": "QIN-noneq",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.022185003384947777,
+      "pred_flux_shift_std": 0.0029122130945324898,
+      "pred_flux_shift_rand_gauge_mean": 0.023458221927285194,
+      "pred_flux_shift_rand_gauge_std": 0.003512713359668851
+    },
+    {
+      "N": 12,
+      "model": "CanonGNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.015767183154821396,
+      "pred_flux_shift_std": 0.0019377022981643677,
+      "pred_flux_shift_rand_gauge_mean": 0.015767185017466545,
+      "pred_flux_shift_rand_gauge_std": 0.001937705441378057
+    },
+    {
+      "N": 12,
+      "model": "MPNN",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.017469512298703194,
+      "pred_flux_shift_std": 0.0021490128710865974,
+      "pred_flux_shift_rand_gauge_mean": 0.05437617748975754,
+      "pred_flux_shift_rand_gauge_std": 0.013205905444920063
+    },
+    {
+      "N": 12,
+      "model": "MeanField",
+      "flux_rad": 3.141592653589793,
+      "flux_over_pi": 1.0,
+      "pred_flux_shift_mean": 0.08358107507228851,
+      "pred_flux_shift_std": 0.019478540867567062,
+      "pred_flux_shift_rand_gauge_mean": 0.08358108997344971,
+      "pred_flux_shift_rand_gauge_std": 0.019478531554341316
+    }
+  ],
+  "gauge_invariance_summary": [
+    {
+      "N": 6,
+      "model": "GQIN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.825361759576451e-15,
+      "equiv_err_max": 4.91971003181115e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9940314629014532,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9940314629014543
+    },
+    {
+      "N": 6,
+      "model": "GQIN-noT",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.3713093201878754e-15,
+      "equiv_err_max": 3.1018097585811878e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9735969332194404,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9735969332194413
+    },
+    {
+      "N": 6,
+      "model": "QIN-noneq",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.3960852051487948,
+      "equiv_err_max": 0.6171358814831129,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9952483691452912,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9930033273199708
+    },
+    {
+      "N": 6,
+      "model": "CanonGNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 9.39637547892088e-16,
+      "equiv_err_max": 2.319542604187339e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.993783755692054,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9937837556920545
+    },
+    {
+      "N": 6,
+      "model": "MPNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.79799399096048,
+      "equiv_err_max": 2.350668464527619,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9659437891978999,
+      "rand_gauge_invalid_frac": 0.22979166358709335,
+      "rand_gauge_max_norm": 4.716834579248641
+    },
+    {
+      "N": 6,
+      "model": "MeanField",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.2565648498393372e-15,
+      "equiv_err_max": 3.830772220356228e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9999953717656492,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9999953717656495
+    },
+    {
+      "N": 8,
+      "model": "GQIN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.9488590830327147e-15,
+      "equiv_err_max": 3.852079938101739e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9717218466063328,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9717218466063335
+    },
+    {
+      "N": 8,
+      "model": "GQIN-noT",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.6913559919407661e-15,
+      "equiv_err_max": 3.2146499560077677e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9713568220852871,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9713568220852885
+    },
+    {
+      "N": 8,
+      "model": "QIN-noneq",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.4166093752865427,
+      "equiv_err_max": 0.6260624921539512,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.974312707675604,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9709420016287401
+    },
+    {
+      "N": 8,
+      "model": "CanonGNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.028521546339248e-15,
+      "equiv_err_max": 1.9553065534370473e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9742116927154321,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9742116927154324
+    },
+    {
+      "N": 8,
+      "model": "MPNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.9495522779822526,
+      "equiv_err_max": 2.7458539107727873,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9779147319940392,
+      "rand_gauge_invalid_frac": 0.23884765431284904,
+      "rand_gauge_max_norm": 5.471536667786473
+    },
+    {
+      "N": 8,
+      "model": "MeanField",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.2968389088624407e-15,
+      "equiv_err_max": 3.85555317376805e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9999966591323501,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9999966591323503
+    },
+    {
+      "N": 10,
+      "model": "GQIN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 2.0460672510906194e-15,
+      "equiv_err_max": 4.1840321958006795e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.981933175989521,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9819331759895209
+    },
+    {
+      "N": 10,
+      "model": "GQIN-noT",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.5876874746060883e-15,
+      "equiv_err_max": 3.070129271028432e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.971107164929683,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9711071649296834
+    },
+    {
+      "N": 10,
+      "model": "QIN-noneq",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.42962057118583674,
+      "equiv_err_max": 0.5828507277495767,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9856512719433398,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9806842418424192
+    },
+    {
+      "N": 10,
+      "model": "CanonGNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.1023832639367758e-15,
+      "equiv_err_max": 2.046773757656453e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9878305710367211,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9878305710367213
+    },
+    {
+      "N": 10,
+      "model": "MPNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.012468376712282,
+      "equiv_err_max": 2.962122178759915,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9765654928229255,
+      "rand_gauge_invalid_frac": 0.25001562386751175,
+      "rand_gauge_max_norm": 5.895805250774381
+    },
+    {
+      "N": 10,
+      "model": "MeanField",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.3146181147888377e-15,
+      "equiv_err_max": 3.981740235399055e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9999959603370523,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9999959603370525
+    },
+    {
+      "N": 12,
+      "model": "GQIN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 2.2326274580260726e-15,
+      "equiv_err_max": 5.154846324450378e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9866389485230234,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.986638948523024
+    },
+    {
+      "N": 12,
+      "model": "GQIN-noT",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.6804964093123474e-15,
+      "equiv_err_max": 3.275069715177958e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9727134243719935,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9727134243719939
+    },
+    {
+      "N": 12,
+      "model": "QIN-noneq",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 0.43844950405432465,
+      "equiv_err_max": 0.68707936086763,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9864126286349882,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9822811965732406
+    },
+    {
+      "N": 12,
+      "model": "CanonGNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.1752405048167445e-15,
+      "equiv_err_max": 2.1494000908616575e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9680494629092784,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.9680494629092794
+    },
+    {
+      "N": 12,
+      "model": "MPNN",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.1147879403850631,
+      "equiv_err_max": 4.290237752107461,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9978917410958159,
+      "rand_gauge_invalid_frac": 0.2407031264156103,
+      "rand_gauge_max_norm": 8.4970437157858
+    },
+    {
+      "N": 12,
+      "model": "MeanField",
+      "n_systems": 20,
+      "n_gauges": 8,
+      "equiv_err_mean": 1.4857423805321933e-15,
+      "equiv_err_max": 3.867996145289936e-15,
+      "orig_invalid_frac": 0.0,
+      "orig_max_norm": 0.9999998536068666,
+      "rand_gauge_invalid_frac": 0.0,
+      "rand_gauge_max_norm": 0.999999853606867
+    }
+  ]
+}

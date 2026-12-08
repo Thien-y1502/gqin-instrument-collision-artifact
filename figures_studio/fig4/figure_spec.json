@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig4",
+  "title": "Free-Rollout Mean Local Trace Distance Across Horizons",
+  "palette": "Okabe-Ito",
+  "source_sha256": "2b6693882d804ef5a1ed2f1e9a1a838500cd41bdb6f2276eedf370a0d37e5f82",
+  "upstream_sources": {
+    "P1/results/analysis/curve_spin_R1_test.csv": "6d7d02b24e86839edc89d676b2ded3118d126f0d8bfa32bce61815eb92657775",
+    "P1/results/analysis/curve_device_lagos_test.csv": "b6a856ed5e1a1fcf2f026f21229781f17b4cfba31bf66810a5c7e32ac08e9fda"
+  }
+}

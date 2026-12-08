@@ -1,0 +1,63 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "objects": [
+  {
+   "id": "F1",
+   "origin": "PROPOSED",
+   "equation_label": "eq:qin",
+   "scientific_role": "instrument-routed collision layer",
+   "assumptions": [
+    "A1"
+   ],
+   "algorithm_step": "forward",
+   "code_location": "paper1_qin/code/models.py:QINLayer",
+   "inputs": [
+    "rho",
+    "graph"
+   ],
+   "outputs": [
+    "rho'"
+   ],
+   "unit_or_range": "density matrices",
+   "approximation_or_stabilization": "Hermitian symmetrisation",
+   "tests": [
+    "tests_theory.py validity"
+   ],
+   "experiment_refs": [
+    "RQ1",
+    "RQ2"
+   ],
+   "known_deviations": []
+  },
+  {
+   "id": "F2",
+   "origin": "PROPOSED",
+   "equation_label": "thm:contraction",
+   "scientific_role": "contraction certificate",
+   "assumptions": [
+    "A3"
+   ],
+   "algorithm_step": "certificate",
+   "code_location": "paper1_qin/code/certify.py:layer_certificate",
+   "inputs": [
+    "layer",
+    "graph"
+   ],
+   "outputs": [
+    "kappa_R",
+    "kappa_S"
+   ],
+   "unit_or_range": "[0,2]",
+   "approximation_or_stabilization": "grid covering for kappa_S",
+   "tests": [
+    "tests_theory.py ratio<=bound"
+   ],
+   "experiment_refs": [
+    "RQ4"
+   ],
+   "known_deviations": [
+    "kappa_R upper bound by triangle inequality is loose"
+   ]
+  }
+ ]
+}

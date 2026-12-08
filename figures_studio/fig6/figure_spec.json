@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig6",
+  "title": "Loop Holonomy Flux Sweep: Trajectory Response vs. Test Error",
+  "palette": "Okabe-Ito",
+  "source_sha256": "f40ffb243f79ec2c80edd6b1a640ac63ff889143c06c967f4f08f2343ad866ac",
+  "upstream_sources": {
+    "P3/results/run/posthoc_flux_tracking.csv": "43e4084cc2638f4107937a95c166f0342cfdb75053f53c0a7bf3f98093dfb4e3",
+    "P3/results/run/report.md": "f2665b5b61a07602c773b7377c352517cd488ce9d8c16d07dbbe8b47edc5d3e2"
+  }
+}

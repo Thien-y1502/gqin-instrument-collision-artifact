@@ -1,0 +1,18 @@
+{
+ "data_gauge_symmetry_max_abs": 2.1752593171164847e-08,
+ "meanfield_vs_exact_J0_max_abs": 5.8487127363449076e-08,
+ "equivariance_GQIN": 4.3109536281054327e-16,
+ "max_norm_GQIN": 1.0,
+ "equivariance_GQIN-noT": 4.616450859790452e-16,
+ "max_norm_GQIN-noT": 1.0,
+ "equivariance_QIN-noneq": 0.24672860862244134,
+ "max_norm_QIN-noneq": 1.0,
+ "equivariance_CanonGNN": 6.771522245304832e-15,
+ "max_norm_CanonGNN": 3.6293294420788405,
+ "equivariance_MPNN": 0.6017604253299055,
+ "max_norm_MPNN": 2.9068571525040374,
+ "equivariance_MeanField": 2.5335231040299946e-15,
+ "max_norm_MeanField": 1.0,
+ "transport_free_flux_spread": 0.0,
+ "PASS": true
+}

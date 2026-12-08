@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_PRESERVED_UNALTERED",
+  "files_sha256": {
+    "p1_summary_json": "2d949f978c7e09752230b226fc09eb78cc0217354f70628a355f9fdb45c086fc",
+    "p3_data_npz": "3aeecf263599d6f1dae44ba5fb70a63105be32199f14fc7608d8ff0256bdaf22",
+    "p3_table_main_csv": "6d2cbbbb8f8ad52ce7494bac8ee546a516ac37332aacd5403fd61b29b4c67547",
+    "p3_equivariance_csv": "df9f64cd4a599db3bf50114948e5eb887016b91e23c4fa857047434637bb83a3",
+    "p3_flux_csv": "b802884b03e397c0fb101d659a9bfc6e979813ba6fc5219db858dd2c00a80323",
+    "p3_confirm_stats_csv": "5c13b1e6e4431dbb229e5d174af922946cd3f887058b0fd90d51b1a4fbf601b0"
+  },
+  "p1_xxz_n6_key_metrics": {},
+  "p3_table_rows": 24,
+  "p3_confirm_rows": 14
+}

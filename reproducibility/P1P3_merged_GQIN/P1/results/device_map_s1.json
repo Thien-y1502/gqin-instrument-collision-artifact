@@ -1,0 +1,9 @@
+{
+ "spin_R1|QIN-herald": "cpu",
+ "device_lagos|QIN-herald": "cpu",
+ "spin_R1|LocalKraus": "cpu",
+ "device_lagos|LocalKraus": "cpu",
+ "device_lagos|MPNN": "cuda",
+ "spin_R1|MPNN-proj": "cuda",
+ "spin_R1|MeanField": "cpu"
+}

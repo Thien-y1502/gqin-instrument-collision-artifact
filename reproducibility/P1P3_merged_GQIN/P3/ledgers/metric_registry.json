@@ -1,0 +1,61 @@
+{
+ "project_id": "QIN-P3-GQIN",
+ "metrics": [
+  {
+   "metric_id": "trace_distance_test",
+   "formula": "mean over sites and steps of (1/2)|r_hat - r|",
+   "population": "80 test systems",
+   "conditioning": "model",
+   "numerator": "none",
+   "denominator": "none",
+   "unit": "trace distance",
+   "orientation": "minimize",
+   "independent_unit": "system",
+   "aggregation": "seed-averaged per system; paired bootstrap",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/traj_errors.npz"
+  },
+  {
+   "metric_id": "equivariance_error",
+   "formula": "max over sites of D(f(G.x), G.f(x)) for random local gauges",
+   "population": "test systems x 8 gauges",
+   "conditioning": "model",
+   "numerator": "none",
+   "denominator": "none",
+   "unit": "trace distance",
+   "orientation": "minimize",
+   "independent_unit": "system",
+   "aggregation": "mean and max",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/equivariance.csv"
+  },
+  {
+   "metric_id": "invalid_fraction",
+   "formula": "fraction of predicted states with |r| > 1 + 1e-5",
+   "population": "all predictions",
+   "conditioning": "model",
+   "numerator": "invalid",
+   "denominator": "predictions",
+   "unit": "fraction",
+   "orientation": "minimize",
+   "independent_unit": "system",
+   "aggregation": "pooled",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/validity.csv"
+  },
+  {
+   "metric_id": "flux_sweep_error",
+   "formula": "trace distance as a function of flux on twisted XXZ rings",
+   "population": "flux sweep set",
+   "conditioning": "model, flux",
+   "numerator": "none",
+   "denominator": "none",
+   "unit": "trace distance",
+   "orientation": "minimize",
+   "independent_unit": "system",
+   "aggregation": "curve",
+   "undefined_policy": "UNDEFINED",
+   "data_source": "results/flux.csv"
+  }
+ ]
+}

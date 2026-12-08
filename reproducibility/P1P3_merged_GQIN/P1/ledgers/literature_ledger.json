@@ -1,0 +1,162 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "search_boundary": {
+  "date_started": "2026-10-23",
+  "last_refreshed": "2026-10-25",
+  "sources": [
+   "arXiv",
+   "APS",
+   "Springer",
+   "J. Stat. Phys."
+  ],
+  "date_range": "2012-2026",
+  "query_families": [
+   "density matrix attention CPTP",
+   "open quantum walk GNN",
+   "transfer tensor positivity",
+   "collision model learning",
+   "Born rule attention",
+   "local reduced dynamics learning",
+   "Kraus message passing",
+   "gradient-descent QPT Kraus"
+  ],
+  "forward_backward_snowballing": true,
+  "unresolved_access_gaps": []
+ },
+ "papers": [
+  {
+   "id": "DMRNN2026",
+   "title": "Density Matrix RNN (DM-RNN): a quantum information theoretic framework for modeling musical context and polyphony",
+   "year": 2026,
+   "venue": "arXiv 2601.04592",
+   "publication_type": "preprint",
+   "doi": "10.48550/arXiv.2601.04592",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "musical context modelling",
+   "assumptions": [
+    "single hidden density matrix"
+   ],
+   "technical_object": "Choi-parameterised CPTP recurrence",
+   "method": "conceptual framework",
+   "guarantee": "CP by construction, TP approximate (epsilon)",
+   "evaluation": "none",
+   "limitations": [
+    "no experiments",
+    "no message passing"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Attal2012",
+   "title": "Open quantum random walks",
+   "year": 2012,
+   "venue": "Journal of Statistical Physics 147",
+   "publication_type": "journal",
+   "doi": "10.1007/s10955-012-0491-0",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "quantum walks with dissipation on graphs",
+   "assumptions": [
+    "fixed operators"
+   ],
+   "technical_object": "CPTP walk on graph nodes",
+   "method": "theory",
+   "guarantee": "CPTP",
+   "evaluation": "theory",
+   "limitations": [
+    "not learned",
+    "linear routing"
+   ],
+   "verification_status": "UNVERIFIED"
+  },
+  {
+   "id": "Dernbach2019",
+   "title": "Quantum walk neural networks with feature dependent coins",
+   "year": 2019,
+   "venue": "Applied Network Science 4",
+   "publication_type": "journal",
+   "doi": "10.1007/s41109-019-0188-2",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "graph learning with quantum walks",
+   "assumptions": [
+    "classical features"
+   ],
+   "technical_object": "learned coin quantum walk diffusion",
+   "method": "QWNN",
+   "guarantee": "none",
+   "evaluation": "graph benchmarks",
+   "limitations": [
+    "no density-matrix states"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Ahmed2023",
+   "title": "Gradient-descent quantum process tomography by learning Kraus operators",
+   "year": 2023,
+   "venue": "Physical Review Letters 130, 150402",
+   "publication_type": "journal",
+   "doi": "10.1103/PhysRevLett.130.150402",
+   "primary_source": true,
+   "closest_work": false,
+   "problem": "process tomography",
+   "assumptions": [
+    "single channel"
+   ],
+   "technical_object": "Stiefel Kraus parameterisation",
+   "method": "constrained gradient descent",
+   "guarantee": "CPTP",
+   "evaluation": "random processes up to 5 qubits",
+   "limitations": [
+    "no routing/graph"
+   ],
+   "verification_status": "PARTIAL"
+  },
+  {
+   "id": "Inferring2022",
+   "title": "Inferring Markovian quantum master equations of few-body observables in interacting spin chains (arXiv 2201.11599)",
+   "year": 2022,
+   "venue": "arXiv 2201.11599",
+   "publication_type": "preprint",
+   "doi": "10.48550/arXiv.2201.11599",
+   "primary_source": true,
+   "closest_work": true,
+   "problem": "learn local reduced generators",
+   "assumptions": [
+    "Markovian local generator"
+   ],
+   "technical_object": "learned local Lindbladian",
+   "method": "fitting",
+   "guarantee": "physical generator",
+   "evaluation": "spin chains",
+   "limitations": [
+    "fixed routing, no message passing"
+   ],
+   "verification_status": "UNVERIFIED"
+  },
+  {
+   "id": "EventGraph2026",
+   "title": "Quantum framework for event graphs (arXiv 2608.06058)",
+   "year": 2026,
+   "venue": "arXiv 2608.06058",
+   "publication_type": "preprint",
+   "doi": "10.48550/arXiv.2608.06058",
+   "primary_source": true,
+   "closest_work": false,
+   "problem": "event graph modelling",
+   "assumptions": [
+    "global density operator"
+   ],
+   "technical_object": "Kraus-channel message passing (conceptual)",
+   "method": "framework",
+   "guarantee": "none",
+   "evaluation": "none validated",
+   "limitations": [
+    "no implementation results"
+   ],
+   "verification_status": "UNVERIFIED"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:02:42.734502+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "e4240cc6d542081c4f85753f7db5ce4bc096c6c6527daca81c463b7dfce907f9"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "b411d26a4c4339773d0469c704fbeef9c98629bb4e1ac0e9a237820ee9867618"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "8018132262117115df70c7bf8b94ea06431a72abd6e7c8843fd43d1e5a315149"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "e0705e67f08f3260f5fa71e5fd2766d78133450d39ca549ba488e45f5a809efd"
+    }
+  ],
+  "notes": "V2 IEEE STIX figure comparing training-gauge vs. random-gauge generalization."
+}

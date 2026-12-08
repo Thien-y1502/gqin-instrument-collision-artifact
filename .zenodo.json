@@ -1,0 +1,25 @@
+{
+  "title": "Instrument-Collision Quantum Message Passing for Open Spin Dynamics: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility code, CPU ring-scaling N=6..12 benchmarks, and vector figure generators for gauge-covariant quantum instrument networks.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "quantum-dynamics",
+    "open-quantum-systems",
+    "gauge-equivariance",
+    "quantum-instruments",
+    "reproducibility"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

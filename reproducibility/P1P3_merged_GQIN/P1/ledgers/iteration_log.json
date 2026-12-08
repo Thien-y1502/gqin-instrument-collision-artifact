@@ -1,0 +1,22 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "iterations": [
+  {
+   "id": "AM1",
+   "date": "2026-10-25",
+   "trigger": "Programme lessons (Papers 2-4): a same-information physics challenger is required; compute budget of the frozen grid (~6-8 CPU h) measured before any run.",
+   "evidence_examined": [
+    "timing of single training steps; no training or test results exist"
+   ],
+   "final_test_examined": false,
+   "diagnosis": "Contract lacked a same-information physics baseline; LR selection at full length is costly without affecting reported evidence.",
+   "change": "Add MeanField (E1 only, exact mean-field Lindblad of the generating model, verified 5.8e-6 vs exact at J=0); LR-selection pilot 500 steps on seed 100 (reported runs: 5 seeds x 1500 steps unchanged); Kraus operators memoised per rollout (bitwise-identical outputs, verified).",
+   "scientific_justification": "Amendment before any training; adds a challenger; selection protocol shortened uniformly for all models.",
+   "seeds_removed": [],
+   "metrics_removed": [],
+   "previous_test_demoted_to_development": false,
+   "independent_confirmation_plan": "NOT_REQUIRED (no test inspected)",
+   "decision": "FREEZE"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "dataset": "spin_R1",
+ "model": "Persistence",
+ "seed": 0,
+ "lr": 0.001,
+ "steps": 1500,
+ "n_params": 1,
+ "device": "cpu",
+ "scientific_hash": "136c8a00e7cba388",
+ "resumed_from_step": 0,
+ "val_td": 0.4277961254119873,
+ "train_time_s": 0.0001251697540283203,
+ "hist": [],
+ "test_rollout_time_s": 0.001363515853881836,
+ "test_N8_rollout_time_s": 0.0013082027435302734
+}

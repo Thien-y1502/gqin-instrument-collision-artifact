@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:00:45.936570+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "910da96072087f4f7fd0e81590f2e5c77d229f9889069596867b28e0c49b7aa9"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "77bd3835297f9fdab55bbf2b811f04e7732776634b34e0f2a5b6b0c5777f09e3"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "f33bc333bb496f7cb4daeaf5f3c01f94b9c3f3d1d3f4aff417cff4eb35ef4fbf"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "2b6693882d804ef5a1ed2f1e9a1a838500cd41bdb6f2276eedf370a0d37e5f82"
+    }
+  ],
+  "notes": "V2 IEEE STIX figure for rollout error curves on XXZ and FakeLagosV2."
+}

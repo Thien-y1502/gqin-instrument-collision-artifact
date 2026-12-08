@@ -1,0 +1,105 @@
+{
+ "project_id": "QIN-P1-CORE",
+ "datasets": [
+  {
+   "id": "D1",
+   "name": "spin_R1",
+   "version": "data/spin_R1.npz",
+   "source": "this study (QuTiP Liouvillian + expm_multiply)",
+   "license": "generated",
+   "population_or_system": "dissipative XXZ ring",
+   "observation_unit": "trajectory of local Bloch vectors",
+   "independent_statistical_unit": "trajectory",
+   "target_definition": "Bloch vectors k=0..40",
+   "time_range": "t in [0,10]",
+   "preprocessing_fit_scope": "none",
+   "split": {
+    "policy": "train/val/test/test_N8 by seed",
+    "entity_grouping": "trajectory",
+    "temporal_ordering": "training k<=10",
+    "split_hash": "seeds 1000,2000,3000,4000",
+    "test_locked": true
+   },
+   "counts": {
+    "total": 512,
+    "train": 256,
+    "validation": 64,
+    "test": 192,
+    "positive_by_split": {}
+   },
+   "leakage_audit": {
+    "train_test_overlap": "CHECKED_NONE",
+    "duplicate_near_duplicate": "NOT_APPLICABLE",
+    "entity_identity_overlap": "CHECKED_NONE",
+    "future_information": "CHECKED_NONE",
+    "target_derived_features": "CHECKED_NONE",
+    "global_preprocessing_fit": "CHECKED_NONE",
+    "selection_on_test": "CHECKED_NONE",
+    "other": [
+     "mesolve cross-check 4.2e-7"
+    ]
+   },
+   "missingness": "none",
+   "known_biases": [
+    "mean-field closure"
+   ],
+   "expected_shift": [
+    "N=8"
+   ],
+   "exclusions": [
+    "none"
+   ],
+   "provenance_verified": true
+  },
+  {
+   "id": "D2",
+   "name": "device_lagos",
+   "version": "data/device_lagos.npz",
+   "source": "this study (Qiskit Aer, FakeLagosV2)",
+   "license": "generated",
+   "population_or_system": "7-qubit heavy-hex noise model",
+   "observation_unit": "trajectory of per-qubit Bloch vectors",
+   "independent_statistical_unit": "trajectory",
+   "target_definition": "Bloch vectors k=0..16",
+   "time_range": "16 layers",
+   "preprocessing_fit_scope": "none",
+   "split": {
+    "policy": "train/val/test by seed",
+    "entity_grouping": "trajectory",
+    "temporal_ordering": "training k<=5",
+    "split_hash": "seeds 11,12,13",
+    "test_locked": true
+   },
+   "counts": {
+    "total": 448,
+    "train": 256,
+    "validation": 64,
+    "test": 128,
+    "positive_by_split": {}
+   },
+   "leakage_audit": {
+    "train_test_overlap": "CHECKED_NONE",
+    "duplicate_near_duplicate": "NOT_APPLICABLE",
+    "entity_identity_overlap": "CHECKED_NONE",
+    "future_information": "CHECKED_NONE",
+    "target_derived_features": "CHECKED_NONE",
+    "global_preprocessing_fit": "CHECKED_NONE",
+    "selection_on_test": "CHECKED_NONE",
+    "other": [
+     "2000-shot tomography noise on train/val only; 2.8% invalid targets"
+    ]
+   },
+   "missingness": "none",
+   "known_biases": [
+    "simulated device"
+   ],
+   "expected_shift": [
+    "none"
+   ],
+   "exclusions": [
+    "none"
+   ],
+   "provenance_verified": true
+  }
+ ]
+}

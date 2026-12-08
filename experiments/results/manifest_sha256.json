@@ -1,0 +1,82 @@
+[
+  {
+    "file": "checkpoints_cpu/CanonGNN_seed0_cpu.json",
+    "bytes": 669,
+    "sha256": "ab2829722e215507d3e25ae42f3a241d99d13c40c6ed60687e511992145c0b54"
+  },
+  {
+    "file": "checkpoints_cpu/CanonGNN_seed0_cpu.pt",
+    "bytes": 180165,
+    "sha256": "97cb2626f04bf83abe0d22cda0dfc3ffd681efa41eb5acc7547e13d01efb9afb"
+  },
+  {
+    "file": "checkpoints_cpu/GQIN-noT_seed0_cpu.json",
+    "bytes": 669,
+    "sha256": "2c612ba35c8d93c13e5d0af94c6cfd8fb468bb62577aa9d7eb28fbd3ebc628bc"
+  },
+  {
+    "file": "checkpoints_cpu/GQIN-noT_seed0_cpu.pt",
+    "bytes": 265305,
+    "sha256": "859636abd411779ff4a6efd190c30f391ae5e58f3314545317f01144ac1ed16f"
+  },
+  {
+    "file": "checkpoints_cpu/GQIN_seed0_cpu.json",
+    "bytes": 670,
+    "sha256": "bd7724f8caac7e63d0ce7bd8a0f0ca0f2a6f66c24fdaf9749037d8a5b090bc6e"
+  },
+  {
+    "file": "checkpoints_cpu/GQIN_seed0_cpu.pt",
+    "bytes": 274473,
+    "sha256": "0291b9d2ac59198961ef62a75c8a437a8630df3df43e0f2e9ac79f9e2daa20d6"
+  },
+  {
+    "file": "checkpoints_cpu/MPNN_seed0_cpu.json",
+    "bytes": 667,
+    "sha256": "528738b90fff07f7a21870a29b0c4775e46e195100a6b04399d0f241defa9a13"
+  },
+  {
+    "file": "checkpoints_cpu/MPNN_seed0_cpu.pt",
+    "bytes": 192317,
+    "sha256": "12951e925e63cc9c2a94857288f52d7d23b9f7901405da2e0200ec23065f35e7"
+  },
+  {
+    "file": "checkpoints_cpu/QIN-noneq_seed0_cpu.json",
+    "bytes": 678,
+    "sha256": "61ab63e0a6efb1109aca6ec341e88d39d5cb6cdffcfe53781d4679e10bb3ecaf"
+  },
+  {
+    "file": "checkpoints_cpu/QIN-noneq_seed0_cpu.pt",
+    "bytes": 280677,
+    "sha256": "cc19565b4ca58624c3bca97de8a5e957f79816467dbd91f3cf89730abd3afdaa"
+  },
+  {
+    "file": "frozen_p1_p3_verification.json",
+    "bytes": 709,
+    "sha256": "abe70f499e81c657c0d34dbeb33a5e4b0473e47222db38928f4184404044065e"
+  },
+  {
+    "file": "ring_scaling_gauge_invariance.csv",
+    "bytes": 2701,
+    "sha256": "9a18583915fc9543914db813567abb7e7c576b8914fd6250d5aa8898448df56c"
+  },
+  {
+    "file": "ring_scaling_holonomy.csv",
+    "bytes": 11257,
+    "sha256": "1b84a1c9d32f8276a419b4f979985379b20e42133ff8d1968dc01386c34cf301"
+  },
+  {
+    "file": "ring_scaling_n8_exact_eval.csv",
+    "bytes": 381,
+    "sha256": "07e821e4e3a6553c8e2daabb3f263f167c75b72b2f37da9a9ef192681d58eedc"
+  },
+  {
+    "file": "ring_scaling_params_runtime.csv",
+    "bytes": 2113,
+    "sha256": "ab8a63dfe43d3c61457a2800321c2cd4a1ed953ba21a7424bb845f00c5fbfe91"
+  },
+  {
+    "file": "ring_scaling_summary.json",
+    "bytes": 20008,
+    "sha256": "7e05444ed87c02ca04a37126a642da83d6783972970c367fee0d46f9fd4e9c35"
+  }
+]

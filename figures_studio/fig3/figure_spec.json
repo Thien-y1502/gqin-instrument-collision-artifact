@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig3",
+  "title": "Fixed-Hamiltonian Extrapolation Accuracy and Parameter Counts",
+  "palette": "Okabe-Ito",
+  "source_sha256": "a6bdc34fe11f6d467087ba1c0bc085cd88391b9209b547d9e5aa9116d1e94a3e",
+  "upstream_sources": {
+    "P1/results/analysis/summary.json": "2d949f978c7e09752230b226fc09eb78cc0217354f70628a355f9fdb45c086fc",
+    "P1/benchmark_view/p6_results.json": "b8c423940524b95199b1d6651d37c90288bd087b5c3c310f8138493c1b0ef88d"
+  }
+}

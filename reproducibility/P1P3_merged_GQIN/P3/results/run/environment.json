@@ -1,0 +1,7 @@
+{
+ "device": "cpu",
+ "torch": "2.14.0+cpu",
+ "cuda": null,
+ "code_sha256": "e2381aa2d8634e7cc60e916d0ce3f89e7c245c9e2f182017c571cf5a9e295ac6",
+ "quick": false
+}

@@ -1,0 +1,8 @@
+{
+ "spin_R1|NODE-MPNN": "cpu",
+ "spin_R1|QIN": "cpu",
+ "device_lagos|QIN": "cpu",
+ "spin_R1|QIN-free": "cpu",
+ "device_lagos|GRU-MPNN": "cpu",
+ "spin_R1|Transformer": "cpu"
+}

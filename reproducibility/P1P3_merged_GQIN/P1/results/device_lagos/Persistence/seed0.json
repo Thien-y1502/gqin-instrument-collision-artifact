@@ -1,0 +1,15 @@
+{
+ "dataset": "device_lagos",
+ "model": "Persistence",
+ "seed": 0,
+ "lr": 0.001,
+ "steps": 1500,
+ "n_params": 1,
+ "device": "cpu",
+ "scientific_hash": "c76bc53561c70e48",
+ "resumed_from_step": 0,
+ "val_td": 0.41533809900283813,
+ "train_time_s": 0.0001239776611328125,
+ "hist": [],
+ "test_rollout_time_s": 0.0015990734100341797
+}
