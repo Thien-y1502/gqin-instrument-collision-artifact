@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "Instrument-Collision Quantum Message Passing for Open Spin Dynamics — Reproducibility & Figure Artifact"
+title: "Gauge-Equivariant Quantum Instrument--Collision Networks for Open Spin Dynamics — Reproducibility & Figure Artifact"
 version: "1.0.0"
 date-released: "2026-12-09"
 license: MIT

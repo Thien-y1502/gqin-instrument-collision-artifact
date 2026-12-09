@@ -1,16 +1,13 @@
 {
-  "title": "Instrument-Collision Quantum Message Passing for Open Spin Dynamics: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility code, CPU ring-scaling N=6..12 benchmarks, and vector figure generators for gauge-covariant quantum instrument networks.",
+  "title": "Gauge-Equivariant Quantum Instrument--Collision Networks for Open Spin Dynamics: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Verified reproducibility artifact, CPU ring-scaling scripts, and V2 vector figures for Gauge-Equivariant Quantum Instrument--Collision Networks (GQIN).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "quantum-dynamics",
-    "open-quantum-systems",
-    "gauge-equivariance",
-    "quantum-instruments",
-    "reproducibility"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

@@ -96,7 +96,7 @@ ax3.set_title("(c) Constant-width CPU scaling")
 qk.style_axes(ax3)
 qk.ortho_callout(
     ax3, r"GQIN slope $-0.004$" + "\n" + r"$0.0040\times 4^{12}$ params",
-    xy=(10, 0.998), xytext=(6.4, 1.72),
+    xy=(8, 1.266), xytext=(9.3, 1.78),
     color=OI["blue"], mode="hv", fontsize=8.5,
 )
 
