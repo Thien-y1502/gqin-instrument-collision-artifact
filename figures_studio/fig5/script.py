@@ -33,7 +33,7 @@ col_map = {
 }
 order = ["GQIN", "QIN-noneq", "QIN-noneq+aug", "CanonGNN", "GQIN-noT", "MPNN"]
 
-fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.05), sharey=True, constrained_layout=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.10), sharey=True, constrained_layout=True)
 
 for idx, (reg, title) in enumerate([
     ("training_gauge", r"(a) Training-gauge test ($n=80$ each)"),
@@ -51,15 +51,19 @@ for idx, (reg, title) in enumerate([
         ax.plot(v2, y[p] - 0.12, "s", markerfacecolor="white", color=c, markersize=5.4, markeredgewidth=1.35, zorder=4)
 
     if idx == 1:
-        qk.ortho_callout(
-            ax, "4.7% confirmation\nadvantage (GQIN)",
-            xy=(0.0607, 2.88), xytext=(0.145, 2.35),
-            color=OI["green"], mode="vh", fontsize=8.5,
+        qk.add_clean_lateral_callout(
+            ax,
+            xy=(float(sub["QIN-noneq+aug"]["fresh_80"]), 2.88),
+            xytext=(0.20, 4.88),
+            text="4.7% confirmation\nadvantage (GQIN)",
+            color=OI["green"], side="right", shrinkB=6.5, fontsize=8.5, bold=False,
         )
-        qk.ortho_callout(
-            ax, "17.1% non-physical\n(trace/PSD breach)",
-            xy=(0.350, 0.0), xytext=(0.13, 0.72),
-            color=OI["black"], mode="vh", fontsize=8.5,
+        qk.add_clean_lateral_callout(
+            ax,
+            xy=(float(sub["MPNN"]["orig_80"]), 0.12),
+            xytext=(0.17, 1.55),
+            text="17.1% non-physical\n(trace/PSD breach)",
+            color=OI["black"], side="right", shrinkB=6.5, fontsize=8.5, bold=False,
         )
 
     ax.set_yticks(y)
@@ -70,7 +74,7 @@ for idx, (reg, title) in enumerate([
     ax.set_xticklabels(["0.05", "0.10", "0.20", "0.40"])
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_ylim(-0.65, len(order) - 0.35)
-    ax.set_xlabel("Mean local trace distance D (log scale)")
+    ax.set_xlabel(r"Mean local trace distance $D$ (log scale)")
     ax.set_title(title)
     qk.style_axes(ax)
     ax.grid(axis="y", visible=False)

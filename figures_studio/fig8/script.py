@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 
 OUT = Path(__file__).resolve().parent
 PAPER_DIR = OUT.parents[1]
@@ -31,7 +30,7 @@ styles = {
     "MPNN": (OI["black"], (0, (4, 1.5, 1, 1.5)), "D"),
 }
 
-fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.05), constrained_layout=True)
+fig, axes = plt.subplots(1, 3, figsize=(8.65, 3.25), constrained_layout=True)
 
 # Panel (a): Gauge equivariance residual vs. ring size N
 ax1 = axes[0]
@@ -45,15 +44,18 @@ for m in ["GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT", "MPNN"]:
 
 ax1.set_yscale("log")
 ax1.set_xticks(Ns)
-ax1.set_ylim(2e-16, 1e1)
+ax1.set_xlim(5.5, 12.5)
+ax1.set_ylim(2e-16, 2e6)
 ax1.set_xlabel("Ring size $N$")
 ax1.set_ylabel("Mean gauge residual (log scale)")
-ax1.set_title("(a) Gauge equivariance ($N=6$–$12$)")
+ax1.set_title("(a) Gauge equivariance ($N=6$ to $12$)")
 qk.style_axes(ax1)
-qk.ortho_callout(
-    ax1, "MPNN 23–25%\ninvalid states",
-    xy=(10, 1.01), xytext=(7.8, 1e-6),
-    color=OI["black"], mode="vh", fontsize=8.5,
+qk.add_clean_lateral_callout(
+    ax1,
+    xy=(10, 1.01),
+    xytext=(9.0, 45.0),
+    text="MPNN: 23–25%\ninvalid states",
+    color=OI["black"], side="left", ha="center", va="bottom", shrinkB=6.5, fontsize=8.5, bold=False,
 )
 
 # Panel (b): Loop-flux detection at phi = pi vs. ring size N
@@ -66,15 +68,19 @@ for m in ["GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT"]:
     ]
     ax2.plot(Ns, vals, color=c, linestyle=ls, marker=mk, markersize=5.2, linewidth=1.6, zorder=4)
 ax2.set_xticks(Ns)
+ax2.set_xlim(5.5, 12.5)
 ax2.set_ylim(-0.004, 0.058)
 ax2.set_xlabel("Ring size $N$")
 ax2.set_ylabel(r"Flux shift $D(\rho(\pi), \rho(0))$")
 ax2.set_title(r"(b) Loop holonomy ($\varphi=\pi$)")
 qk.style_axes(ax2)
-qk.ortho_callout(
-    ax2, "GQIN-noT = 0.0\nacross all N",
-    xy=(8, 0.0), xytext=(7.8, 0.011),
-    color=OI["purple"], mode="vh", fontsize=8.5,
+qk.add_clean_lateral_callout(
+    ax2,
+    xy=(8, 0.0),
+    xytext=(8.6, 0.0058),
+    text="GQIN-noT = 0.0\nacross all $N$",
+    color=OI["purple"], side="left", ha="center", va="bottom", shrinkB=6.5, fontsize=8.5, bold=False,
+    bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=OI["purple"], lw=0.80, alpha=0.92),
 )
 
 # Panel (c): CPU rollout time & params/4^N compression across 4^N Hilbert dimension
@@ -89,20 +95,23 @@ for m in ["GQIN", "QIN-noneq", "CanonGNN", "MPNN"]:
 
 ax3.set_xticks(Ns)
 ax3.set_xticklabels([f"{n}\n($4^{{{n}}}$)" for n in Ns])
-ax3.set_ylim(0.4, 2.05)
+ax3.set_xlim(5.5, 12.5)
+ax3.set_ylim(0.4, 2.25)
 ax3.set_xlabel(r"Ring size $N$ (density dim $4^N$)")
-ax3.set_ylabel("CPU rollout time (ms / traj)")
+ax3.set_ylabel("CPU rollout time (ms/traj)")
 ax3.set_title("(c) Constant-width CPU scaling")
 qk.style_axes(ax3)
-qk.ortho_callout(
-    ax3, r"GQIN slope $-0.004$" + "\n" + r"$0.0040\times 4^{12}$ params",
-    xy=(8, 1.266), xytext=(9.3, 1.78),
-    color=OI["blue"], mode="hv", fontsize=8.5,
+qk.add_clean_lateral_callout(
+    ax3,
+    xy=(8, 1.266),
+    xytext=(9.4, 1.78),
+    text=r"GQIN slope $-0.004$ ms/site" + "\n" + r"$0.0040\times 4^{12}$ params",
+    color=OI["blue"], side="left", ha="center", va="bottom", shrinkB=6.5, fontsize=8.5, bold=False,
 )
 
 handles, labels = ax1.get_legend_handles_labels()
 qk.place_top_legend(
-    fig, handles, labels, ncol=5, y=0.87, top_margin=0.83, fontsize=9.0,
+    fig, handles, labels, ncol=5, y=0.87, top_margin=0.82, fontsize=8.8,
     columnspacing=1.0, handletextpad=0.35,
 )
 

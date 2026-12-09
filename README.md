@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Verified reproducibility artifact, CPU ring-scaling scripts, and V2 vector figures for Gauge-Equivariant Quantum Instrument--Collision Networks (GQIN).
+Reproducibility code, benchmark data, and vector figures for Gauge-Equivariant Quantum Instrument--Collision Networks.
 
 ## Repository Structure
 

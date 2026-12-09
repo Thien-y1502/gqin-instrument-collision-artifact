@@ -34,15 +34,17 @@ styles = {
     "Transformer": ("#475569", "<", 6.5),
 }
 
-fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.35), constrained_layout=True)
+# Small horizontal log-scale dodge for tightly clustered high-parameter models (~60k-101k)
+x_dodge = {
+    "MPNN": 0.90,
+    "MPNN-proj": 1.00,
+    "NODE-MPNN": 1.12,
+}
+
+fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.45), constrained_layout=True)
 
 panels = [
-    ("xxz_n6", r"(a) XXZ spin chain ($N=6$)", (0.015, 0.056)),
-    ("fakelagos_n7", r"(b) \texttt{FakeLagosV2} ($N=7$)", (0.044, 0.095)),
-]
-# Use pure mathtext/plain font for title without raw \texttt
-panels = [
-    ("xxz_n6", r"(a) XXZ spin chain ($N=6$)", (0.018, 0.055)),
+    ("xxz_n6", r"(a) XXZ spin chain ($N=6$)", (0.018, 0.056)),
     ("fakelagos_n7", r"(b) FakeLagosV2 ($N=7$)", (0.044, 0.095)),
 ]
 
@@ -51,18 +53,19 @@ for idx, (task, title, ylim) in enumerate(panels):
     sub = [r for r in rows if r["task"] == task]
     ss_val = float(sub[0]["steady_state_td"])
     ax.axhline(ss_val, color="#475569", linestyle="--", linewidth=1.1, zorder=1)
-    ax.text(
-        180 if idx == 0 else 4500, ss_val + (0.0012 if idx == 0 else 0.0018),
-        f"Steady-state ref. ({ss_val:.4f})",
-        fontsize=8.5, color="#334155", ha="left", va="bottom",
-    )
+    if idx == 0:
+        ax.text(170, ss_val + 0.0012, f"Steady-state ref. ({ss_val:.4f})",
+                fontsize=8.5, color="#334155", ha="left", va="bottom")
+    else:
+        ax.text(14500, ss_val + 0.0016, f"Steady-state ref. ({ss_val:.4f})",
+                fontsize=8.5, color="#334155", ha="center", va="bottom")
 
     by_m = {r["model"]: r for r in sub}
     for m, (col, mk, ms) in styles.items():
         if m not in by_m:
             continue
         r = by_m[m]
-        xp = float(r["n_params"])
+        xp = float(r["n_params"]) * x_dodge.get(m, 1.0)
         yv = float(r["extrap_td"])
         ci = float(r["ci95"])
         ax.errorbar(
@@ -73,38 +76,43 @@ for idx, (task, title, ylim) in enumerate(panels):
 
     if idx == 0:
         r_qin = by_m["QIN"]
-        qk.ortho_callout(
-            ax, r"QIN ($416$ params)" + "\n" + r"$165\times$ smaller",
+        qk.add_clean_lateral_callout(
+            ax,
             xy=(float(r_qin["n_params"]), float(r_qin["extrap_td"])),
-            xytext=(900, 0.0495), color=OI["blue"], mode="hv", fontsize=8.5,
+            xytext=(1050, 0.0508),
+            text=r"QIN (416 params)" + "\n" + r"$165\times$ smaller",
+            color=OI["blue"], side="right", shrinkB=7.0, fontsize=8.5, bold=False,
         )
     else:
         r_qin = by_m["QIN"]
         r_node = by_m["NODE-MPNN"]
-        qk.ortho_callout(
-            ax, "QIN (2,880 params)\n0.0673 D",
+        node_xp = float(r_node["n_params"]) * x_dodge.get("NODE-MPNN", 1.0)
+        qk.add_clean_lateral_callout(
+            ax,
             xy=(float(r_qin["n_params"]), float(r_qin["extrap_td"])),
-            xytext=(4800, 0.0870), color=OI["blue"], mode="vh", fontsize=8.5,
+            xytext=(3800, 0.0555),
+            text="QIN (2,880 params)\n$D = 0.0673$",
+            color=OI["blue"], side="right", ha="center", shrinkB=6.5, fontsize=8.5, bold=False,
         )
         qk.add_clean_lateral_callout(
             ax,
-            xy=(float(r_node["n_params"]), float(r_node["extrap_td"])),
-            xytext=(24000, float(r_node["extrap_td"]) - 0.0005),
-            text="NODE-MPNN\n0.0548 D",
-            color=OI["black"], side="left", shrinkB=6.5, fontsize=8.5,
+            xy=(node_xp, float(r_node["extrap_td"])),
+            xytext=(128000, 0.0535),
+            text="NODE-MPNN\n$D = 0.0548$",
+            color=OI["black"], side="right", ha="left", shrinkB=7.0, fontsize=8.5, bold=False,
         )
 
     ax.set_xscale("log")
     ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_xlim(120 if idx == 0 else 1000, 180000)
+    ax.set_xlim(120 if idx == 0 else 1000, 195000 if idx == 0 else 430000)
     ax.set_ylim(*ylim)
     ax.set_xlabel("Trainable parameters (log scale)")
-    ax.set_ylabel("Mean extrapolation trace distance D" if idx == 0 else "")
+    ax.set_ylabel("Mean extrapolation trace distance $D$" if idx == 0 else "")
     ax.set_title(title)
     qk.style_axes(ax)
 
 handles, labels = axes[0].get_legend_handles_labels()
-qk.place_top_legend(fig, handles, labels, ncol=5, y=0.86, top_margin=0.82, fontsize=9.0, columnspacing=0.9, handletextpad=0.35)
+qk.place_top_legend(fig, handles, labels, ncol=5, y=0.87, top_margin=0.82, fontsize=8.8, columnspacing=0.9, handletextpad=0.35)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

@@ -33,7 +33,7 @@ styles = {
 xticks = [0.0, np.pi / 4, np.pi / 2, 3 * np.pi / 4, np.pi]
 xticklabels = ["0", r"$\pi/4$", r"$\pi/2$", r"$3\pi/4$", r"$\pi$"]
 
-fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.15), constrained_layout=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.60), constrained_layout=True)
 
 ax1 = axes[0]
 for m in ["Exact", "GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT"]:
@@ -49,14 +49,19 @@ for m in ["Exact", "GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT"]:
     )
 ax1.set_xticks(xticks)
 ax1.set_xticklabels(xticklabels)
+ax1.set_xlim(-0.18, np.pi + 0.18)
+ax1.set_ylim(-0.004, 0.066)
 ax1.set_xlabel(r"Gauge-invariant loop flux $\varphi$ (rad)")
 ax1.set_ylabel(r"Mean $D(\rho(\varphi), \rho(0))$")
-ax1.set_title("(a) Trajectory sensitivity to loop flux")
+ax1.set_title("(a) Trajectory sensitivity to loop flux", pad=6)
 qk.style_axes(ax1)
-qk.ortho_callout(
-    ax1, "GQIN-noT blind\n(zero flux response)",
-    xy=(3 * np.pi / 4, 0.001), xytext=(np.pi / 3, 0.013),
-    color=OI["purple"], mode="vh", fontsize=8.5,
+qk.add_clean_lateral_callout(
+    ax1,
+    xy=(3 * np.pi / 4, 0.0),
+    xytext=(3 * np.pi / 4, 0.0068),
+    text="GQIN-noT blind\n(zero flux response)",
+    color=OI["purple"], side="left", ha="center", va="bottom", shrinkB=6.5, fontsize=8.5, bold=False,
+    bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=OI["purple"], lw=0.80, alpha=0.92),
 )
 
 ax2 = axes[1]
@@ -70,22 +75,19 @@ for m in ["GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT", "MPNN"]:
         [p[0] for p in pts], [p[1] for p in pts],
         color=c, linestyle=ls, marker=mk, fillstyle=fs,
         markersize=5.2, markeredgewidth=1.2, linewidth=1.6,
-        label=m if m == "MPNN" else None, zorder=4,
+        label=m, zorder=4,
     )
 ax2.set_xticks(xticks)
 ax2.set_xticklabels(xticklabels)
+ax2.set_xlim(-0.18, np.pi + 0.18)
 ax2.set_xlabel(r"Gauge-invariant loop flux $\varphi$ (rad)")
-ax2.set_ylabel("Mean test trace distance D")
+ax2.set_ylabel(r"Mean test trace distance $D$")
 ax2.set_ylim(0.048, 0.090)
-ax2.set_title("(b) Prediction error across flux angles")
+ax2.set_title("(b) Prediction error across flux angles", pad=6)
 qk.style_axes(ax2)
 
-h1, l1 = ax1.get_legend_handles_labels()
-h2, l2 = ax2.get_legend_handles_labels()
-qk.place_top_legend(
-    fig, h1 + h2, l1 + l2, ncol=6, y=0.87, top_margin=0.83, fontsize=9.0,
-    columnspacing=0.9, handletextpad=0.35,
-)
+qk.place_panel_top_legend(ax1, ncol=3, fontsize=8.5, pad=6.0, title_above=True)
+qk.place_panel_top_legend(ax2, ncol=3, fontsize=8.5, pad=6.0, title_above=True)
 
 qk.export_figure(
     fig, OUT, "fig6", overleaf_pdf=OVERLEAF_PDF,

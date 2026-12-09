@@ -30,7 +30,7 @@ styles = {
     "MeanField": (OI["sky"], "-", "v"),
 }
 
-fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.25), constrained_layout=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.65), constrained_layout=True)
 
 ax1 = axes[0]
 cats = ["ID (6 sites)", "Random frames (6 sites)", "Exploratory (8 sites)"]
@@ -44,10 +44,11 @@ for m in ["GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT", "MPNN"]:
     ax1.plot(x, vals, color=c, linestyle=ls, marker=mk, markersize=5.4, linewidth=1.6, label=m, zorder=4)
 
 ax1.set_xticks(x)
-ax1.set_xticklabels(["ID\n(N=6, n=80)", "Random gauge\n(N=6, n=80)", "Transfer\n(N=8, n=10)"])
-ax1.set_ylabel("Mean local trace distance D")
+ax1.set_xticklabels(["ID\n($N=6, n=80$)", "Random gauge\n($N=6, n=80$)", "Transfer\n($N=8, n=10$)"])
+ax1.set_xlim(-0.20, 2.20)
+ax1.set_ylabel(r"Mean local trace distance $D$")
 ax1.set_ylim(0.0, 0.41)
-ax1.set_title("(a) Cross-regime and size transfer")
+ax1.set_title("(a) Cross-regime and size transfer", pad=6)
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
 
@@ -67,16 +68,18 @@ for p, m in enumerate(b_models):
         label="Random gauges" if p == 0 else None, zorder=3,
     )
 ax2.axvline(0.0, color="#111827", linewidth=1.1, linestyle="--", zorder=4)
-ax2.text(0.05, -0.30, "Steady-state\nref. (0.0)", fontsize=8.5, color="#334155", ha="left", va="center")
+ax2.text(0.03, 5.62, "Steady-state ref. (0.0)", fontsize=8.5, color="#334155", ha="left", va="center")
 ax2.set_yticks(yb)
 ax2.set_yticklabels(b_models)
 ax2.set_xlim(-0.62, 0.78)
-ax2.set_ylim(-0.65, len(b_models) - 0.35)
+ax2.set_ylim(-0.65, len(b_models) - 0.10)
 ax2.set_xlabel(r"Early-window transient skill $S_{\mathrm{trans}}$ ($t \leq 5$)")
-ax2.set_title("(b) Transient skill vs. steady-state ref.")
+ax2.set_title("(b) Transient skill vs. steady-state ref.", pad=6)
 qk.style_axes(ax2)
 ax2.grid(axis="y", visible=False)
-qk.place_top_legend(fig, ncol=4, y=0.83, top_margin=0.79, fontsize=9.0)
+
+qk.place_panel_top_legend(ax1, ncol=3, fontsize=8.5, pad=6.0, title_above=True)
+qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, pad=6.0, title_above=True)
 
 qk.export_figure(
     fig, OUT, "fig7", overleaf_pdf=OVERLEAF_PDF,

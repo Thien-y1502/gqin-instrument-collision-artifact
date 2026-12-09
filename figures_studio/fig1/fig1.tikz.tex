@@ -39,7 +39,7 @@
 % Stage Banners
 \node[banner, fill=fillBlue, text=oiBlue, minimum width=4.4cm] (b1) at (2.2, 6.4) {1. Local Field \& Boundary};
 \node[banner, fill=fillGreen, text=oiGreen, minimum width=11.1cm] (b2) at (10.65, 6.4) {2. Instrument Routing \& CPTP Collisions};
-\node[banner, fill=fillAmber, text=oiVerm, minimum width=4.6cm] (b3) at (19.0, 6.4) {3. Positive Marginal Output};
+\node[banner, fill=fillAmber, text=oiVerm, minimum width=4.6cm] (b3) at (19.65, 6.4) {3. Positive Marginal Output};
 
 % Column 1: 6-Site Ring & Unobserved Box
 \node[box=oiBlue, fill=fillBlue, minimum width=4.4cm, minimum height=4.1cm] (ringbox) at (2.2, 3.8) {};
@@ -80,7 +80,7 @@
     Born weight: $a_{ij} = \mathrm{Tr}\,\mathcal{I}_{ij}(\rho_i)$
 };
 
-\node[box=oiVerm, fill=fillVerm, minimum width=4.5cm, minimum height=2.2cm] (sender) at (7.3, 1.45) {
+\node[box=oiVerm, fill=fillVerm, minimum width=4.5cm, minimum height=2.15cm] (sender) at (7.3, 1.57) {
     {\color{oiVerm}\textbf{Sender Marginal State}}\\[5pt]
     Neighbor $\rho_j\;(j \in \mathcal{N}(i))$\\[3pt]
     Transported $\rho_{j\to i}$ (GQIN)
@@ -100,30 +100,30 @@
 };
 
 % Column 4: CPTP Branch Sum & Valid Local Output
-\node[box=oiAmber, fill=fillAmber, minimum width=4.6cm, minimum height=2.6cm] (sumbox) at (19.0, 4.45) {
+\node[box=oiAmber, fill=fillAmber, minimum width=4.6cm, minimum height=2.6cm] (sumbox) at (19.65, 4.45) {
     {\color{oiVerm}\textbf{CPTP Branch Sum}}\\[5pt]
     $\Phi_i(\boldsymbol{\rho}) = \Psi_{ii}(\mathcal{I}_{ii}(\rho_i))$\\[3pt]
     $+\sum_{j\in\mathcal{N}(i)} \Psi_{ij}(\mathcal{I}_{ij}(\rho_i) \otimes \rho_{j\to i})$
 };
 
-\node[box=oiBlue, fill=fillBlue, minimum width=4.6cm, minimum height=2.2cm] (outbox) at (19.0, 1.45) {
+\node[box=oiBlue, fill=fillBlue, minimum width=4.6cm, minimum height=2.2cm] (outbox) at (19.65, 1.45) {
     {\color{oiBlue}\textbf{Valid Local Output}}\\[5pt]
     $\rho_i^{(t+1)} \succeq 0,\;\;\mathrm{Tr}\,\rho_i^{(t+1)} = 1$\\[3pt]
     $\|\mathbf{r}_i^{(t+1)}\|_2 \le 1$ (Proposition 1)
 };
 
 % Bottom Bar: Canonical Local-Frame Conditioning
-\node[box=oiPurple, fill=fillPurple, minimum width=21.4cm, minimum height=1.75cm] (gqinbar) at (10.65, -2.05) {};
+\node[box=oiPurple, fill=fillPurple, minimum width=22.05cm, minimum height=1.75cm] (gqinbar) at (10.975, -2.05) {};
 \node[font=\rmfamily\fontsize{10}{12}\selectfont\bfseries, text=oiPurple!80!black, anchor=west] at (0.25, -1.52)
     {Canonical Local-Frame Conditioning (GQIN Mode --- Theorem 2):};
 
 \node[box=oiPurple, fill=white, minimum width=4.1cm, minimum height=0.72cm] (g1) at (2.5, -2.28)
     {Site Data $(\mathbf{h}_i, \mathbf{n}_i, R_{ij})$};
-\node[box=oiPurple, fill=white, minimum width=4.1cm, minimum height=0.72cm] (g2) at (7.8, -2.28)
+\node[box=oiPurple, fill=white, minimum width=4.1cm, minimum height=0.72cm] (g2) at (8.0, -2.28)
     {Local Frame $F_i \in SO(3)$};
-\node[box=oiPurple, fill=white, minimum width=4.6cm, minimum height=0.72cm] (g3) at (13.3, -2.28)
+\node[box=oiPurple, fill=white, minimum width=4.6cm, minimum height=0.72cm] (g3) at (13.7, -2.28)
     {Link Transport $\widetilde{R}_{ij} = F_i^\top R_{ij} F_j$};
-\node[box=oiPurple, fill=white, minimum width=4.0cm, minimum height=0.72cm] (g4) at (18.8, -2.28)
+\node[box=oiPurple, fill=white, minimum width=4.0cm, minimum height=0.72cm] (g4) at (19.45, -2.28)
     {Rotate Back via $F_i$};
 
 \draw[flow, oiPurple] (g1) -- (g2);
@@ -132,7 +132,7 @@
 
 % Strict Orthogonal Routing (unbroken shafts, perpendicular CPTP Branch Sum ports)
 \draw[flow, oiBlue] (ringbox.east |- inst.west) -- node[lbl, above=2pt] {$\rho_i$} (inst.west);
-\draw[flow, oiVerm] ([xshift=1.2cm]ringbox.south) |- node[lbl, pos=0.78, above=2pt] {$\rho_j$} (sender.west);
+\draw[flow, oiVerm] ([xshift=1.2cm]ringbox.south) |- node[lbl, pos=0.80, below=3pt] {$\rho_j$} (sender.west);
 
 \draw[flow, oiBlue] (inst.east |- selfc.west) -- (selfc.west);
 \node[lbl, text=oiBlue, above=2pt] at ($(inst.east |- selfc.west)!0.5!(selfc.west)$) {$\mathcal{I}_{ii}$};
@@ -141,11 +141,11 @@
 \draw[flow, oiGreen] ([yshift=-0.48cm]inst.east) -- ++(0.62cm, 0) |- ([yshift=0.40cm]neighc.west);
 \node[lbl, text=oiGreen, right=2pt] at ($(ijDropX |- neighc.west) + (0, 0.92cm)$) {$\mathcal{I}_{ij}$};
 
-\draw[flow, oiVerm] (sender.east) -- ++(0.32, 0) |- ([yshift=-0.38cm]neighc.west);
-\node[lbl, text=oiVerm, below=2pt] at ($(sender.east) + (0.95cm, 0.10cm)$) {$\rho_{j\to i}$};
+\draw[flow, oiVerm] (sender.east) -- ([yshift=-0.38cm]neighc.west);
+\node[lbl, text=oiVerm, below=2pt] at ($(sender.east)!0.5!([yshift=-0.38cm]neighc.west)$) {$\rho_{j\to i}$};
 
 \draw[flow, oiBlue] (selfc.east) -- ([yshift=0.25cm]sumbox.west);
-\draw[flow, oiGreen] (neighc.east) -- ++(0.35, 0) |- ([yshift=-0.35cm]sumbox.west);
+\draw[flow, oiGreen] (neighc.east) -- ++(0.62cm, 0) |- ([yshift=-0.35cm]sumbox.west);
 
 \draw[flow, oiAmber!90!black] (sumbox.south) -- (outbox.north);
 
