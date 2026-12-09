@@ -26,7 +26,7 @@
         align=center, inner sep=7pt
     },
     flow/.style={->, thick, line width=1.15pt},
-    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, fill=white, inner sep=1.5pt}
+    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, inner sep=1.5pt}
 ]
 
 % Panel Titles
@@ -42,12 +42,12 @@
 \coordinate (c4) at (1.1, 1.0);
 
 \foreach \pt/\ang/\lab in {c1/0/$F_1$, c2/52/$F_2$, c3/-38/$F_3$, c4/135/$F_4$}{
-    \node[circle, draw=oiBlue, thick, fill=fillBlue, minimum size=1.8cm] (\pt node) at (\pt) {};
-    \node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at ($(\pt)+(0,-0.55)$) {\lab};
+    \node[circle, draw=oiBlue, thick, fill=fillBlue, minimum size=1.95cm] (\pt node) at (\pt) {};
+    \node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at ($(\pt)+(0,-0.68)$) {\lab};
     \begin{scope}[shift={(\pt)}, yshift=0.14cm, rotate=\ang]
-        \draw[->, thick, oiVerm] (0,0) -- (115:0.42);
-        \draw[->, thick, black] (0,0) -- (78:0.34);
-        \draw[->, thick, oiGreen] (0,0) -- (22:0.44);
+        \draw[-{Stealth[length=5pt,width=3.5pt]}, line width=1.40pt, oiVerm] (0,0) -- (148:0.72);
+        \draw[-{Stealth[length=5pt,width=3.5pt]}, line width=1.40pt, black] (0,0) -- (78:0.66);
+        \draw[-{Stealth[length=5pt,width=3.5pt]}, line width=1.40pt, oiGreen] (0,0) -- (12:0.74);
     \end{scope}
 }
 
@@ -58,10 +58,10 @@
 };
 
 % Cycle arrows (strictly horizontal/vertical)
-\draw[flow, oiBlue] (c1node.east) -- node[lbl, above] {$R_{12}$} (c2node.west);
-\draw[flow, oiBlue] (c2node.south) -- node[lbl, right] {$R_{23}$} (c3node.north);
-\draw[flow, oiBlue] (c3node.west) -- node[lbl, below] {$R_{34}$} (c4node.east);
-\draw[flow, oiBlue] (c4node.north) -- node[lbl, left] {$R_{41}$} (c1node.south);
+\draw[flow, oiBlue] (c1node.east) -- node[lbl, above=2pt] {$R_{12}$} (c2node.west);
+\draw[flow, oiBlue] (c2node.south) -- node[lbl, right=2pt] {$R_{23}$} (c3node.north);
+\draw[flow, oiBlue] (c3node.west) -- node[lbl, below=2pt] {$R_{34}$} (c4node.east);
+\draw[flow, oiBlue] (c4node.north) -- node[lbl, left=2pt] {$R_{41}$} (c1node.south);
 
 \node[font=\rmfamily\fontsize{9.5}{11}\selectfont] at (3.2, -0.35)
     {Site triad: $F_i = [\mathbf{e}_{1,i}\;\;\mathbf{e}_{2,i}\;\;\mathbf{e}_{3,i}] \in SO(3)$,\;\;state $\mathbf{r}_i$};

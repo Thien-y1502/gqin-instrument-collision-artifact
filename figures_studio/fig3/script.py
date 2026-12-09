@@ -86,10 +86,12 @@ for idx, (task, title, ylim) in enumerate(panels):
             xy=(float(r_qin["n_params"]), float(r_qin["extrap_td"])),
             xytext=(4800, 0.0870), color=OI["blue"], mode="vh", fontsize=8.5,
         )
-        qk.ortho_callout(
-            ax, "NODE-MPNN\n0.0548 D",
+        qk.add_clean_lateral_callout(
+            ax,
             xy=(float(r_node["n_params"]), float(r_node["extrap_td"])),
-            xytext=(12000, 0.0485), color=OI["black"], mode="hv", fontsize=8.5,
+            xytext=(24000, float(r_node["extrap_td"]) - 0.0005),
+            text="NODE-MPNN\n0.0548 D",
+            color=OI["black"], side="left", shrinkB=6.5, fontsize=8.5,
         )
 
     ax.set_xscale("log")
@@ -102,10 +104,7 @@ for idx, (task, title, ylim) in enumerate(panels):
     qk.style_axes(ax)
 
 handles, labels = axes[0].get_legend_handles_labels()
-fig.legend(
-    handles, labels, loc="outside upper center", ncol=5, frameon=False,
-    columnspacing=0.9, handletextpad=0.35, fontsize=8.5,
-)
+qk.place_top_legend(fig, handles, labels, ncol=5, y=0.86, top_margin=0.82, fontsize=9.0, columnspacing=0.9, handletextpad=0.35)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

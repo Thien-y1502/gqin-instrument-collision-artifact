@@ -50,7 +50,6 @@ ax1.set_ylim(0.0, 0.41)
 ax1.set_title("(a) Cross-regime and size transfer")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
-ax1.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
 
 ax2 = axes[1]
 b_models = ["GQIN", "QIN-noneq", "CanonGNN", "GQIN-noT", "MPNN", "MeanField"]
@@ -77,7 +76,7 @@ ax2.set_xlabel(r"Early-window transient skill $S_{\mathrm{trans}}$ ($t \leq 5$)"
 ax2.set_title("(b) Transient skill vs. steady-state ref.")
 qk.style_axes(ax2)
 ax2.grid(axis="y", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5)
+qk.place_top_legend(fig, ncol=4, y=0.83, top_margin=0.79, fontsize=9.0)
 
 qk.export_figure(
     fig, OUT, "fig7", overleaf_pdf=OVERLEAF_PDF,

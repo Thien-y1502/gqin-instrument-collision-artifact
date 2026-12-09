@@ -33,7 +33,7 @@
         align=center, minimum height=0.68cm, inner xsep=8pt
     },
     flow/.style={->, thick, line width=1.15pt},
-    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, fill=white, inner sep=1.5pt}
+    lbl/.style={font=\rmfamily\fontsize{9.5}{11}\selectfont, inner sep=1.5pt}
 ]
 
 % Stage Banners
@@ -74,26 +74,26 @@
 };
 
 % Column 2: Quantum Instrument & Sender Marginal
-\node[box=oiGreen, fill=fillGreen, minimum width=4.6cm, minimum height=2.6cm] (inst) at (7.5, 4.45) {
+\node[box=oiGreen, fill=fillGreen, minimum width=4.5cm, minimum height=2.6cm] (inst) at (7.3, 4.45) {
     {\color{oiGreen}\textbf{Quantum Instrument}}\\[5pt]
     $\{\mathcal{I}_{ij}\}_{j\in A(i)},\;\;\sum_{j,r} K_{ij,r}^\dagger K_{ij,r} = I_2$\\[3pt]
     Born weight: $a_{ij} = \mathrm{Tr}\,\mathcal{I}_{ij}(\rho_i)$
 };
 
-\node[box=oiVerm, fill=fillVerm, minimum width=4.6cm, minimum height=2.2cm] (sender) at (7.5, 1.45) {
+\node[box=oiVerm, fill=fillVerm, minimum width=4.5cm, minimum height=2.2cm] (sender) at (7.3, 1.45) {
     {\color{oiVerm}\textbf{Sender Marginal State}}\\[5pt]
     Neighbor $\rho_j\;(j \in \mathcal{N}(i))$\\[3pt]
     Transported $\rho_{j\to i}$ (GQIN)
 };
 
 % Column 3: Self Collision & Neighbor Collision
-\node[box=oiBlue, fill=fillBlue, minimum width=5.0cm, minimum height=2.15cm] (selfc) at (13.6, 4.7) {
+\node[box=oiBlue, fill=fillBlue, minimum width=4.85cm, minimum height=2.15cm] (selfc) at (13.65, 4.7) {
     {\color{oiBlue}\textbf{Self Collision ($j = i$)}}\\[5pt]
     $\Psi_{ii}(\mathcal{I}_{ii}(\rho_i))$\\[3pt]
     Kraus $B_{i,\alpha} \in \mathbb{C}^{2\times 2}$
 };
 
-\node[box=oiGreen, fill=fillGreen, minimum width=5.0cm, minimum height=2.25cm] (neighc) at (13.6, 1.95) {
+\node[box=oiGreen, fill=fillGreen, minimum width=4.85cm, minimum height=2.25cm] (neighc) at (13.65, 1.95) {
     {\color{oiGreen}\textbf{Neighbor Collision ($j \neq i$)}}\\[5pt]
     $\Psi_{ij}(\mathcal{I}_{ij}(\rho_i) \otimes \rho_{j\to i})$\\[3pt]
     Stiefel--QR isometry $V^\dagger V = I_4$
@@ -130,25 +130,26 @@
 \draw[flow, oiPurple] (g2) -- (g3);
 \draw[flow, oiPurple] (g3) -- (g4);
 
-% Strict Orthogonal Routing
-\draw[flow, oiBlue] (ringbox.east |- inst.west) -- node[lbl, above] {$\rho_i$} (inst.west);
-\draw[flow, oiVerm] ([xshift=1.2cm]ringbox.south) |- node[lbl, pos=0.78, above] {$\rho_j$} (sender.west);
+% Strict Orthogonal Routing (unbroken shafts, perpendicular CPTP Branch Sum ports)
+\draw[flow, oiBlue] (ringbox.east |- inst.west) -- node[lbl, above=2pt] {$\rho_i$} (inst.west);
+\draw[flow, oiVerm] ([xshift=1.2cm]ringbox.south) |- node[lbl, pos=0.78, above=2pt] {$\rho_j$} (sender.west);
 
-\draw[flow, oiBlue] ([yshift=0.28cm]inst.east) -| ([xshift=-0.55cm]selfc.west) -- (selfc.west);
-\node[lbl, text=oiBlue] at (10.45, 5.02) {$\mathcal{I}_{ii}$};
+\draw[flow, oiBlue] (inst.east |- selfc.west) -- (selfc.west);
+\node[lbl, text=oiBlue, above=2pt] at ($(inst.east |- selfc.west)!0.5!(selfc.west)$) {$\mathcal{I}_{ii}$};
 
-\draw[flow, oiGreen] ([yshift=-0.35cm]inst.east) -| ([xshift=-0.32cm]neighc.west) -- ([yshift=0.35cm]neighc.west);
-\node[lbl, text=oiGreen] at (10.75, 3.80) {$\mathcal{I}_{ij}$};
+\coordinate (ijDropX) at ($(inst.east) + (0.62cm, 0)$);
+\draw[flow, oiGreen] ([yshift=-0.48cm]inst.east) -- ++(0.62cm, 0) |- ([yshift=0.40cm]neighc.west);
+\node[lbl, text=oiGreen, right=2pt] at ($(ijDropX |- neighc.west) + (0, 0.92cm)$) {$\mathcal{I}_{ij}$};
 
-\draw[flow, oiVerm] (sender.east) -- ++(0.32, 0) |- ([yshift=-0.35cm]neighc.west);
-\node[lbl, text=oiVerm] at (10.12, 1.75) {$\rho_{j\to i}$};
+\draw[flow, oiVerm] (sender.east) -- ++(0.32, 0) |- ([yshift=-0.38cm]neighc.west);
+\node[lbl, text=oiVerm, below=2pt] at ($(sender.east) + (0.95cm, 0.10cm)$) {$\rho_{j\to i}$};
 
-\draw[flow, oiBlue] (selfc.east) -| ([xshift=-0.42cm]sumbox.west) -- ([yshift=0.25cm]sumbox.west);
-\draw[flow, oiGreen] (neighc.east) -- ++(0.38, 0) |- ([yshift=-0.35cm]sumbox.west);
+\draw[flow, oiBlue] (selfc.east) -- ([yshift=0.25cm]sumbox.west);
+\draw[flow, oiGreen] (neighc.east) -- ++(0.35, 0) |- ([yshift=-0.35cm]sumbox.west);
 
 \draw[flow, oiAmber!90!black] (sumbox.south) -- (outbox.north);
 
-\draw[flow, dashed, oiPurple] (gqinbar.north -| neighc.south) -- node[lbl, right, text=oiPurple!80!black] {Canonical frame} (neighc.south);
+\draw[flow, dashed, oiPurple] (gqinbar.north -| neighc.south) -- node[lbl, right=3pt, text=oiPurple!80!black] {Canonical frame} (neighc.south);
 
 \end{tikzpicture}
 \end{document}

@@ -101,9 +101,9 @@ qk.ortho_callout(
 )
 
 handles, labels = ax1.get_legend_handles_labels()
-fig.legend(
-    handles, labels, loc="outside upper center", ncol=5, frameon=False,
-    columnspacing=1.0, handletextpad=0.35, fontsize=8.5,
+qk.place_top_legend(
+    fig, handles, labels, ncol=5, y=0.87, top_margin=0.83, fontsize=9.0,
+    columnspacing=1.0, handletextpad=0.35,
 )
 
 qk.export_figure(

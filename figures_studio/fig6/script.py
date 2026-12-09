@@ -82,9 +82,9 @@ qk.style_axes(ax2)
 
 h1, l1 = ax1.get_legend_handles_labels()
 h2, l2 = ax2.get_legend_handles_labels()
-fig.legend(
-    h1 + h2, l1 + l2, loc="outside upper center", ncol=6, frameon=False,
-    columnspacing=0.9, handletextpad=0.35, fontsize=8.5,
+qk.place_top_legend(
+    fig, h1 + h2, l1 + l2, ncol=6, y=0.87, top_margin=0.83, fontsize=9.0,
+    columnspacing=0.9, handletextpad=0.35,
 )
 
 qk.export_figure(

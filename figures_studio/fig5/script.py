@@ -79,9 +79,9 @@ leg_handles = [
     Line2D([0], [0], marker="o", linestyle="None", color=OI["black"], markersize=6.0, label="Original 80 systems"),
     Line2D([0], [0], marker="s", linestyle="None", color=OI["black"], markerfacecolor="white", markeredgewidth=1.35, markersize=5.6, label="Fresh 80 confirmation"),
 ]
-axes[0].legend(
-    handles=leg_handles, loc="lower right", frameon=True,
-    facecolor="white", edgecolor="#CBD5E1", framealpha=0.96, fontsize=8.5,
+qk.place_top_legend(
+    fig, leg_handles, ["Original 80 systems", "Fresh 80 confirmation"],
+    ncol=2, y=0.87, top_margin=0.83, fontsize=9.0,
 )
 
 qk.export_figure(
