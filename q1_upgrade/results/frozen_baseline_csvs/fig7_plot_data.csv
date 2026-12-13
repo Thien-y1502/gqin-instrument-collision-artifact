@@ -1,0 +1,28 @@
+panel,setting,model,value
+transfer,ID (6 sites),GQIN,0.05490818
+transfer,ID (6 sites),QIN-noneq,0.05515338
+transfer,ID (6 sites),CanonGNN,0.08249235
+transfer,ID (6 sites),GQIN-noT,0.09232124
+transfer,ID (6 sites),MPNN,0.08607300
+transfer,Random frames (6 sites),GQIN,0.05490818
+transfer,Random frames (6 sites),QIN-noneq,0.18238962
+transfer,Random frames (6 sites),CanonGNN,0.08249235
+transfer,Random frames (6 sites),GQIN-noT,0.09232124
+transfer,Random frames (6 sites),MPNN,0.36289272
+transfer,Exploratory (8 sites),GQIN,0.05539091
+transfer,Exploratory (8 sites),QIN-noneq,0.05647995
+transfer,Exploratory (8 sites),CanonGNN,0.08378392
+transfer,Exploratory (8 sites),GQIN-noT,0.09448286
+transfer,Exploratory (8 sites),MPNN,0.08838750
+transient_skill,ID (6 sites),GQIN,0.66020133
+transient_skill,ID (6 sites),GQIN-noT,0.44184632
+transient_skill,ID (6 sites),QIN-noneq,0.65930578
+transient_skill,ID (6 sites),CanonGNN,0.46375240
+transient_skill,ID (6 sites),MPNN,0.44163083
+transient_skill,ID (6 sites),MeanField,-0.03532327
+transient_skill,Random frames (6 sites),GQIN,0.66020132
+transient_skill,Random frames (6 sites),GQIN-noT,0.44184630
+transient_skill,Random frames (6 sites),QIN-noneq,0.08319524
+transient_skill,Random frames (6 sites),CanonGNN,0.46375240
+transient_skill,Random frames (6 sites),MPNN,-0.51648386
+transient_skill,Random frames (6 sites),MeanField,-0.03532327

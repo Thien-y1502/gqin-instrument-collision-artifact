@@ -1,18 +1,39 @@
 # Gauge-Equivariant Quantum Instrument--Collision Networks for Open Spin Dynamics
 
-**Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
+**Public Reproducibility Code, Tensor-Network Scaling Benchmarks, OpenQASM 3.0 Bundle, and Publication Figures**
 
-Reproducibility code, benchmark data, and vector figures for Gauge-Equivariant Quantum Instrument--Collision Networks.
+Reproducibility code, verified experimental data, folded-ring MPDO tensor-network scaling benchmarks ($N = 6$--$20$), staged OpenQASM 3.0 ring-holonomy circuits (`hardware_executed = false`), and publication vector figures for *Instrument--Collision Message Passing for Open Spin Dynamics: Complete Positivity, Local Gauge Equivariance, and Empirical Boundaries*.
 
 ## Repository Structure
 
-- `experiments/` — Executable simulation, statistical analysis, and verification scripts along with exact CSV/JSON result tables.
-- `reproducibility/` — Archived baseline verification scripts and preserved benchmark data records (when applicable).
-- `figures_studio/` — Standalone LaTeX/TikZ (`.tikz.tex`) and Python/Matplotlib (`script.py`, `q1_figure_kit.py`) figure generators with traceable `plot_data.csv`, `provenance.json`, PDF, SVG, and 600 DPI PNG outputs.
-- `requirements.txt` — Python dependencies required to execute reproducibility and plotting scripts.
-- `SHA256SUMS.txt` — Cryptographic integrity manifest for all archived files.
-- `CITATION.cff` & `.zenodo.json` — Structured citation and Zenodo archival metadata.
+- `q1_upgrade/` — **Q1 Upgrade Suite ($N = 6$--$20$ MPDO Challenger & OpenQASM 3.0 Bundle):**
+  - `q1_upgrade/code/mpdo_solver.py` — Exact-verified real Pauli-basis folded-ring brickwork TEBD Matrix Product Density Operator (MPDO) solver (verified to $2.54\times 10^{-11}$ at $N=4$ and $2.92\times 10^{-11}$ at $N=6$ against exact full density-matrix Lindblad evolution).
+  - `q1_upgrade/code/run_mpdo_vs_gqin_scaling.py` — Large-scale $N \in \{6, 8, 10, 12, 14, 16, 18, 20\}$ benchmark comparing GQIN against MPDO ($\chi \in \{8, 16, 32\}$), unconstrained GNNs (`MPNN`, `CanonGNN`), CPTP-only non-equivariant GNN (`QIN-noneq`), transport-free `GQIN-noT`, and RK4 `MeanField`, plus a three-regime weak-dissipation high-entanglement stress test.
+  - `q1_upgrade/code/run_openqasm3_holonomy.py` — Staged 20-circuit OpenQASM 3.0 multi-qubit ring-holonomy generator, zero-SWAP transpiler (`iqm:garnet`, `rigetti:cepheus-1-108q`), round-trip validator, and Qiskit Aer density-matrix noise sweep ($p_{2Q} \in \{0.002, 0.005, 0.010\}$; explicitly `hardware_executed = false`).
+  - `q1_upgrade/results/` — Verified CSV/JSON outputs, `openqasm3_bundle/*.qasm` (20 validated circuits), `frozen_baseline_csvs/`, and CPU checkpoints.
+  - `q1_upgrade/figures/` — `generate_all_figures.py` and full-width 100% vector PDFs (`fig1.pdf`--`fig8.pdf`).
+  - `q1_upgrade/SHA256SUMS.txt` — Cryptographic SHA-256 manifest for `q1_upgrade/`.
+- `experiments/` — Original $N = 6$--$12$ CPU ring-scaling ablation and verification records.
+- `reproducibility/` — Archived baseline fixed-Hamiltonian ($N=6$ XXZ, $N=7$ `FakeLagosV2`) and heterogeneous $N=6$ benchmark scripts and data.
+- `figures_studio/` — Earlier standalone figure studio archive.
+- `requirements.txt`, `SHA256SUMS.txt`, `CITATION.cff`, `.zenodo.json` — Dependencies, integrity manifests, and archival metadata.
+
+## Reproducing the Q1 Upgrade
+
+```bash
+# 1. Exact MPDO cross-check against full density-matrix Lindblad evolution (< 1e-10 at N=4, 6)
+python q1_upgrade/code/mpdo_solver.py
+
+# 2. Full N=6..20 MPDO vs GQIN scaling & weak-dissipation high-entanglement stress test
+python q1_upgrade/code/run_mpdo_vs_gqin_scaling.py
+
+# 3. Staged OpenQASM 3.0 bundle & Qiskit Aer noisy holonomy survival (hardware_executed = false)
+python q1_upgrade/code/run_openqasm3_holonomy.py
+
+# 4. Regenerate all 8 full-width publication vector PDFs
+python q1_upgrade/figures/generate_all_figures.py
+```
 
 ## License & Scope
 
-Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.
+Released under the [MIT License](LICENSE). All OpenQASM 3.0 circuits and Aer density-matrix noise sweeps are staged simulations (`hardware_executed = false`) with no physical quantum hardware execution.

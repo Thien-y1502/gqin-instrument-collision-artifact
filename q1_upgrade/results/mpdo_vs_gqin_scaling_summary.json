@@ -1,0 +1,255 @@
+{
+  "status": "EXECUTED_LOCALLY_VERIFIED_N6_TO_N20",
+  "elapsed_seconds": 460.93511379999836,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "torch": "2.15.0+cpu",
+    "cpu_count": 24,
+    "blas_threads_per_worker": 1
+  },
+  "ring_sizes": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "ptm_vs_kraus_checks_n6_n20": [
+    {
+      "N": 6,
+      "ptm_vs_kraus_max_abs": 5.551115123125783e-16
+    },
+    {
+      "N": 8,
+      "ptm_vs_kraus_max_abs": 5.689893001203927e-16
+    },
+    {
+      "N": 10,
+      "ptm_vs_kraus_max_abs": 5.551115123125783e-16
+    },
+    {
+      "N": 12,
+      "ptm_vs_kraus_max_abs": 7.216449660063518e-16
+    },
+    {
+      "N": 14,
+      "ptm_vs_kraus_max_abs": 7.771561172376096e-16
+    },
+    {
+      "N": 16,
+      "ptm_vs_kraus_max_abs": 7.216449660063518e-16
+    },
+    {
+      "N": 18,
+      "ptm_vs_kraus_max_abs": 6.661338147750939e-16
+    },
+    {
+      "N": 20,
+      "ptm_vs_kraus_max_abs": 7.771561172376096e-16
+    }
+  ],
+  "latency_loglog_slopes": {
+    "GQIN_single": 0.06634534464977918,
+    "GQIN_batched16": 0.5443695041510318,
+    "MPDO_chi8": 1.2627330808278343,
+    "MPDO_chi16": 1.536174181965085,
+    "MPDO_chi32": 2.2741474190870314
+  },
+  "mpdo_convergence_audit": [
+    {
+      "N": 10,
+      "steps_checked": 40,
+      "chi_lo": 32,
+      "chi_hi": 48,
+      "mean_td_diff": 0.009949777771527063
+    },
+    {
+      "N": 12,
+      "steps_checked": 40,
+      "chi_lo": 32,
+      "chi_hi": 48,
+      "mean_td_diff": 0.006710629104629538
+    },
+    {
+      "N": 16,
+      "steps_checked": 20,
+      "chi_lo": 32,
+      "chi_hi": 48,
+      "mean_td_diff": 0.007776320775746852
+    },
+    {
+      "N": 20,
+      "steps_checked": 20,
+      "chi_lo": 32,
+      "chi_hi": 48,
+      "mean_td_diff": 0.015591045857648119
+    }
+  ],
+  "mpdo_gauge_equivariance": [
+    {
+      "N": 6,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 7.314449965452685e-15
+    },
+    {
+      "N": 8,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 2.662939648902518e-14
+    },
+    {
+      "N": 10,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 8.905453318497843e-15
+    },
+    {
+      "N": 12,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 5.4656018538031557e-14
+    },
+    {
+      "N": 14,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 1.225518785427401e-14
+    },
+    {
+      "N": 16,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 3.879844558030781e-13
+    },
+    {
+      "N": 18,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 4.884105502497698e-14
+    },
+    {
+      "N": 20,
+      "model": "MPDO-chi16",
+      "equiv_err_max": 1.6637866577632837e-13
+    }
+  ],
+  "key_n20_snapshot": {
+    "MPDO-chi8": {
+      "td_orig": 0.13409006961541628,
+      "td_rand_gauge": 0.13409006961541628,
+      "trace_dev_max": 0.9988576815911036,
+      "neg_eig_1site_max": 0.012035798079783153,
+      "neg_eig_2site_max": 0.08037699283517587,
+      "invalid_bloch_frac_rand": 0.0303125
+    },
+    "MPDO-chi16": {
+      "td_orig": 0.03540798747528701,
+      "td_rand_gauge": 0.03540798747528701,
+      "trace_dev_max": 0.8144947398050816,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 2.0383086720093005e-16,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "MPDO-chi32": {
+      "td_orig": 0.0,
+      "td_rand_gauge": 0.0,
+      "trace_dev_max": 0.6550848621409484,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 2.0383086720093005e-16,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "GQIN": {
+      "td_orig": 0.0717230459363355,
+      "td_rand_gauge": 0.07172304593633554,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "GQIN-noT": {
+      "td_orig": 0.10814111735904647,
+      "td_rand_gauge": 0.10814111735904652,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "QIN-noneq": {
+      "td_orig": 0.07136694676587169,
+      "td_rand_gauge": 0.22307224876594847,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "CanonGNN": {
+      "td_orig": 0.10248951874674164,
+      "td_rand_gauge": 0.10248951874674166,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.0
+    },
+    "MPNN": {
+      "td_orig": 0.10017540503333458,
+      "td_rand_gauge": 0.4104157733649102,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 2.907376335895056,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.23660937324166298
+    },
+    "MeanField": {
+      "td_orig": 0.23070985609188593,
+      "td_rand_gauge": 0.23070985609188593,
+      "trace_dev_max": 0.0,
+      "neg_eig_1site_max": 0.0,
+      "neg_eig_2site_max": 0.0,
+      "invalid_bloch_frac_rand": 0.0
+    }
+  },
+  "key_n20_latency": {
+    "GQIN": {
+      "single_traj_ms": 24.73999999347143,
+      "batched16_ms_per_traj": 2.1014624999224907,
+      "state_and_param_kb": 274.546875
+    },
+    "GQIN-noT": {
+      "single_traj_ms": 32.86189999926137,
+      "batched16_ms_per_traj": 2.437368750179303,
+      "state_and_param_kb": 265.546875
+    },
+    "QIN-noneq": {
+      "single_traj_ms": 23.80329999868991,
+      "batched16_ms_per_traj": 2.0228749999660067,
+      "state_and_param_kb": 280.546875
+    },
+    "CanonGNN": {
+      "single_traj_ms": 15.39490000141086,
+      "batched16_ms_per_traj": 1.704549999885785,
+      "state_and_param_kb": 180.6328125
+    },
+    "MPNN": {
+      "single_traj_ms": 12.434600001142826,
+      "batched16_ms_per_traj": 1.670968750204338,
+      "state_and_param_kb": 192.6328125
+    },
+    "MeanField": {
+      "single_traj_ms": 390.1960999937728,
+      "batched16_ms_per_traj": 19.97488125016389,
+      "state_and_param_kb": 9.609375
+    },
+    "MPDO-chi8": {
+      "single_traj_ms": 1322.664799998165,
+      "batched16_ms_per_traj": 1322.664799998165,
+      "state_and_param_kb": 34.25
+    },
+    "MPDO-chi16": {
+      "single_traj_ms": 2412.2889999998733,
+      "batched16_ms_per_traj": 2412.2889999998733,
+      "state_and_param_kb": 132.25
+    },
+    "MPDO-chi32": {
+      "single_traj_ms": 6591.190300001472,
+      "batched16_ms_per_traj": 6591.190300001472,
+      "state_and_param_kb": 484.25
+    }
+  }
+}
