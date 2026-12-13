@@ -1,22 +1,22 @@
 {
   "stem": "fig2",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
-  "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:58:09.319116+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig2.tikz.tex",
+  "renderer": "Matplotlib_3.12_STIX_Vector",
+  "style_version": "V4_TopJournal_PrintFontSafe",
+  "generated_utc": "2026-12-13T09:32:11.148653+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "abb741d8dcc22e60fda5ee94d68602da1a75ced01bd9c111e1aeece6d523f461"
-    },
-    "png": {
-      "file": "fig2.png",
-      "sha256": "dbae00c0e307db94b0c765f1575dc3e8c55fb28007d63ac6f16dda8440780607"
+      "sha256": "63a9d23829e7093b808473472f73b1416edabbfcb32019a19994c2fad2b3f75a"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "580fafc32530c41bd19001b1821890f27a791731e6bbe56307a49b745cd995c7"
+      "sha256": "cd5a6b5e0d0ded4c0fddc6b45b2865eebb5d497c8d680893b0e1492dbb6abcb0"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "dc4edc726def7382f03da1a17cb656771d760128e96cd96c0fe08f2a0abaed50"
     }
-  }
+  },
+  "notes": "Print-size calibrated (1:1 at 6.885 in) Graphic-Rich Figure 2 with >=10.0pt main / >=7.1pt subscript printed typography."
 }

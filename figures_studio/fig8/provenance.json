@@ -2,20 +2,20 @@
   "stem": "fig8",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T06:00:55.824808+00:00",
+  "generated_utc": "2026-12-13T16:05:48.691188+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig8.pdf",
-      "sha256": "b4743c6207098fa51f17a73070aae4275bf20944ee79be4edd70e4ec8240d5f2"
+      "sha256": "29afee7df95dc9cf800707142c0a3aebe0a83c58c43a96cd22f32f71bb818ec7"
     },
     "svg": {
       "file": "fig8.svg",
-      "sha256": "d8b0d3ea2e38922442e3d8960a4ec4b0547133dd5b877cd5b4c54d4e93af76e4"
+      "sha256": "ad54c2f017e048ffc58992410b399297aded377ff5c5a64c09d9ac6fb3da9717"
     },
     "png": {
       "file": "fig8.png",
-      "sha256": "a7a452c2f3a0e18b085fe08b9140791e4b62ba0dafbaaaca53fcb2e5ba6c50a3"
+      "sha256": "2f65be7bc3c61661119cd93f18bdf95686c74e7266b86a977b838f0dbc2101d7"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "6a0ab91ff1fee53ed596ad7968a21868fcf5239947663a0747bc3884e4028b72"
     }
   ],
-  "notes": "V2 IEEE STIX figure for M2 CPU ring-scaling N=6,8,10,12 equivariance, holonomy, and runtime."
+  "notes": "V3 print-size calibrated IEEE STIX figure for M2 CPU ring-scaling N=6,8,10,12 equivariance, holonomy, and runtime."
 }

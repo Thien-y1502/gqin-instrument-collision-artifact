@@ -53,16 +53,16 @@ for idx, (reg, title) in enumerate([
     if idx == 1:
         qk.add_clean_lateral_callout(
             ax,
-            xy=(float(sub["QIN-noneq+aug"]["fresh_80"]), 2.88),
-            xytext=(0.20, 4.88),
+            xy=(float(sub["GQIN"]["fresh_80"]), 4.88),
+            xytext=(0.145, 5.18),
             text="4.7% confirmation\nadvantage (GQIN)",
-            color=OI["green"], side="right", shrinkB=6.5, fontsize=8.5, bold=False,
+            color=OI["blue"], side="right", shrinkB=6.5, fontsize=8.5, bold=False,
         )
         qk.add_clean_lateral_callout(
             ax,
             xy=(float(sub["MPNN"]["orig_80"]), 0.12),
-            xytext=(0.17, 1.55),
-            text="17.1% non-physical\n(trace/PSD breach)",
+            xytext=(0.165, 1.55),
+            text="17.1% non-physical\n(outside Bloch ball)",
             color=OI["black"], side="right", shrinkB=6.5, fontsize=8.5, bold=False,
         )
 
@@ -73,9 +73,9 @@ for idx, (reg, title) in enumerate([
     ax.set_xticks([0.05, 0.10, 0.20, 0.40])
     ax.set_xticklabels(["0.05", "0.10", "0.20", "0.40"])
     ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_ylim(-0.65, len(order) - 0.35)
+    ax.set_ylim(-0.65, len(order) - 0.10)
     ax.set_xlabel(r"Mean local trace distance $D$ (log scale)")
-    ax.set_title(title)
+    ax.set_title(title, fontweight="normal")
     qk.style_axes(ax)
     ax.grid(axis="y", visible=False)
 
