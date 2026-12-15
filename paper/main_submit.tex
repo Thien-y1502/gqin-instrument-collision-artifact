@@ -1,0 +1,718 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools,mathrsfs}
+\usepackage{graphicx,booktabs,multirow,array}
+\usepackage{cite,url}
+\usepackage{placeins}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\braket}[2]{\langle#1\vert#2\rangle}
+\newcommand{\HS}{\mathcal H}
+\newcommand{\TP}{\mathsf{TP}}
+
+\begin{document}
+
+\title{Instrument--Collision Message Passing for Open Spin Dynamics: Complete Positivity, Local Gauge Equivariance, and Empirical Boundaries}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Nguyen Minh Tuan}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+minhtuan@ptit.edu.vn
+}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Bui Phi Hung}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+n23dcat028@student.ptithcm.edu.vn
+}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Huynh Trong Thua}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+Corresponding author: thuaht@ptit.edu.vn
+}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Nguyen Hong Son}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+sonngh@ptit.edu.vn
+}
+}
+\maketitle
+
+\begin{abstract}
+Unconstrained graph neural network (GNN) surrogates for interacting open spin rings can violate density-matrix positivity or discard gauge-invariant loop holonomy $W_1$. At the same time, enforcing completely positive trace-preserving (CPTP) channel structure and local $SU(2)/SO(3)$ gauge equivariance does not unconditionally lower prediction error. Predicting reduced single-site density fields in interacting Markovian spin networks requires a local closure because intersite correlations are missing from single-site inputs. This study examines an instrument--collision message-passing family (QIN), where quantum instruments route receiver states into unnormalized branches processed by CPTP collision channels. A gauge-covariant extension (GQIN) builds canonical local frames from covariant site vectors and transports neighbor states across link rotations. Seven formal results establish valid single-site density outputs, exact local-frame equivariance on nondegenerate frames, a trace-distance sensitivity bound, and a holonomy obstruction for transport-free predictors. Experiments span fixed-Hamiltonian six-spin XXZ chains, simulated seven-qubit device-noise circuits, and heterogeneous spin rings under random local gauges. The evaluation also includes a large-scale tensor-network comparison up to $N=20$ spins ($4^{20}\approx 1.10\times 10^{12}$ density-matrix entries) against an exact-verified folded-ring Matrix Product Density Operator (MPDO) solver at bond dimensions $\chi\in\{8,16,32\}$, plus a staged OpenQASM~3.0 ring-holonomy circuit bundle run via Qiskit Aer density-matrix noise simulation. On fixed six-spin XXZ rings, compact QIN (0.0421 trace distance, 416 parameters) trails unconstrained message passing (0.0273, 68,827 parameters). On heterogeneous rings, GQIN achieves invariant 0.05491 error with maximum equivariance residual $5.477\times 10^{-15}$, giving a 4.73\% relative reduction over gauge augmentation on an independent 80-system confirmation cohort. Across $N\in\{6,\dots,20\}$, GQIN beats $\chi=8$ MPDO in both accuracy (0.0717 versus 0.1341 at $N=20$) and physical validity (zero trace drift and zero invalid states versus 0.999 trace drift and negative two-site eigenvalues on $\chi=8$ MPDO). Higher-bond $\chi=16,32$ MPDOs reach better accuracy (0.0354 at $\chi=16$), whereas GQIN runs at 1,148--3,136$\times$ lower batched CPU latency (2.10~ms versus 2,412--6,591~ms). Weak-dissipation stress tests expose the high-entanglement closure floor (0.0510 to 0.1215 at $N=8$). Staged OpenQASM~3.0 simulations confirm 90.4\%--90.6\% holonomy survival at $p_{2Q}=0.005$ with constant two-qubit depth~12.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Open quantum systems, Lindblad dynamics, quantum channels, quantum instruments, graph message passing, gauge equivariance, matrix product density operators, spin networks.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Learning surrogate dynamics for interacting open spin networks creates a direct trade-off among physical validity, local gauge symmetry, runtime speed, and prediction error. Propagating single-site reduced density matrices avoids the exponential $4^N$ memory cost of full many-body density operators. Yet even under Markovian full-system Lindblad dynamics~\cite{lindblad1976,gks1976}, the exact equation of motion for a one-site marginal depends on two-site correlations missing from single-site fields. Any local surrogate must therefore learn an approximate closure over omitted correlations. Structural constraints on the learned map cannot recover physical information already absent at the input boundary.
+
+Three practical questions determine whether physical constraints justify adoption over unconstrained neural networks or physics-native tensor-network solvers. First, an unconstrained neural map predicts arbitrary Bloch vectors that can leave the unit ball under distribution or coordinate shifts, breaking density-operator positivity. Quantum collision models~\cite{ciccarello2022} and Stiefel-constrained Kraus parameterizations~\cite{ahmed2023} supply constructive CPTP building blocks. Complementary studies infer Lindblad generators~\cite{wallace2025}, fit quantum--classical dynamics~\cite{xie2026}, or estimate dissipation histories with transformers~\cite{chenkuo2025}. Yet enforcing local CPTP outputs does not ensure lower trace-distance error than an unconstrained graph network under a fixed Hamiltonian and fixed coordinate frame.
+
+Second, interacting spin networks admit independent local spin-frame rotations at every site. Rotating local coordinate axes changes numerical Bloch vectors, Hamiltonian fields, damping directions, and exchange matrices while leaving physical observables unchanged. Lattice gauge neural architectures keep gauge covariance in classical gauge fields and Wilson-loop observables~\cite{luo2021,favoni2022,rayat2026prb}. For dissipative spin marginals, local-frame covariance requires transforming single-site density operators along with link-dependent transport while keeping physical state validity.
+
+Third, testing neural surrogates only on small $N\le 8$ spin rings leaves open how local CPTP message passing compares with tensor-network solvers as ring size grows past exact full density-matrix diagonalization. Vectorized Matrix Product Density Operators (MPDOs) evolved by time-evolving block decimation (TEBD)~\cite{verstraete2004,zwolak2004} keep intersite correlations up to bond dimension $\chi$, forming a strong gauge-covariant physics challenger across $N=6$--$20$. Direct comparison against truncated MPDOs exposes a sharp Pareto boundary. Higher bond dimensions ($\chi=16,32$) beat single-site closures in trace-distance accuracy by keeping multi-site correlations. However, truncated MPDOs incur cumulative trace drift, occasional bipartite negativity under Hilbert--Schmidt singular-value truncation, and much slower CPU rollouts. Meanwhile, weak-dissipation regimes expose where strong entanglement degrades local-collision accuracy.
+
+This study examines an instrument--collision message-passing family (QIN) and a gauge-covariant extension (GQIN) combining quantum-instrument routing, CPTP two-qubit collisions, canonical local frames, and link transport. Four contributions organize the article. First, Section~\ref{sec:theory} establishes seven formal results: Propositions~\ref{prop:valid} and~\ref{prop:flux}, Theorems~\ref{thm:equiv} and~\ref{thm:lipschitz}, Corollaries~\ref{cor:orbit} and~\ref{cor:rollout}, and credited Lemma~\ref{lem:covspace}. Those results cover single-site CPTP validity, exact local-frame equivariance on nondegenerate frames, field-sensitivity bounds, and a transport-free holonomy obstruction. Second, Sections~\ref{sec:protocol}--\ref{sec:results} report the fixed-Hamiltonian ($N=6$ XXZ, $N=7$ \texttt{FakeLagosV2}) and heterogeneous local-gauge ($n=80$ held-out plus $n=80$ confirmation) evaluations in Tables~\ref{tab:p1main}--\ref{tab:confirm} and Figures~\ref{fig:accuracy}--\ref{fig:gauge}. Those tests report negative fixed-frame accuracy contrasts openly alongside exact orbit invariance. Third, Section~\ref{sec:results} benchmarks GQIN across ring sizes $N\in\{6,8,10,12,14,16,18,20\}$ against an exact-verified folded-ring MPDO solver ($\chi\in\{8,16,32\}$, verified below $3\times 10^{-11}$ against exact Lindblad evolution at $N=4,6$). Comparisons also include unconstrained GNNs, CPTP-only non-equivariant GNNs, and mean-field baselines (Table~\ref{tab:ringscaling}, Figure~\ref{fig:ringscaling}), plus a three-regime dissipation stress test exposing the weak-dissipation high-entanglement closure floor (Figure~\ref{fig:transfer}). Fourth, Section~\ref{sec:results} stages and checks a 20-circuit OpenQASM~3.0 ring-holonomy bundle mapped with zero SWAPs onto native superconducting topologies (\texttt{iqm:garnet} and \texttt{rigetti:cepheus-1-108q}) under Qiskit Aer density-matrix noise (Table~\ref{tab:openqasm}, Figure~\ref{fig:flux}). Those circuit tests are explicitly flagged as non-hardware simulation (\texttt{hardware\_executed = false}). Section~\ref{sec:boundaries} and Table~\ref{tab:boundaries} summarize all validity boundaries.
+
+\section{Related Work and Positioning}\label{sec:related}
+
+\subsection{Learning Dissipative Quantum Dynamics and Tensor Networks}
+Prior methods for open-system simulation and surrogate learning fall into four groups based on learned object and correlation access. Generator-identification methods recover microscopic Hamiltonian or Lindblad parameters from experimental trajectories~\cite{wallace2025}, fit time-dependent quantum--classical models to sparse local observables~\cite{xie2026}, estimate dissipation rates with transformers~\cite{chenkuo2025}, or enforce open-system differential residuals via physics-informed neural networks (PINNs)~\cite{biswas2026}. Those approaches infer continuous dynamical laws. The present formulation instead learns a discrete-time update directly on local single-site density fields without identifying a microscopic generator.
+
+Channel-learning approaches parameterize CPTP maps via Kraus operators~\cite{ahmed2023}, test reduced effective channels on noisy hardware~\cite{cemin2024}, constrain nonunital channels from steady states~\cite{ilin2024}, solve semidefinite programs over Choi matrices~\cite{belov2026}, or reconstruct global channels from local tomography under correlation-decay assumptions~\cite{liu2026global}. The last result marks the local information boundary: single-site measurements do not uniquely determine an interacting many-body map without correlation structure.
+
+Many-body tensor-network and neural-state solvers retain intersite correlations at higher per-step computational cost. Key methods include MPDO and superoperator renormalization algorithms~\cite{verstraete2004,zwolak2004}, neural density operators~\cite{lin2024}, variational mixed-state networks~\cite{mellak2024}, dissipaton-embedded non-Markovian networks~\cite{cao2026}, parent Lindbladians for MPDOs~\cite{liu2026parent}, and matrix-product quantum channels~\cite{stucchi2026}. Evaluating a local instrument--collision closure directly beside folded-ring MPDOs ($\chi\in\{8,16,32\}$) maps the exact accuracy--speed--positivity trade-off between single-site surrogates and correlated tensor networks up to $N=20$.
+
+\subsection{Local Symmetry, Canonicalization, and Link Transport}
+Equivariant architectures for lattice gauge theories enforce local symmetry through gauge-covariant convolutions and Wilson-loop representations~\cite{luo2021,favoni2022,rayat2026prb}. For qubit spin networks, local coordinate changes act via $SU(2)$ on density matrices and via $SO(3)$ on Bloch vectors and link rotations. Representation-theoretic analyses of equivariant quantum neural networks~\cite{nguyen2024eqnn} and $SU(2)$-covariant channels~\cite{rudnicki2026} set tight algebraic limits on data-independent covariant maps, while learned canonicalization offers another route to group equivariance~\cite{kaba2023}. Gauge ambiguity also appears in quantum noise characterization~\cite{chen2026noise}, though noise-gauge identification differs from coordinate-frame covariance across coupled spin edges. Conditioning CPTP collision channels on canonical local frames and link-transported sender states delivers frame covariance while keeping anisotropic physical response.
+
+\subsection{Physics-Informed Solvers and Operational Regimes}
+Residual-based PINNs~\cite{raissi2019} and bilinear neural architectures show how embedding algebraic or physical structure into neural models shapes solution spaces for nonlinear dynamical equations~\cite{tuanthua2026,tuan2025zamp,tuan2025ijtp}. Related neural ordinary differential equations~\cite{choi2022}, meta-learned quantum predictors~\cite{schorling2026}, and transformer quantum feedback controllers~\cite{vaidh2026} address continuous-time, multi-task, or closed-loop control goals under different access assumptions. Studies of incoherent versus coherent process learning~\cite{jerbi2026} and quantum simulation via randomized dissipation or stochastic Magnus expansions~\cite{kato2026,huang2025} further separate classical surrogate evaluation from quantum-circuit execution costs. As summarized in Table~\ref{tab:literature}, this study sits at the intersection of local density-field prediction, constructive CPTP collisions, sitewise gauge transport, and direct MPDO scaling up to $N=20$.
+
+\begin{table*}[ht!]
+\caption{Positioning Relative to Open-System Learning, Tensor-Network, and Gauge-Equivariant Studies}
+\label{tab:literature}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{.18\textwidth}p{.21\textwidth}p{.24\textwidth}p{.27\textwidth}}
+\toprule
+Research Direction & Primary Technical Object & Established Scope & Distinction in Present Study \\
+\midrule
+Generator and PINN inference \cite{wallace2025,xie2026,biswas2026} & Microscopic Lindbladians or differential residuals & Trajectory-level continuous laws or bath-parameter inversion & Discrete sitewise density-field update without generator recovery \\
+Channel tomography \cite{ahmed2023,cemin2024,liu2026global} & Stiefel Kraus or Choi SDP parameterization & Single-process or correlation-decay channel tomography & Message-passing field closure combining routing and 2-qubit collisions \\
+MPDOs and neural density states \cite{verstraete2004,zwolak2004,lin2024,mellak2024,stucchi2026} & Vectorized MPDOs, neural mixed states, or MPQCs & Retains multi-site correlations at $O(N\chi^3)$ TEBD cost & Direct $N=6$--$20$ accuracy--latency--positivity Pareto vs. folded-ring MPDO \\
+Lattice gauge GNNs \cite{luo2021,favoni2022,rayat2026prb} & Gauge-covariant convolutions and Wilson loops & Classical lattice gauge actions without CPTP constraints & Combines canonical $SO(3)$ link transport with CPTP qubit collisions \\
+Covariant QNNs and channels \cite{nguyen2024eqnn,rudnicki2026,kaba2023} & Commutant algebras or canonicalized embeddings & Circuit ansatzes or point-cloud canonicalization & Data-conditioned local-frame CPTP channels with holonomy sensitivity \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{System Model and Information Boundary}\label{sec:physics}
+
+\subsection{Many-Body Lindblad Evolution and Marginal Closure}
+Consider a graph $\mathcal G=(V,E)$ of $|V|=N$ spin-$1/2$ sites with many-body Hilbert space $\HS=\bigotimes_{i\in V}\mathbb C^2$. Reference Markovian evolution of the global density operator $\varrho\succeq 0$ ($\Tr\varrho=1$) satisfies the Gorini--Kossakowski--Sudarshan--Lindblad equation ($\hbar=1$):
+\begin{equation}\label{eq:lindblad}
+\dot\varrho=\mathscr L(\varrho)=-\mathrm i[H,\varrho]+\sum_{\mu}\left(L_\mu\varrho L_\mu^\dagger-\frac12\{L_\mu^\dagger L_\mu,\varrho\}\right).
+\end{equation}
+Tracing Equation~\eqref{eq:lindblad} over $V\setminus\{i\}$ yields the single-site reduced density operator $\rho_i=\Tr_{V\setminus\{i\}}\varrho$, parameterized in the Bloch representation as
+\begin{equation}\label{eq:bloch}
+\rho_i=\frac12(I_2+\mathbf r_i\cdot\boldsymbol\sigma),\quad \mathbf r_i\in\mathbb R^3,\quad \|\mathbf r_i\|_2\le1.
+\end{equation}
+For single-qubit states, Equation~\eqref{eq:bloch} simplifies the trace distance to $D(\rho,\sigma)=\frac12\|\rho-\sigma\|_1=\frac12\|\mathbf r-\mathbf s\|_2$, so physical validity ($\rho_i\succeq 0, \Tr\rho_i=1$) is equivalent to lying inside the closed unit Bloch ball.
+
+When $H=\sum_i H_i+\sum_{(i,j)\in E}H_{ij}$ and dissipators act locally via $\mathscr D_i$, partial tracing Equation~\eqref{eq:lindblad} gives
+\begin{equation}\label{eq:marginal}
+\dot\rho_i=-\mathrm i[H_i,\rho_i]+\mathscr D_i(\rho_i)-\mathrm i\sum_{j\in\N(i)}\Tr_j[H_{ij},\rho_{ij}],
+\end{equation}
+where $\N(i)$ denotes neighbors of site $i$ and $\rho_{ij}$ is the two-site reduced state. Decomposing $\rho_{ij}=\rho_i\otimes\rho_j+\chi_{ij}$ isolates the correlation term $-\mathrm{i}\Tr_j[H_{ij},\chi_{ij}]$ omitted by any closure observing only single-site marginals $\boldsymbol\rho=(\rho_1,\dots,\rho_N)$. Two distinct global states sharing identical one-site marginals cannot be separated by a strictly local predictor, establishing an irreducible closure floor independent of whether the predictor is CPTP or unconstrained.
+
+\subsection{Fixed-Hamiltonian and Heterogeneous Spin Regimes}
+Complementary experimental campaigns test separate physical hypotheses under explicitly mapped parameters (Table~\ref{tab:symbols}) and distinct statistical replication units (Table~\ref{tab:tasks}). In the fixed-Hamiltonian campaign, a six-site periodic XXZ ring evolves under Pauli-operator couplings:
+\begin{equation}\label{eq:xxz}
+H_{\rm XXZ}=J\sum_{i=1}^{N}\left(\sigma_i^x\sigma_{i+1}^x+\sigma_i^y\sigma_{i+1}^y+\Delta\sigma_i^z\sigma_{i+1}^z\right)+h_x\sum_{i=1}^{N}\sigma_i^x,
+\end{equation}
+with $J=1$, $\Delta=0.5$, $h_x=0.6$, amplitude damping $\sqrt{0.1}\,\sigma_i^-$, and dephasing $\sqrt{0.05/2}\,\sigma_i^z$. A second fixed task applies repeated $R_x(0.6)$ and $R_{zz}(0.4)$ gate layers over the seven-qubit \texttt{FakeLagosV2} coupling graph using density-matrix noise simulation rather than physical quantum hardware.
+
+In the heterogeneous and scaling campaigns, even-$N$ periodic spin rings ($N\in\{4,6,8,10,12,14,16,18,20\}$) employ spin operators $\mathbf S_i=\boldsymbol\sigma_i/2$ and site-varying fields, couplings, and link rotations $R_{i,i+1}\in SO(3)$:
+\begin{equation}\label{eq:heteroH}
+H_{\rm het}=\sum_{i=1}^N J_i\mathbf S_i^\top R_{i,i+1}\mathbf S_{i+1}+\sum_{i=1}^N\mathbf h_i\cdot\mathbf S_i,
+\end{equation}
+coupled to tilted amplitude-damping jump operators along unit vectors $\mathbf n_i$:
+\begin{equation}\label{eq:jump}
+L_i=\sqrt{\gamma_i}\ket{\downarrow_{\mathbf n_i}}\bra{\uparrow_{\mathbf n_i}},\qquad \gamma_i>0,
+\end{equation}
+where $\ket{\uparrow_{\mathbf n_i}}$ and $\ket{\downarrow_{\mathbf n_i}}$ are eigenstates of $\mathbf n_i\cdot\boldsymbol\sigma$. Rotating local site axes generates physically equivalent representations of a fixed system in Equations~\eqref{eq:heteroH}--\eqref{eq:jump}, whereas changing $J_i$, $\mathbf h_i$, $\mathbf n_i$, or loop holonomy defines distinct physical systems.
+
+\subsection{Learning Objective and Statistical Units}
+Given initial local field $\boldsymbol\rho_0$ and static system descriptor $\mathcal S$, a learned surrogate $F_\theta$ autoregressively predicts $\widehat{\boldsymbol\rho}_{t+1}=F_\theta(\widehat{\boldsymbol\rho}_t;\mathcal S)$ without observing $\varrho(t)$ or future targets at inference time. Across evaluation systems $\mathcal T$, initial conditions $\mathcal A_s$, steps $\mathcal K$, and sites $V_s$, the primary error metric is mean local trace distance:
+\begin{equation}\label{eq:metric}
+\mathcal E(F)=\frac{1}{\mathcal Z}\sum_{s\in\mathcal T}\sum_{a\in\mathcal A_s}\sum_{k\in\mathcal K}\sum_{i\in V_s}D(\widehat\rho_{i,k}^{s,a},\rho_{i,k}^{s,a}),
+\end{equation}
+where $\mathcal Z$ normalizes the sum. In fixed-system tests, the independent statistical unit for paired comparison is the test trajectory. In heterogeneous-system tests, the independent statistical unit is the sampled physical system, so gauge-rotated copies or multiple initial conditions per system never inflate sample size.
+
+\begin{table*}[ht!]
+\caption{Symbol-to-System Mapping Across Physical Regimes, Tensor Networks, and Learned Architectures}
+\label{tab:symbols}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{.16\textwidth}p{.24\textwidth}p{.29\textwidth}p{.21\textwidth}}
+\toprule
+Symbol & Mathematical Domain & System Role and Physical Meaning & Observation Access \\
+\midrule
+$\varrho(t),\ \rho_i(t)$ & $\mathcal L_+(\mathbb C^{2^N})$;\ $\mathcal D(\mathbb C^2)$ & Full many-body state; single-site reduced density matrix & $\rho_i(0)$ observed; $\varrho$ hidden \\
+$\mathbf r_i(t),\ \chi_{ij}(t)$ & $\mathbb R^3\ (\|\mathbf r_i\|_2\le 1)$;\ $\mathcal L(\mathbb C^4)$ & Site Bloch vector; omitted two-site correlation term & $\mathbf r_i$ predicted; $\chi_{ij}$ unobserved \\
+$\mathcal I_{ij},\ a_{ij}$ & CP map on $\mathcal L(\mathbb C^2)$;\ $a_{ij}\ge 0$ & Receiver quantum instrument branch and Born routing weight & Computed per layer at runtime \\
+$\Psi_{ij},\ \Psi_{ii}$ & CPTP $\mathcal L(\mathbb C^4)\to\mathcal L(\mathbb C^2)$ & Two-qubit neighbor collision and self-channel maps & Stiefel-QR isometries $V(W)$ \\
+$F_i,\ Q_i$ & $SO(3)$ (with $G_i\in SU(2)$) & Canonical local frame from $(\mathbf n_i,\mathbf h_i)$; sitewise gauge rotation & $F_i$ per system; $Q_i$ test shift \\
+$R_{ij},\ \widetilde R_{ij}$ & $SO(3)$ edge matrices & Physical link rotation; invariant canonical link $F_i^\top R_{ij}F_j$ & Static system descriptor $\mathcal S$ \\
+$W_1,\ \varphi$ & $W_1=R_{12}\cdots R_{N1}\in SO(3)$ & Gauge-invariant loop holonomy product and twist angle & Swept over $\{0,\dots,\pi\}$ \\
+$\chi,\ \lambda_{\min}(\rho_{ij})$ & $\chi\in\{8,16,32,48\}$;\ $\mathbb R$ & Folded-ring MPDO bond dimension; 2-site positivity diagnostic & Truncated TEBD challenger \\
+$p_{2Q},\ d_{2Q}$ & $\{0.002,0.005,0.010\}$;\ $\mathbb Z_+$ & Superconducting CZ gate error rate; native two-qubit circuit depth & Staged Qiskit Aer bundle \\
+$\kappa_R,\kappa_S,\ L_{\mathrm{up}}$ & $\eta(\mathcal C)\in[0,1]$;\ $L_{\mathrm{up}}\ge 0$ & Receiver/sender contraction norms and 2-layer Lipschitz bound & Post-training certificate audit \\
+$D,\ d_\infty,\ \mathcal S_{\mathrm{trans}}$ & $[0,1]$;\ $\mathbb R$ & Site trace distance, field supremum norm, transient skill ($t\le 5$) & Evaluated over held-out horizons \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Instrument--Collision Theory and Gauge-Covariant Extension}\label{sec:theory}
+
+\subsection{Instrument Routing and Constructive Positivity}
+As illustrated in Figure~\ref{fig:scheme}, the instrument--collision layer separates local marginal inputs from unobserved many-body correlations and enforces physical state validity by construction. For each receiver site $i$, let $A(i)=\{i\}\cup\N(i)$ denote admissible routes. Kraus operators $K_{ij,r}\in\mathbb C^{2\times 2}$ parameterize a quantum instrument $\{\mathcal I_{ij}\}_{j\in A(i)}$ satisfying
+\begin{equation}\label{eq:instrument}
+\mathcal{I}_{ij}(X)=\sum_{r=1}^{q_{ij}}K_{ij,r}XK_{ij,r}^\dagger,\qquad \sum_{j\in A(i)}\sum_r K_{ij,r}^\dagger K_{ij,r}=I_2.
+\end{equation}
+On receiver marginal $\rho_i$, the Born weight $a_{ij}=\Tr\mathcal{I}_{ij}(\rho_i)\ge 0$ satisfies $\sum_{j\in A(i)}a_{ij}=1$, supplying state-dependent routing without an unconstrained softmax or division by vanishing probabilities.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Three-zone architecture of gauge-equivariant instrument--collision message passing (GQIN). Zone~1: observed single-site reduced density fields enter from an interacting spin ring carrying link rotations $R_{ij}\in SO(3)$ and loop holonomy $W_1$, while global states $\varrho\in\mathbb C^{2^N\times 2^N}$ and bipartite correlations $\chi_{ij}$ remain behind the hidden information boundary (Equation~\eqref{eq:marginal}). Zone~2: a quantum instrument partitions $\widetilde\rho_i$ into unnormalized CP branches processed by Stiefel-QR self ($\Psi_{ii}$) and two-qubit neighbor ($\Psi_{ij}$) CPTP collision channels using transported neighbor states $\widetilde{\mathbf r}_{j\to i}$. Zone~3: summing positive branches guarantees unit-trace Bloch-ball states (Proposition~\ref{prop:valid}), contrasting with Bloch-ball escape on unconstrained MPNN and trace/positivity drift on low-$\chi$ MPDOs. Bottom band: canonical frames $F_i$ and invariant descriptors enforce exact local-frame equivariance (Theorem~\ref{thm:equiv}).}
+\label{fig:scheme}
+\end{figure*}
+
+Neighbor collisions use CPTP maps $\Psi_{ij}:\mathcal L(\mathbb C^2\otimes\mathbb C^2)\to\mathcal L(\mathbb C^2)$ parameterized by rectangular Kraus operators $A_{ij,\alpha}\in\mathbb C^{2\times 4}$:
+\begin{equation}\label{eq:collision}
+\Psi_{ij}(X)=\sum_\alpha A_{ij,\alpha}XA_{ij,\alpha}^\dagger,\qquad \sum_\alpha A_{ij,\alpha}^\dagger A_{ij,\alpha}=I_4,
+\end{equation}
+while self-evolution uses $\Psi_{ii}:\mathcal L(\mathbb C^2)\to\mathcal L(\mathbb C^2)$ with $\sum_\alpha B_{i,\alpha}^\dagger B_{i,\alpha}=I_2$. Reshaping thin QR-orthonormalized columns of unconstrained complex parameters $W\in\mathbb C^{m\times d}$ ($V^\dagger V=I_d$) guarantees Equations~\eqref{eq:instrument}--\eqref{eq:collision} up to floating-point roundoff~\cite{ahmed2023}. Combining all branches defines the field update
+\begin{equation}\label{eq:qin}
+\Phi_i(\boldsymbol\rho)=\Psi_{ii}(\mathcal{I}_{ii}(\rho_i))+\sum_{j\in\N(i)}\Psi_{ij}\left(\mathcal{I}_{ij}(\rho_i)\otimes\rho_j\right).
+\end{equation}
+Although linear on each product argument, Equation~\eqref{eq:qin} is nonlinear in $\boldsymbol\rho$ through the product $\mathcal{I}_{ij}(\rho_i)\otimes\rho_j$. Special cases recover classical Markov message passing (diagonal basis), linear open quantum walks ($\mathcal{I}_{ij}=c_{ij}\id$ and sender-only $\Psi_{ij}$)~\cite{attal2012}, and mean-field collision steps ($\Psi_{ij}=\Tr_j[U_{ij}(\cdot)U_{ij}^\dagger]$)~\cite{ciccarello2022}. Algorithm~\ref{alg:update} specifies the unified forward update for both raw-frame QIN and gauge-covariant GQIN.
+
+\begin{algorithm}[ht!]
+\caption{Instrument--Collision Update With Optional Local Frames}\label{alg:update}
+\begin{algorithmic}[1]
+\Require Current local states $\{\rho_i\}_{i\in V}$ and static system descriptor $\mathcal S$
+\Ensure Updated local density field $\{\rho_i^+\}_{i\in V}$
+\State Construct node features; in equivariant mode, compute canonical frames $F_i$ via Equation~\eqref{eq:frame}
+\State In equivariant mode, compute canonical link matrices $\widetilde R_{ij}=F_i^\top R_{ij}F_j$
+\State Generate instrument and collision Stiefel-QR isometries from static features
+\For{each sequential channel layer and receiver $i\in V$}
+  \State Rotate receiver and transported neighbor states into frame $F_i$ (identity in raw mode)
+  \State Evaluate unnormalized instrument branches $\mathcal{I}_{ij}(\rho_i)$ via Equation~\eqref{eq:instrument}
+  \State Apply $\Psi_{ii}$ and $\Psi_{ij}$ via Equation~\eqref{eq:collision} and sum branch outputs via Equation~\eqref{eq:qin}
+  \State Rotate updated state back to original site coordinates via $F_i$
+\EndFor
+\State \Return $\{\rho_i^+\}_{i\in V}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[CPTP extension and physical local outputs]\label{prop:valid}
+Assume the instrument family obeys Equation~\eqref{eq:instrument} and all collision channels obey Equation~\eqref{eq:collision}. For every receiver $i$, there exists a CPTP map $\Gamma_i:\mathcal L(\bigotimes_{j\in A(i)}\HS_j)\to\mathcal L(\HS_i)$ such that
+\begin{equation}\label{eq:extension}
+\Phi_i(\boldsymbol\rho)=\Gamma_i\left(\bigotimes_{j\in A(i)}\rho_j\right).
+\end{equation}
+Consequently, $\Phi_i(\boldsymbol\rho)\succeq 0$ and $\Tr\Phi_i(\boldsymbol\rho)=1$ for every field of valid single-site density matrices.
+\end{proposition}
+\begin{IEEEproof}
+For any operator $X$ on $\bigotimes_{j\in A(i)}\HS_j$, define $\Gamma_i(X)=\Psi_{ii}(\mathcal{I}_{ii}(\Tr_{A(i)\setminus\{i\}}X))+\sum_{j\in\N(i)}\Psi_{ij}((\mathcal{I}_{ij}\otimes\id_j)(\Tr_{A(i)\setminus\{i,j\}}X))$. Each partial trace, instrument map, and collision channel is completely positive, so $\Gamma_i$ is completely positive. Trace preservation follows from Equation~\eqref{eq:instrument} via Equation~\eqref{eq:tracevalid}:
+\begin{equation}\label{eq:tracevalid}
+\Tr\Gamma_i(X)=\sum_{j\in A(i)}\Tr\mathcal{I}_{ij}(\Tr_{A(i)\setminus\{i\}}X)=\Tr X.
+\end{equation}
+Evaluating Equation~\eqref{eq:extension} on the product input $\bigotimes_{j\in A(i)}\rho_j$ cancels unit-trace unused neighbors and yields Equation~\eqref{eq:qin}, guaranteeing $\Phi_i(\boldsymbol\rho)\succeq 0$ and unit trace.
+\end{IEEEproof}
+
+Proposition~\ref{prop:valid} ensures sitewise physical validity without constructing a global CPTP map on $\HS$: the embedding $\boldsymbol\rho\mapsto\bigotimes_j\rho_j$ is nonlinear on global states and discards intersite correlations.
+
+\subsection{Local-Frame Gauge Transport and Equivariance}
+Let $Q_i\in SO(3)$ denote an independent proper rotation at site $i$ with lift $G_i\in SU(2)$ satisfying $G_i(\mathbf r\cdot\boldsymbol\sigma)G_i^\dagger=(Q_i\mathbf r)\cdot\boldsymbol\sigma$. Under local frame changes, site states, fields, damping axes, and exchange links transform as
+\begin{align}\label{eq:gauge}
+\mathbf r_i'&=Q_i\mathbf r_i,\qquad \mathbf h_i'=Q_i\mathbf h_i,\qquad \mathbf n_i'=Q_i\mathbf n_i,\nonumber\\
+R_{ij}'&=Q_iR_{ij}Q_j^\top,\qquad J_i'=J_i,\qquad \gamma_i'=\gamma_i.
+\end{align}
+Because Equations~\eqref{eq:heteroH}--\eqref{eq:jump} conjugate under $\bigotimes_i G_i$, exact Lindblad marginals satisfy $\mathbf r_i'(t)=Q_i\mathbf r_i(t)$. Whenever $\|\mathbf n_i\|_2>0$ and the transverse local field $\mathbf u_i=\mathbf h_i-(\mathbf h_i\cdot\mathbf e_{3,i})\mathbf e_{3,i}$ is nonzero, a canonical right-handed frame is constructed via
+\begin{align}\label{eq:frame}
+\mathbf e_{3,i}&=\mathbf n_i/\|\mathbf n_i\|_2,\qquad \mathbf e_{1,i}=\mathbf u_i/\|\mathbf u_i\|_2,\nonumber\\
+\mathbf e_{2,i}&=\mathbf e_{3,i}\times\mathbf e_{1,i},\qquad F_i=[\mathbf e_{1,i}\ \mathbf e_{2,i}\ \mathbf e_{3,i}]\in SO(3).
+\end{align}
+Orthogonal invariance of norms and cross products gives $F_i'=Q_iF_i$. Thus the canonical receiver vector $\widetilde{\mathbf r}_i=F_i^\top\mathbf r_i$, canonical link rotation
+\begin{equation}\label{eq:canonical-link}
+\widetilde R_{ij}=F_i^\top R_{ij}F_j,
+\end{equation}
+and transported neighbor Bloch vector
+\begin{equation}\label{eq:transport}
+\widetilde{\mathbf r}_{j\to i}=F_i^\top R_{ij}\mathbf r_j=\widetilde R_{ij}\widetilde{\mathbf r}_j
+\end{equation}
+remain strictly invariant under Equation~\eqref{eq:gauge}. A hypernetwork conditioned solely on invariant scalars ($\|\mathbf h_i\|_2$, $\mathbf h_i\cdot\mathbf n_i$, $\gamma_i$, $J_i$) and canonical links $\widetilde R_{ij}$ generates all Kraus isometries in the canonical receiver frame before rotating outputs back via $F_i$.
+
+\begin{theorem}[Local-frame equivariance]\label{thm:equiv}
+Let $\mathcal S$ satisfy Equation~\eqref{eq:gauge} with nondegenerate canonical frames $\|\mathbf n_i\|_2>0$ and $\|\mathbf u_i\|_2>0$ in Equation~\eqref{eq:frame}, and let $\mathcal U_{\mathbf G}(\boldsymbol\rho)=\{G_i\rho_iG_i^\dagger\}_{i\in V}$. If the GQIN hypernetwork depends solely on invariant canonical features and link transport obeys Equations~\eqref{eq:canonical-link}--\eqref{eq:transport}, then
+\begin{equation}\label{eq:equiv}
+\Phi(\mathcal U_{\mathbf G}\boldsymbol\rho;\mathcal S')=\mathcal U_{\mathbf G}\Phi(\boldsymbol\rho;\mathcal S),
+\end{equation}
+and every predicted single-site operator remains positive semidefinite with unit trace.
+\end{theorem}
+\begin{IEEEproof}
+Under Equation~\eqref{eq:gauge}, Equation~\eqref{eq:frame} gives $F_i'=Q_iF_i$. Consequently, $F_i'^\top Q_i\mathbf r_i=F_i^\top\mathbf r_i$, $F_i'^\top R_{ij}'F_j'=F_i^\top R_{ij}F_j$, and $F_i'^\top R_{ij}'Q_j\mathbf r_j=F_i^\top R_{ij}\mathbf r_j$. All invariant scalar descriptors also coincide, so the hypernetwork produces identical instrument and collision Kraus operators in the canonical frame for $\mathcal S$ and $\mathcal S'$. Because each single-site unitary $G_i\in SU(2)$ acts on Bloch coordinates through the adjoint matrix $Q_i\in SO(3)$ ($Q_i(\pm G_i)=Q_i$) and acts on density matrices and branch superoperators solely by conjugation $G_i(\cdot)G_i^\dagger$, the double-cover global sign ambiguity $\pm I_2$ cancels identically. Rotating the identical canonical branch outputs back via any $SU(2)$ preimage of $F_i'$ therefore yields $G_i\Phi_i(\boldsymbol\rho;\mathcal S)G_i^\dagger$ at every layer, proving Equation~\eqref{eq:equiv}. Positivity and unit trace follow from Proposition~\ref{prop:valid} and unitary invariance.
+\end{IEEEproof}
+
+\begin{corollary}[Gauge-invariant prediction error]\label{cor:orbit}
+Under the hypotheses of Theorem~\ref{thm:equiv} and exact Lindblad covariance $\rho_{i,t}'=G_i\rho_{i,t}G_i^\dagger$, free-running rollouts satisfy
+\begin{equation}\label{eq:orbiterr}
+D(\widehat\rho'_{i,t},\rho'_{i,t})=D(\widehat\rho_{i,t},\rho_{i,t})
+\end{equation}
+at every site $i$ and step $t$, preserving all error aggregates across the gauge orbit.
+\end{corollary}
+\begin{IEEEproof}
+Unitary invariance of the trace norm gives $\|G_i(\widehat\rho_{i,t}-\rho_{i,t})G_i^\dagger\|_1=\|\widehat\rho_{i,t}-\rho_{i,t}\|_1$. Induction over time steps via Theorem~\ref{thm:equiv} establishes Equation~\eqref{eq:orbiterr}.
+\end{IEEEproof}
+
+Canonicalization bypasses the severe algebraic restriction faced by data-independent globally $SU(2)$-covariant collision maps~\cite{nguyen2024eqnn,rudnicki2026}, summarized by the following credited dimension count.
+
+\begin{lemma}[Affine dimension of covariant qubit collisions, credited \cite{nguyen2024eqnn,rudnicki2026}]\label{lem:covspace}
+The convex set of CPTP maps $\Psi:\mathcal L(\mathbb C^2\otimes\mathbb C^2)\to\mathcal L(\mathbb C^2)$ obeying $\Psi[(G\otimes G)X(G\otimes G)^\dagger]=G\Psi(X)G^\dagger$ for all $G\in SU(2)$ has real affine dimension three.
+\end{lemma}
+\begin{IEEEproof}
+Because the spin-$1/2$ representation is pseudoreal, the Choi operator $J_\Psi$ commutes with $G\otimes G\otimes G$ on $\mathbb C^2\otimes\mathbb C^2\otimes\mathbb C^2$. Clebsch--Gordan decomposition $\frac12\otimes\frac12\otimes\frac12\cong\frac12\oplus\frac12\oplus\frac32$ yields commutant algebra $M_2(\mathbb C)\oplus\mathbb C$, whose Hermitian subspace has real dimension $2^2+1=5$. Trace preservation $\Tr_{\mathrm{out}}J_\Psi=I_4$ imposes two independent linear constraints spanned by identity and swap on $\mathbb C^2\otimes\mathbb C^2$, leaving affine dimension $5-2=3$ with strictly positive interior depolarizing point $(I_2/2)\otimes I_4$.
+\end{IEEEproof}
+
+A data-independent three-parameter collision family cannot encode anisotropic field or damping directions; conditioning Kraus channels in canonical frames $F_i$ resolves that expressivity restriction while retaining exact gauge covariance.
+
+\subsection{Trace-Distance Sensitivity and Loop-Holonomy Obstruction}
+Define the supremum field distance $d_\infty(\boldsymbol\rho,\boldsymbol\sigma)=\max_{i\in V}D(\rho_i,\sigma_i)$ and the trace-zero Hermitian contraction coefficient $\eta(\mathcal C)=\sup_{X=X^\dagger,\Tr X=0,X\ne 0}\|\mathcal C(X)\|_1/\|X\|_1\in[0,1]$ for any CPTP map $\mathcal C$. Because Equation~\eqref{eq:qin} is nonlinear in $\boldsymbol\rho$, single-channel contractivity does not automatically yield a unit Lipschitz factor on product inputs. Define the receiver channel for fixed neighbor states $\boldsymbol\rho_{\N(i)}$ and the conditioned sender channel for normalized branch state $\tau\in\mathcal D(\mathbb C^2)$ in Equation~\eqref{eq:receiverchannel}:
+\begin{align}\label{eq:receiverchannel}
+\mathcal M_{i,\boldsymbol\rho_{\N(i)}}(X)&=\Psi_{ii}(\mathcal{I}_{ii}(X))+\sum_{j\in\N(i)}\Psi_{ij}(\mathcal{I}_{ij}(X)\otimes\rho_j),\\
+\mathcal N_{ij,\tau}(Y)&=\Psi_{ij}(\tau\otimes Y),\nonumber
+\end{align}
+with uniform contraction extrema in Equation~\eqref{eq:kappas}:
+\begin{align}\label{eq:kappas}
+\kappa_R &= \max_i \sup_{\boldsymbol\rho_{\N(i)}} \eta(\mathcal M_{i,\boldsymbol\rho_{\N(i)}}), \nonumber\\
+\kappa_S &= \max_{i,j\in\N(i)} \sup_{\tau\in\mathcal D(\mathbb C^2)} \eta(\mathcal N_{ij,\tau}).
+\end{align}
+
+\begin{theorem}[Sensitivity of instrument--collision message passing]\label{thm:lipschitz}
+Under Proposition~\ref{prop:valid}, the update in Equation~\eqref{eq:qin} satisfies
+\begin{equation}\label{eq:lipschitz}
+d_\infty(\Phi(\boldsymbol\rho),\Phi(\boldsymbol\sigma))\le(\kappa_R+\kappa_S)\,d_\infty(\boldsymbol\rho,\boldsymbol\sigma).
+\end{equation}
+\end{theorem}
+\begin{IEEEproof}
+Let $\Delta_k=\rho_k-\sigma_k$. Multilinearity of Equation~\eqref{eq:qin} yields the exact telescoping decomposition
+\begin{align}\label{eq:telescoping}
+\Phi_i(\boldsymbol\rho)-\Phi_i(\boldsymbol\sigma)={}&\mathcal M_{i,\boldsymbol\rho_{\N(i)}}(\Delta_i)\\
+&+\sum_{j\in\N(i)}\Psi_{ij}(\mathcal{I}_{ij}(\sigma_i)\otimes\Delta_j).\nonumber
+\end{align}
+Because each valid neighbor input $\rho_j$ ($j\in\N(i)$) satisfies $\rho_j\succeq 0$ and $\Tr\rho_j=1$, partial contraction of the two-site CPTP collision channel $\Psi_{ij}$ against $\rho_j$ is CPTP on $\mathbb{C}^{2\times 2}$, and convex combination over branch weights summing to unity yields a CPTP receiver channel $\mathcal M_{i,\boldsymbol\rho_{\N(i)}}$ with $\kappa_R\in[0,1]$. By Equations~\eqref{eq:receiverchannel}--\eqref{eq:kappas}, the first term in Equation~\eqref{eq:telescoping} thus has trace norm at most $\kappa_R\|\Delta_i\|_1$. Writing $\mathcal{I}_{ij}(\sigma_i)=a_{ij}\tau_{ij}$ for positive weights satisfying $\sum_{j\in\N(i)}a_{ij}\le 1$ and normalized density matrices $\tau_{ij}$ likewise ensures each sender channel $\mathcal N_{ij,\tau_{ij}}$ is CPTP ($\eta(\mathcal N_{ij,\tau_{ij}})\le 1$, $\kappa_S\in[0,1]$), so the triangle inequality gives
+\begin{align}\label{eq:senderbound}
+\left\|\sum_{j\in\N(i)}\Psi_{ij}(\mathcal{I}_{ij}(\sigma_i)\otimes\Delta_j)\right\|_1
+&\le\sum_{j\in\N(i)}a_{ij}\eta(\mathcal N_{ij,\tau_{ij}})\|\Delta_j\|_1\\
+&\le\kappa_S\max_{j\in\N(i)}\|\Delta_j\|_1.\nonumber
+\end{align}
+Combining the bounds from Equations~\eqref{eq:telescoping} and~\eqref{eq:senderbound}, dividing by two, and maximizing over $i\in V$ yields Equation~\eqref{eq:lipschitz}.
+\end{IEEEproof}
+
+\begin{corollary}[Free-rollout error accumulation]\label{cor:rollout}
+For an $m$-layer step map $G$ with Lipschitz constant at most $L=\prod_{\ell=1}^m(\kappa_R^{(\ell)}+\kappa_S^{(\ell)})$, reference trajectory $\boldsymbol x_t$, teacher-forced defects $\delta_t=d_\infty(G(\boldsymbol x_t),\boldsymbol x_{t+1})$, and free rollout $\boldsymbol y_{t+1}=G(\boldsymbol y_t)$ ($\boldsymbol y_0=\boldsymbol x_0$),
+\begin{equation}\label{eq:rollbound}
+d_\infty(\boldsymbol y_T,\boldsymbol x_T)\le\sum_{t=0}^{T-1}L^{T-1-t}\delta_t,
+\end{equation}
+reducing to $\sup_t\delta_t/(1-L)$ whenever $L<1$.
+\end{corollary}
+\begin{IEEEproof}
+By the triangle inequality and Theorem~\ref{thm:lipschitz}, $e_{t+1}=d_\infty(\boldsymbol y_{t+1},\boldsymbol x_{t+1})\le L e_t+\delta_t$ with $e_0=0$; recursion establishes Equation~\eqref{eq:rollbound}.
+\end{IEEEproof}
+
+For qubit channels, the Bloch affine representation $\mathbf r\mapsto T\mathbf r+\mathbf t$ ($T_{ab}=\frac12\Tr[\sigma_a\mathcal C(\sigma_b)]$) yields $\eta(\mathcal C)=\|T\|_2$, allowing rigorous upper bounds $L_{\mathrm{up}}$ via spherical coverings.
+
+Equivariance alone does not guarantee access to nonlocal topological invariants. On a closed oriented ring, ordered link rotations form the loop holonomy
+\begin{equation}\label{eq:holonomy}
+W_1=R_{12}R_{23}\cdots R_{N1}\in SO(3),
+\end{equation}
+which conjugates as $W_1'=Q_1W_1Q_1^\top$ under Equation~\eqref{eq:gauge}, preserving the physical rotation angle $\varphi$ of $W_1$ across all gauges. As illustrated in Figure~\ref{fig:holonomyscheme}, canonical link transport resolves Equation~\eqref{eq:holonomy} and maps directly onto zero-SWAP superconducting ring plaquettes, whereas discarding link rotations creates an information-theoretic blind spot formalized in Proposition~\ref{prop:flux}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{Local-frame gauge transport, loop holonomy $W_1$, and staged OpenQASM~3.0 ring mapping. Panel~(a): oriented spin ring with canonical frames $F_i\in SO(3)$, link rotations $R_{ij}$, and loop holonomy $W_1=R_{12}R_{23}R_{34}R_{41}$, contrasting link-aware GQIN against transport-free GQIN-noT (Proposition~\ref{prop:flux}). Panel~(b): native zero-SWAP $2\times 3$ closed ring embedded in square-grid superconducting lattices (\texttt{iqm:garnet} and \texttt{rigetti:cepheus-1-108q}) together with the $L=2$ Trotterized rotated-Heisenberg holonomy witness circuit (exact Cartan 3-CZ bond decomposition, constant 2Q CZ depth~12, evaluated under Qiskit Aer density-matrix noise with \texttt{hardware\_executed = false}).}
+\label{fig:holonomyscheme}
+\end{figure*}
+
+\begin{proposition}[Information loss in transport-free updates]\label{prop:flux}
+Consider two ring systems sharing identical local fields, damping axes, coupling magnitudes, initial states, and all node-level features, but differing in link rotations so that exact marginal trajectories $\boldsymbol\rho_t^{(a)}$ and $\boldsymbol\rho_t^{(b)}$ diverge. Any deterministic predictor omitting all link rotations generates identical predictions $\widehat{\boldsymbol\rho}_t$ on both systems, obeying
+\begin{equation}\label{eq:fluxlower}
+\max\left\{D(\widehat\rho_{i,t},\rho_{i,t}^{(a)}),\,D(\widehat\rho_{i,t},\rho_{i,t}^{(b)})\right\}\ge\frac12 D(\rho_{i,t}^{(a)},\rho_{i,t}^{(b)}).
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+Because initial states and link-free descriptors match at every step, deterministic updates produce identical trajectories $\widehat{\boldsymbol\rho}_t$ by induction. Applying the triangle inequality to $D(\rho_{i,t}^{(a)},\rho_{i,t}^{(b)})$ proves Equation~\eqref{eq:fluxlower}.
+\end{IEEEproof}
+
+\section{Experimental Design and Evaluation Protocol}\label{sec:protocol}
+
+\subsection{Datasets, Noise Models, and Evaluation Partitions}
+Five reference benchmarks test distinct structural hypotheses (Table~\ref{tab:tasks}). Under the Fixed XXZ Ring benchmark, six-site periodic chains evolve under Equation~\eqref{eq:xxz} for 40 steps ($\Delta t=0.25$) via sparse Liouvillian exponentiation in QuTiP, cross-checked against \texttt{mesolve} within $4.22\times 10^{-7}$ Bloch discrepancy. Haar-random pure product initial states form 256 training, 64 validation, and 128 test trajectories, plus 64 eight-spin test trajectories without retraining. Models fit steps $k\le 10$ before predicting beyond the training horizon over $k\in\{11,\dots,40\}$. Under the Device-Noise Circuits benchmark, seven-qubit \texttt{FakeLagosV2} graphs run repeated $R_x(0.6)$ and $R_{zz}(0.4)$ layers transpiled to device-native gates (27 $R_z$, 14 $\mathrm{SX}$, 12 $\mathrm{CX}$ per layer). Qiskit Aer density-matrix simulation generates 16 steps fitted on $k\le 5$ across 256/64/128 trajectories. Training and validation targets use 2,000-shot Pauli tomography (producing 2.76\% out-of-ball training targets), while test targets use exact simulated marginals.
+
+Under the Heterogeneous Spin Rings benchmark, six-spin rings evolve under Equations~\eqref{eq:heteroH}--\eqref{eq:jump} ($\Delta t=0.25$, 40 steps). System parameters draw $\|\mathbf h_i\|_2, J_i\in[0.5,1.5]$ and $\gamma_i\in[0.05,0.3]$, with fields within $20^\circ$ of $+x$, damping axes within $20^\circ$ of $+z$, and random-axis perturbed twist links. Splits comprise 160 training, 40 validation, and 80 original held-out systems (four initial states each), plus an independent 80-system confirmation cohort generated separately without refitting. Equivalent random-gauge evaluations apply independent Haar $SO(3)$ rotations per site, verified against direct Lindblad simulation within $2.18\times 10^{-8}$. Additional sweeps include 10 ring families across loop fluxes $\varphi\in\{0,\pi/4,\pi/2,3\pi/4,\pi\}$ and 10 exploratory eight-spin systems (two states each).
+
+\begin{table*}[ht!]
+\caption{Evaluation Tasks, Physical Generators, and Statistical Replication Units}
+\label{tab:tasks}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.2cm}p{3.6cm}p{2.9cm}p{2.7cm}p{3.3cm}}
+\toprule
+Task & Physical Generator & Train / Val / Test Split & Horizon and Sampling & Principal Question \\
+\midrule
+Fixed XXZ ring & Exact Lindblad ($N=6$, fixed $J,\Delta,h_x,\gamma_1,\gamma_\phi$) & 256 / 64 / 128 trajectories; plus 64 $N=8$ trajectories & 40 steps ($\Delta t=0.25$), fitted on $k\le 10$ & CPTP/routing accuracy and parameter efficiency vs. generic GNNs \\
+Device-noise circuits & $N=7$ \texttt{FakeLagosV2} density-matrix noise model & 256 / 64 / 128 trajectories & 16 layers, fitted on $k\le 5$; 2,000-shot train targets & CPTP robustness under finite-shot tomographic target corruption \\
+Heterogeneous spin rings & $N=6$ Lindblad with varying $J_i,\mathbf h_i,\mathbf n_i,\gamma_i,R_{ij}$ & 160 / 40 / 80 systems ($\times 4$ states); fresh 80 confirmation & 40 steps ($\Delta t=0.25$); gauge, flux, and $N=8$ sweeps & Local-frame equivariance, augmentation gap, and loop-flux sensitivity \\
+MPDO ring scaling \& stress test & Folded-ring MPDO ($\chi\in\{8,16,32,48\}$) & Exact ($N=6,8$); 4 rings/size ($N=6$--$20$); 20$\times$8 gauge & 40 steps ($\Delta t=0.25$); 3 $\gamma$ regimes ($N=6,8,12$) & Accuracy, trace/positivity, latency Pareto vs. MPDO; weak-$\gamma$ floor \\
+Staged OpenQASM~3.0 bundle & Transpiled $N=4,6$ rings on Garnet \& Cepheus lattices & 20 QASM~3.0 circuits across $\varphi\in\{0,\dots,\pi\}$ & $L=2$ Trotter layers ($d_{2Q}=12$); $p_{2Q}\le 0.01$ & Noisy Qiskit Aer holonomy survival (\texttt{hardware\_executed = false}) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Folded-Ring MPDO Tensor-Network Challenger ($N=6$--$20$)}
+To compare single-site surrogates against a physics-native tensor-network solver up to $N=20$ spins ($4^{20}=1.10\times 10^{12}$ density entries), a real-valued Pauli-basis MPDO solver~\cite{verstraete2004,zwolak2004} is built for Equations~\eqref{eq:heteroH}--\eqref{eq:jump}. Expanding the global density operator in the orthonormal Hermitian Pauli basis $\{I/\sqrt{2},\sigma^x/\sqrt{2},\sigma^y/\sqrt{2},\sigma^z/\sqrt{2}\}$ keeps every single-site GKSL superoperator ($4\times 4$) and two-site unitary bond commutator ($16\times 16$) strictly real. Hermiticity therefore stays exact under singular-value decomposition (SVD). Mapping an even-$N$ periodic ring onto a folded chain $[0,N-1,1,N-2,\dots,N/2-1,N/2]$ puts every periodic bond at chain distance~1 or~2. That layout cuts at most two ring bonds per bipartition and groups all $N$ bonds into two commuting brickwork layers.
+
+Cross-checking the full-bond fourth-order Suzuki--Trotter MPDO against exact full density-matrix Lindblad RK4 evolution verifies agreement to $2.54\times 10^{-11}$ maximum trace distance at $N=4$ ($\chi=16$) and $2.92\times 10^{-11}$ at $N=6$ ($\chi=64$). Because local $SO(3)$ site rotations act as orthogonal matrices $\mathrm{diag}(1,Q_i)\in O(4)$ on the Pauli basis, the Schmidt spectrum across every bond cut stays invariant. Truncated MPDOs are therefore gauge-equivariant up to floating-point SVD roundoff, verified at $7.31\times 10^{-15}$ to $3.88\times 10^{-13}$ across $N=6$--$20$. The scaling benchmark spans $N\in\{6,8,10,12,14,16,18,20\}$ with four independent heterogeneous rings per size over 40 steps ($\Delta t=0.25$). Truncated MPDOs at $\chi\in\{8,16,32\}$ (second-order brickwork Strang splitting, two substeps per $\Delta t$) are compared with six-site-trained GQIN, QIN-noneq, CanonGNN, MPNN, GQIN-noT, and RK4 MeanField. Ground-truth references use exact full density-matrix evolution at $N=6,8$ and $\chi=32$ MPDO at $N=10$--$20$. Explicit $\chi=32\to 48$ convergence checks record mean trace-distance differences of $0.00995$ ($N=10$), $0.00671$ ($N=12$), $0.00778$ ($N=16$, $20$ transient steps), and $0.01559$ ($N=20$, $20$ transient steps). All CPU timings enforce single-thread execution (\texttt{OMP\_NUM\_THREADS=1}, \texttt{torch.set\_num\_threads(1)}) for fair hardware parity. A three-regime dissipation stress test at $N\in\{6,8,12\}$ sweeps strong ($\gamma_i\in[0.25,0.45]$), nominal ($\gamma_i\in[0.05,0.30]$), and weak ($\gamma_i\in[0.005,0.020]$) damping to probe the high-entanglement closure floor.
+
+\subsection{Staged OpenQASM~3.0 Ring-Holonomy Bundle}
+To test near-term gate-model measurability of loop holonomy $W_1=R_z(\varphi)$ without making unverified hardware claims, 20 witness circuits are prepared for $N\in\{4,6\}$ and $\varphi\in\{0,\pi/4,\pi/2,3\pi/4,\pi\}$. Each circuit runs $L=2$ Trotter layers of $H(\varphi)=J\sum_i\mathbf S_i^\top R_z(\varphi/N)\mathbf S_{i+1}+h_x\sum_i S_i^x$ with $J=1.2$, $h_x=0.8$, and $\Delta t=0.40$. The circuits transpile onto native zero-SWAP $2\times 2$ and $2\times 3$ closed cycles of \texttt{iqm:garnet} (20-qubit square lattice; basis \texttt{[cz, rx, ry, rz]}) and \texttt{rigetti:cepheus-1-108q} (108-qubit square lattice; basis \texttt{[cz, rx, rz]}). Every emitted OpenQASM~3.0 file passes round-trip parser checks and matches ideal unitary Bloch marginals within $10^{-10}$, with local $SU(2)$ gauge invariance verified to $5.55\times 10^{-17}$. Noisy Qiskit Aer density-matrix sweeps test two-qubit CZ depolarizing error $p_{2Q}\in\{0.002,0.005,0.010\}$, paired with single-qubit gate error $0.1\,p_{2Q}$ and weak amplitude damping $0.2\,p_{2Q}$ per CZ qubit. All runs are explicitly tagged \texttt{hardware\_executed = false}.
+
+\subsection{Models, Budgets, and Metrics}
+In the fixed-Hamiltonian campaign, QIN uses two sequential channel layers per step, instrument rank~2, and collision rank~4 (416 parameters on XXZ; 2,880 on \texttt{FakeLagosV2}). Structural ablations isolate fixed routing (QIN-fixed, open quantum walk limit), sender-only value updates (QIN-value), unconstrained affine collisions (QIN-free), and LocalKraus~\cite{ahmed2023}. Neural baselines include unconstrained MPNN, Bloch-ball-projected MPNN-proj, NODE-MPNN, and a relative-hop Transformer (width 64, 68,827--100,907 parameters). Fixed-Hamiltonian models train for 1,500 Adam steps across five seeds with validation-selected learning rates. In the heterogeneous campaign, GQIN uses a system-conditioned hypernetwork (hidden width 128, two layers, 67,824 parameters). Comparators include non-equivariant CPTP QIN-noneq (69,360 parameters), canonicalized unconstrained CanonGNN (43,782), raw-frame MPNN (46,854), transport-free GQIN-noT (65,520), RK4 MeanField, and random-gauge-augmented QIN-noneq+aug, all trained for 600 Adam steps across three seeds.
+
+Alongside mean trace distance in Equation~\eqref{eq:metric}, evaluation tracks four physical diagnostics: invalid local-state fraction ($\|\widehat{\mathbf r}\|_2>1+10^{-6}$), global MPDO trace deviation $\max_t|\Tr\varrho(t)-1|$, single-site and adjacent two-site minimum-eigenvalue negativity violations $\max(0,-\lambda_{\min})$, and gauge-equivariance residuals. Evaluation also computes early-window ($t\le 5$) transient predictive skill relative to an exact stationary-state oracle $F_{\mathrm{ss}}$:
+\begin{equation}\label{eq:skill}
+\mathcal S_{\mathrm{trans}}(F)=1-\frac{\mathcal E_{\mathrm{trans}}(F)}{\mathcal E_{\mathrm{trans}}(F_{\mathrm{ss}})},\qquad t\le 5.
+\end{equation}
+Pointwise uncertainties in fixed-Hamiltonian tables report 95\% Student-$t$ intervals over five seeds. Paired comparisons resample independent trajectories or independent physical systems with 10,000 bootstrap replicates and Holm multiplicity correction.
+
+\section{Results}\label{sec:results}
+
+\subsection{Fixed-Hamiltonian Accuracy and Limits of CPTP Bias}
+As shown in Table~\ref{tab:p1main} and Figure~\ref{fig:accuracy}, enforcing CPTP channel structure and Born instrument routing does not give a fixed-Hamiltonian accuracy edge over wider unconstrained graph baselines. On the six-spin XXZ ring, QIN records $0.0421\pm0.0010$ out-of-horizon trace distance, compared with $0.0273\pm0.0019$ for MPNN and $0.0270\pm0.0018$ for the Transformer. That yields a paired difference of $+0.0148$ favoring MPNN (95\% bootstrap CI $[0.0120,0.0175]$, Holm $p=0.0012$). Fixed-routing QIN-fixed ($0.0409$) and unconstrained-message QIN-free ($0.0389$) both slightly beat full QIN (paired differences $0.0012$ and $0.0032$, Holm $p=0.0012$). Thus, neither state-dependent Born routing nor complete positivity improves fixed-frame XXZ accuracy. Although QIN uses 165-fold fewer parameters than MPNN (416 versus 68,827), that compactness reflects the chosen channel form rather than an equal-capacity accuracy gain.
+
+\begin{table*}[ht!]
+\caption{Fixed-Hamiltonian Extrapolation Trace Distance (Mean $\pm$ 95\% Seed Interval, Five Seeds; Lower Is Better)}
+\label{tab:p1main}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & XXZ ($N=6$) & XXZ ($N=8$) & \texttt{FakeLagosV2} ($N=7$) & XXZ Params & Dev. Params & Role \\
+\midrule
+QIN & $0.0421\pm0.0010$ & $0.0248\pm0.0010$ & $0.0673\pm0.0010$ & 416 & 2,880 & Instrument--collision \\
+QIN-fixed & $0.0409\pm0.0008$ & $0.0236\pm0.0009$ & $0.0673\pm0.0003$ & 326 & 2,040 & Fixed routing (OQW limit) \\
+QIN-free & $0.0389\pm0.0005$ & $0.0225\pm0.0007$ & $0.0692\pm0.0017$ & 376 & 2,664 & Unconstrained collision \\
+QIN-value & $0.0393\pm0.0015$ & $0.0214\pm0.0013$ & $0.0757\pm0.0003$ & 288 & 2,112 & Sender-only channel \\
+MPNN & $0.0273\pm0.0019$ & $0.0191\pm0.0029$ & $0.0690\pm0.0146$ & 68,827 & 68,955 & Unconstrained GNN \\
+MPNN-proj & $0.0283\pm0.0015$ & $0.0191\pm0.0020$ & $0.0644\pm0.0175$ & 68,827 & 68,955 & Bloch-projected GNN \\
+NODE-MPNN & $0.0284\pm0.0019$ & $0.0183\pm0.0052$ & $0.0548\pm0.0067$ & 68,827 & 68,955 & Neural ODE message passing \\
+Transformer & $0.0270\pm0.0018$ & $0.0211\pm0.0037$ & $0.0759\pm0.0067$ & 100,523 & 100,907 & Relative-hop attention \\
+LocalKraus & $0.0461\pm0.0021$ & $0.0363\pm0.0037$ & $0.0805\pm0.0002$ & 160 & 1,344 & Single-site channel only \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As shown in Figure~\ref{fig:accuracy}(b), on the seven-qubit \texttt{FakeLagosV2} noise model with finite-shot corrupted training targets, QIN ($0.0673\pm0.0010$) matches MPNN statistically ($0.0690\pm0.0146$, Holm $p=0.1008$). QIN beats both the Transformer ($0.0759$) and QIN-free ($0.0692$, which produces $9.77\times 10^{-4}$ invalid states), while trailing NODE-MPNN ($0.0548\pm0.0067$). Furthermore, the dashed reference lines in Figure~\ref{fig:accuracy} show that an exact steady-state predictor reaches $0.0277$ on XXZ and $0.0717$ on \texttt{FakeLagosV2}. Long-horizon dissipative averages can therefore hide early transient errors.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Extrapolation-horizon local trace distance across fixed-Hamiltonian models over five training seeds (error bars show 95\% Student-$t$ intervals; parameter counts in parentheses; dashed lines show exact steady-state oracle error). Panel~(a) shows the six-spin XXZ ring, where wider graph baselines outperform compact QIN. Panel~(b) shows the seven-qubit \texttt{FakeLagosV2} circuit noise model, where QIN matches MPNN while trailing NODE-MPNN.}
+\label{fig:accuracy}
+\end{figure*}
+
+Trajectory profiles in Figure~\ref{fig:rollout} separate transient fitting ($k\le K_{\mathrm{train}}$) from out-of-horizon rollout behavior. On XXZ, unconstrained graph baselines track early transients closely before approaching steady state (transient skill $0.651$ for MPNN versus $0.457$ for QIN). On \texttt{FakeLagosV2}, MPNN and Transformer errors climb past $k=10$, whereas QIN stabilizes near $0.0506$ at step~16. Across all models, LocalKraus shows high transient error, confirming that neighbor collisions are needed even though Born routing adds no measurable accuracy gain. Checking Theorem~\ref{thm:lipschitz} and Corollary~\ref{cor:rollout} yields zero empirical violations across all tested trajectories. Yet rigorous two-layer upper bounds fall in $L_{\mathrm{up}}\in[4.24,4.79]$ on XXZ (and $[6.0,6.5]$ on \texttt{FakeLagosV2}), making long-horizon rollout bounds exponentially loose even though empirical single-step Lipschitz maxima stay at $1.00$--$1.17$ for QIN (versus $1.32$--$1.90$ for unconstrained baselines). Only non-interacting LocalKraus yields a contractive certificate ($L=0.70$ on XXZ).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Free-running rollout mean local trace distance across prediction steps on (a)~the six-spin XXZ ring and (b)~the seven-qubit \texttt{FakeLagosV2} noise circuit. Shaded regions mark the teacher-forced fitting horizon; shaded bands on QIN and MPNN denote five-seed 95\% Student-$t$ intervals.}
+\label{fig:rollout}
+\end{figure*}
+
+\subsection{Local-Gauge Robustness and Independent Confirmation}
+Under heterogeneous couplings and local $SO(3)$ frame rotations (Table~\ref{tab:p3main} and Figure~\ref{fig:gauge}), exact gauge equivariance governs representation stability. In the training gauge family, GQIN ($0.05491$) and non-equivariant QIN-noneq ($0.05515$) achieve nearly identical error, beating unconstrained CanonGNN ($0.08249$), MPNN ($0.08607$), and MeanField ($0.22150$). Under random sitewise local rotations, GQIN holds $0.05491$ error and zero invalid states, with maximum equivariance residual $5.477\times 10^{-15}$ over 80 systems $\times$ 8 gauges. Under those same rotations, QIN-noneq degrades to $0.18239$ (paired difference $0.12748$, 95\% CI $[0.12069,0.13433]$, Holm $p=0.0005$), while MPNN degrades to $0.36289$ with $17.08\%$ invalid density states outside the Bloch ball.
+
+\begin{table*}[ht!]
+\caption{Heterogeneous Six-Spin Dynamics Over 80 Held-Out Physical Systems (Three Seeds; Lower Trace Distance Is Better)}
+\label{tab:p3main}
+\centering\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor & Original Gauge & Random Gauge & Error Increase & Invalid (Random) & Params \\
+\midrule
+GQIN & 0.05491 & 0.05491 & $<10^{-8}$ & 0 & 67,824 \\
+QIN-noneq (no frame equivariance) & 0.05515 & 0.18239 & 0.12724 & 0 & 69,360 \\
+CanonGNN (equivariant, unconstrained) & 0.08249 & 0.08249 & $<10^{-8}$ & 0.00022 & 43,782 \\
+Ordinary MPNN & 0.08607 & 0.36289 & 0.27682 & 0.17080 & 46,854 \\
+GQIN-noT (no link transport) & 0.09232 & 0.09232 & $<10^{-8}$ & 0 & 65,520 \\
+Product MeanField (RK4) & 0.22150 & 0.22150 & $<10^{-8}$ & 0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Random-gauge data augmentation closes most of this gap, as shown in Figure~\ref{fig:gauge} and confirmed on the independent 80-system cohort in Table~\ref{tab:confirm}. On the original 80-system test split, augmented QIN-noneq+aug lowers random-gauge error from $0.18239$ to $0.05772$. That leaves a $4.87\%$ relative edge for GQIN (difference $0.00281$, 95\% CI $[0.00241,0.00320]$, Holm $p=0.0002$). On the fresh 80-system confirmation sample, GQIN achieves $0.057837$ across both gauges versus $0.060711$ for QIN-noneq+aug under random gauges. The paired difference is $0.002874$ (95\% CI $[0.002452,0.003295]$, $4.73\%$ relative reduction, Holm $p=0.0007$). In the original training gauge on that confirmation draw, GQIN ($0.057837$) and unaugmented QIN-noneq ($0.058022$) show no statistical difference ($p=0.1066$). Exact equivariance thus ensures orbit invariance and retains a modest edge over augmentation, while requiring 67,824 hypernetwork parameters versus 46,854 for MPNN.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Local trace-distance error on heterogeneous six-spin rings across original held-out ($n=80$, filled circles) and independent confirmation cohorts ($n=80$, open squares). Panel~(a) displays the training-gauge regime; panel~(b) displays equivalent systems under random sitewise $SO(3)$ rotations. Exact equivariance keeps GQIN invariant across gauges, while augmentation recovers most of the non-equivariant degradation with a 4.73\% confirmation gap remaining.}
+\label{fig:gauge}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Independent 80-System Confirmation Cohort (Mean Local Trace Distance; System-Paired 95\% Bootstrap CIs vs. GQIN)}
+\label{tab:confirm}
+\centering\footnotesize
+\begin{tabular}{lrrrl}
+\toprule
+Predictor & Original Gauge & Random Gauge & Random-Gauge Diff. vs. GQIN & 95\% Bootstrap CI \\
+\midrule
+GQIN & 0.057837 & 0.057837 & --- & --- \\
+QIN-noneq & 0.058022 & 0.178331 & 0.120494 & $[0.113770,\ 0.127178]$ \\
+QIN-noneq+aug (gauge-augmented) & 0.061171 & 0.060711 & 0.002874 & $[0.002452,\ 0.003295]$ \\
+CanonGNN & 0.085260 & 0.085260 & 0.027423 & $[0.025595,\ 0.029346]$ \\
+Ordinary MPNN & 0.088741 & 0.350046 & 0.292208 & $[0.271414,\ 0.314690]$ \\
+GQIN-noT (no link transport) & 0.094233 & 0.094233 & 0.036395 & $[0.033941,\ 0.038937]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Loop Holonomy Flux Sweep and Staged OpenQASM~3.0 Aer Survival}
+As displayed in Figure~\ref{fig:flux}(a), sweeping the gauge-invariant loop flux $\varphi\in[0,\pi]$ across 10 independent six-spin ring families separates link-information access from coordinate invariance. The exact Lindblad trajectory shifts by $0.06162$ at $\varphi=\pi$ relative to $\varphi=0$. Link-aware GQIN captures $71.5\%$ of that shift ($0.04405$, compared with $0.03685$ for CanonGNN), underestimating the full amplitude. Transport-free GQIN-noT yields zero response across every angle per Proposition~\ref{prop:flux}. That blind spot causes a persistent $29.0\%$--$30.4\%$ error penalty ($0.07829$--$0.07955$ versus $0.05493$--$0.05562$ for GQIN, Holm $p=0.0005$).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{Loop-holonomy flux response and staged OpenQASM~3.0 noisy survival. Panel~(a): $N=6$ Lindblad trajectory shift relative to $\varphi=0$, showing GQIN tracking 71.5\% of the exact shift at $\varphi=\pi$ versus zero response for transport-free GQIN-noT (Proposition~\ref{prop:flux}). Panel~(b): staged Qiskit Aer density-matrix holonomy survival and global state fidelity (\texttt{hardware\_executed = false}) for transpiled OpenQASM~3.0 ring circuits ($N=4,6$) targeting \texttt{iqm:garnet} and \texttt{rigetti:cepheus-1-108q} across $p_{2Q}\in\{0.002,0.005,0.010\}$.}
+\label{fig:flux}
+\end{figure*}
+
+Complementing the Lindblad flux sweep, Table~\ref{tab:openqasm} and Figure~\ref{fig:flux}(b) report the staged OpenQASM~3.0 multi-qubit ring-holonomy bundle (\texttt{hardware\_executed = false}). Embedding $N=4$ and $N=6$ rings onto native $2\times 2$ and $2\times 3$ plaquettes removes routing SWAPs on both \texttt{iqm:garnet} and \texttt{rigetti:cepheus-1-108q}. The compiled circuits use 24 CZ gates for $N=4$ and 36 CZ gates for $N=6$, with total depth~40 (Garnet) or~42 (Cepheus) and constant two-qubit CZ depth~12 independent of ring size. Under Qiskit Aer density-matrix noise, the ideal holonomy response ($0.1626$ at $N=4$; $0.1001$ at $N=6$) keeps $96.1\%$ visibility at $p_{2Q}=0.002$, $90.4\%$--$90.6\%$ at $p_{2Q}=0.005$, and $81.8\%$--$82.0\%$ at $p_{2Q}=0.010$. Because single-site holonomy witnesses probe constant-depth local light cones ($d_{2Q}=12$), holonomy survival stays flat from $N=4$ to $N=6$. Over that same step, global many-body state fidelity falls from $0.7614$ to $0.6622$ on Garnet at $p_{2Q}=0.010$.
+
+\begin{table*}[ht!]
+\caption{Staged OpenQASM~3.0 Multi-Qubit Ring Holonomy Bundle Under Qiskit Aer Density-Matrix Noise (\texttt{hardware\_executed = false})}
+\label{tab:openqasm}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Target Backend & $N$ & CZ & 1Q & Depth ($d_{2Q}$) & Ideal $\Delta_{\mathrm{hol}}(\pi)$ & Surv.\ ($0.2\%$) & Surv.\ ($0.5\%$) & Surv.\ ($1.0\%$) & Fid.\ ($1.0\%$) \\
+\midrule
+\texttt{iqm:garnet} & 4 & 24 & 92 & 40 (12) & 0.1626 & 96.1\% & 90.5\% & 81.9\% & 0.7614 \\
+\texttt{iqm:garnet} & 6 & 36 & 138 & 40 (12) & 0.1001 & 96.1\% & 90.4\% & 81.8\% & 0.6622 \\
+\texttt{rigetti:cepheus-1-108q} & 4 & 24 & 94 & 42 (12) & 0.1626 & 96.1\% & 90.6\% & 82.0\% & 0.7692 \\
+\texttt{rigetti:cepheus-1-108q} & 6 & 36 & 141 & 42 (12) & 0.1001 & 96.1\% & 90.6\% & 82.0\% & 0.6585 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Transient Skill and High-Entanglement Dissipation Stress Test}
+As shown in Figure~\ref{fig:transfer}(a), early-window transient skill $\mathcal S_{\mathrm{trans}}$ ($t\le 5$, Equation~\eqref{eq:skill}) confirms genuine dynamics prediction rather than steady-state memorization. GQIN retains $0.6602$ skill under both original and random gauges. By contrast, QIN-noneq drops from $0.6593$ to $0.0832$, MPNN drops from $0.4416$ to $-0.5165$, and MeanField scores $-0.0353$. On the exploratory 10-system eight-spin cohort, GQIN achieves $0.05539$ trace distance, compared with $0.05648$ for QIN-noneq, $0.08378$ for CanonGNN, $0.08839$ for MPNN, and $0.22379$ for MeanField.
+
+To expose where the single-site local-collision closure breaks down, Figure~\ref{fig:transfer}(b) tests exact $N=8$ Lindblad dynamics across three damping regimes. Under strong dissipation ($\gamma_i\in[0.25,0.45]$), fast local mixing damps intersite correlations. GQIN reaches $0.0414$ trace distance, matching $\chi=8$ MPDO ($0.0415$) while trailing $\chi=16$ ($0.0098$) and $\chi=32$ ($0.0035$). Under nominal training dissipation ($\gamma_i\in[0.05,0.30]$), GQIN records $0.0510$, beating $\chi=8$ MPDO ($0.1011$) and MeanField ($0.2213$) while trailing $\chi=16$ ($0.0269$) and $\chi=32$ ($0.0167$). Under weak dissipation ($\gamma_i\in[0.005,0.020]$), sustained coherent entanglement inflates omitted correlations $\chi_{ij}$ in Equation~\eqref{eq:marginal}. As a result, GQIN error rises 2.4-fold to $0.1215$ at $N=8$ (and $0.2433$ at $N=12$ versus $\chi=48$ MPDO). Weak dissipation also stresses low-bond tensor networks sharply. At $N=8$, $\chi=8$ MPDO breaks down to $0.7824$ (trace drift $1.01$, two-site negativity $31.3$), and $\chi=16$ MPDO degrades to $0.1628$ (trace drift $0.95$, negativity $0.91$). That leaves only $\chi=32$ MPDO ($0.1009$, trace drift $0.86$, 985~ms) ahead of GQIN ($0.1215$, zero invalidity, 25~ms).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig7.pdf}
+\caption{Early-window transient skill and high-entanglement dissipation stress test. Panel~(a): transient predictive skill $\mathcal S_{\mathrm{trans}}$ ($t\le 5$) on heterogeneous six-spin rings relative to the exact steady-state reference (dashed line at 0.0), showing invariant 0.6602 skill for GQIN across gauges. Panel~(b): exact $N=8$ Lindblad trace distance across strong ($\gamma\in[0.25,0.45]$), nominal ($\gamma\in[0.05,0.30]$), and weak-dissipation high-entanglement ($\gamma\in[0.005,0.020]$) regimes, documenting the 2.4-fold closure-floor jump of GQIN (0.0510 to 0.1215) alongside truncation breakdown of low-$\chi$ MPDOs.}
+\label{fig:transfer}
+\end{figure*}
+
+\subsection{Large-Scale Ring Scaling ($N=6$--$20$): MPDO vs. GQIN}
+As reported in Table~\ref{tab:ringscaling} and Figure~\ref{fig:ringscaling}, the full scaling benchmark spans $N=6$ to $N=20$. That upper size reaches $4^{20}\approx 1.10\times 10^{12}$ density-matrix entries, which would need 17.6~TB in complex128 full-space storage. Across all eight ring sizes, Pauli-transfer-matrix versus explicit Kraus checks verify GQIN CPTP consistency to machine precision ($5.55\times 10^{-16}$ to $7.77\times 10^{-16}$). Random-gauge tests (20 rings $\times$ 8 gauges per size) keep GQIN equivariance residuals at $1.89\times 10^{-15}$--$2.62\times 10^{-15}$ mean (maximum $6.89\times 10^{-15}$ at $N=20$) with zero invalid states. Over the same span, non-equivariant CPTP QIN-noneq loses gauge consistency ($0.398$--$0.472$ equivariance error, random-gauge trace distance $0.186$--$0.240$). Unconstrained MPNN degrades to $1.2294$ equivariance error at $N=20$, producing $20.6\%$--$25.4\%$ invalid random-gauge states and single-site negative eigenvalues down to $-4.051$.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=\textwidth]{fig8.pdf}
+\caption{Large-scale ring-scaling comparison ($N\in\{6,8,10,12,14,16,18,20\}$) between GQIN, folded-ring MPDO ($\chi\in\{8,16,32\}$), unconstrained GNNs, CPTP-only GNNs, and MeanField. Panel~(a): random-gauge local trace distance against exact Lindblad evolution ($N=6,8$, green band) and $\chi=32$ MPDO reference ($N=10$--$20$, $\chi_{32\to 48}\le 0.0156$). Panel~(b): dedicated single-core CPU rollout latency ($T=40$ steps, log scale), showing 1,148--3,136$\times$ batched speedup for GQIN over $\chi=16,32$ MPDOs at $N=20$. Panel~(c): $N=20$ accuracy--latency--validity Pareto frontier contrasting zero-violation GQIN against trace-drifting MPDOs and invalid MPNN predictions. Panel~(d): local $SO(3)^N$ gauge-equivariance error (log scale) and $W_1(\pi)$ holonomy capture from $N=6$ to $N=20$.}
+\label{fig:ringscaling}
+\end{figure*}
+
+Head-to-head comparison against the folded-ring MPDO reveals a clear three-way Pareto structure in Figure~\ref{fig:ringscaling}(a)--(c). First, GQIN outperforms $\chi=8$ MPDO at every ring size $N=6$--$20$ ($0.0481$--$0.0717$ versus $0.0895$--$0.2367$ trace distance). GQIN also avoids the Hilbert--Schmidt SVD truncation artifacts of $\chi=8$ MPDO: global trace drift reaching $0.886$--$0.999$, single-site invalid Bloch states up to $8.32\%$, and two-site negative eigenvalues up to $-4.41$ at $N=16$ and $-0.0804$ at $N=20$. Second, higher-bond MPDOs ($\chi=16$ at $0.0126$--$0.0354$; $\chi=32$ reference at $0.0037$--$0.0121$ on exact $N=6,8$) clearly beat GQIN in raw accuracy by keeping multi-site correlations. However, those solvers require trace renormalization (global trace drift $0.8145$ for $\chi=16$ and $0.6551$ for $\chi=32$ at $N=20$) and scale superlinearly in single-core CPU latency. Log-log scaling slopes reach $1.26$, $1.54$, and $2.27$ for $\chi=8,16,32$, compared with $0.07$ single-trajectory and $0.54$ batched-16 for GQIN. At $N=20$, GQIN runs in $24.74$~ms single-trajectory ($2.10$~ms amortized over batch~16). That yields $53\times$--$266\times$ single-trajectory speedup ($629\times$--$3{,}136\times$ batched speedup) over $\chi=8,16,32$ MPDOs ($1{,}322.7$, $2{,}412.3$, and $6{,}591.2$~ms), while using less memory than $\chi=32$ MPDO ($274.5$~KB versus $484.3$~KB). Third, Figure~\ref{fig:ringscaling}(d) confirms that six-site-trained GQIN keeps clean gauge-invariant loop-holonomy tracking across all sizes ($68.1\%$ of exact shift at $N=6$, $77.6\%$ at $N=8$, and $57.4\%$ of $\chi=32$ shift at $N=20$). In contrast, GQIN-noT remains completely blind ($0.0\%$) at every size.
+
+\begin{table*}[ht!]
+\caption{Large-Scale Ring-Scaling Benchmark ($N\in\{6,8,12,16,20\}$; Single-Core CPU Latency, Random-Gauge Accuracy, Validity, and $W_1$ Capture)}
+\label{tab:ringscaling}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Model & $N\!=\!6$ & $N\!=\!8$ & $N\!=\!12$ & $N\!=\!16$ & $N\!=\!20$ & Tr Dev & Neg.\ $\lambda$ & Equiv.\ & $W_1$ Cap.\ & CPU ms & RAM KB \\
+\midrule
+MPDO ($\chi=32$, Ref.) & 0.0037 & 0.0121 & Ref.\ & Ref.\ & Ref.\ & 0.6551 & $2.0\times 10^{-16}$ & --- & 100.0\% & 6,591.2 & 484.3 \\
+MPDO ($\chi=16$) & 0.0126 & 0.0264 & 0.0211 & 0.0289 & 0.0354 & 0.8145 & $2.0\times 10^{-16}$ & $1.66\times 10^{-13}$ & 125.1\% & 2,412.3 & 132.3 \\
+MPDO ($\chi=8$) & 0.1263 & 0.0895 & 0.0897 & 0.2367 & 0.1341 & 0.9989 & 0.0804 (2s) & --- & 120.7\% & 1,322.7 & 34.3 \\
+GQIN (CPTP+Gauge) & 0.0667 & 0.0481 & 0.0667 & 0.0668 & 0.0717 & 0.0000 & 0.0000 & $2.62\times 10^{-15}$ & 57.4\% & 24.7 / 2.10\textsuperscript{a} & 274.5 \\
+GQIN-noT (no link) & 0.0873 & 0.0917 & 0.1056 & 0.1031 & 0.1081 & 0.0000 & 0.0000 & $2.00\times 10^{-15}$ & 0.0\% & 32.9 / 2.44\textsuperscript{a} & 265.5 \\
+QIN-noneq (CPTP) & 0.2182 & 0.1858 & 0.2159 & 0.2286 & 0.2231 & 0.0000 & 0.0000 & 0.4717 & 40.9\% & 23.8 / 2.02\textsuperscript{a} & 280.5 \\
+CanonGNN (unconst.) & 0.0882 & 0.0764 & 0.0969 & 0.0973 & 0.1025 & 0.0000 & 0.0000\textsuperscript{b} & $1.34\times 10^{-15}$ & 41.3\% & 15.4 / 1.70\textsuperscript{a} & 190.2 \\
+MPNN (unconst.) & 0.4048 & 0.4480 & 0.4689 & 0.4752 & 0.4104 & 0.0000 & 2.9074 (1s) & 1.2294 & 121.6\%\textsuperscript{c} & 12.4 / 1.67\textsuperscript{a} & 202.2 \\
+MeanField (RK4) & 0.2649 & 0.2165 & 0.2282 & 0.2268 & 0.2307 & 0.0000 & 0.0000 & $1.62\times 10^{-15}$ & 29.7\% & 390.2 / 19.97\textsuperscript{a} & 9.6 \\
+\bottomrule
+\multicolumn{12}{p{0.96\textwidth}}{\footnotesize Note: Columns 2--6 report random-gauge trace distance ($N=6,8$ vs.\ exact Lindblad; $N=12,16,20$ vs.\ $\chi=32$ MPDO, $\chi_{32\to 48}\le 0.0156$). Columns 7--12 report $N=20$ metrics. \textsuperscript{a}Single-trajectory / batch-16 amortized ms. \textsuperscript{b}CanonGNN reaches 0.0213 at $N=12$. \textsuperscript{c}Unphysical.}
+\end{tabular}
+\end{table*}
+
+\section{Scope, Assumptions, and Validity Boundaries}\label{sec:boundaries}
+
+All conclusions of this study are bounded by the structural assumptions and experimental conditions listed in Table~\ref{tab:boundaries}. Physically, single-site density fields omit bipartite correlations $\chi_{ij}$ in Equation~\eqref{eq:marginal}. CPTP collision channels guarantee single-site positivity (Proposition~\ref{prop:valid}), yet cannot match correlated $\chi=16,32$ MPDO accuracy in coherent or weakly damped regimes where $\chi_{ij}$ grows large (Figure~\ref{fig:transfer}(b)). Methodologically, the fixed-Hamiltonian and heterogeneous campaigns differ in Hamiltonian normalization (Pauli versus spin operators), parameter budgets (416 versus 67,824 parameters), and model conditioning. Cross-campaign contrasts therefore reflect separate regimes rather than one controlled ablation. Within the heterogeneous study, canonical frame construction in Equation~\eqref{eq:frame} requires nondegenerate transverse fields ($\|\mathbf u_i\|_2>0$), and near-singular inputs are clamped numerically without a separate covariant fallback. At $N\in\{10,\dots,20\}$, exact $4^N$ Lindblad ground truth is computationally out of reach. Accuracy evaluations therefore use $\chi=32$ MPDO references whose verified $\chi=32\to 48$ margins ($0.0067$--$0.0156$) stay well below GQIN errors ($0.061$--$0.072$), though they do not replace exact full-space diagonalization. Moreover, both \texttt{FakeLagosV2} and the staged OpenQASM~3.0 \texttt{iqm:garnet}/\texttt{rigetti:cepheus-1-108q} tests rely on Qiskit Aer density-matrix noise models (\texttt{hardware\_executed = false}) rather than physical QPU runs. Related graph-scattering channels~\cite{catalano2026} and programmable Lindbladian hardware~\cite{jing2026} pursue separate physical goals outside local marginal prediction. Analogous boundary studies---covering smoothing-aware cache admission~\cite{tuan2026slot}, support-adaptive summary communication under model heterogeneity~\cite{tuan2026fedpuc}, and structural failure limits of rigid priors~\cite{tuan2026retarded}---likewise favor testing structural invariants directly rather than generalizing from nominal accuracy alone.
+
+\begin{table*}[ht!]
+\caption{Consolidated Scope, Assumptions, and Validity Boundaries}
+\label{tab:boundaries}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{.21\textwidth}p{.36\textwidth}p{.35\textwidth}}
+\toprule
+Object / Finding & Established Scope Within Evaluated Study & Excluded Extrapolation \\
+\midrule
+CPTP local update (Proposition~\ref{prop:valid}) & Exact single-site positivity and unit trace on valid product inputs & Global $2^N$-dimensional CPTP map or reconstruction of missing $\chi_{ij}$ \\
+Fixed-system accuracy (Table~\ref{tab:p1main}) & Unmatched capacity (416 vs. 68.8k params) on fixed 6-spin XXZ and \texttt{FakeLagosV2} & Universal accuracy dominance or matched-budget optimality \\
+Canonical equivariance (Theorem~\ref{thm:equiv}) & Exact orbit invariance ($\le 6.89\times 10^{-15}$ across $N=6$--$20$) for $\|\mathbf u_i\|_2>0$ & Covariant fallback at singular frames or unseen Hamiltonian families \\
+Sensitivity certificate (Theorem~\ref{thm:lipschitz}) & Zero empirical violations; $L_{\mathrm{up}}\in[4.24,4.79]$ exceeds 1 on interacting QIN & Global rollout contraction proof at long horizons \\
+MPDO scaling ($N=6$--$20$, Table~\ref{tab:ringscaling}) & Exact ref.\ ($N=6,8$); $\chi=32$ MPDO ref.\ ($N=10$--$20$, $\chi_{32\to 48}\le 0.0156$) & Exact $4^{20}$ ground truth or dominance over high-$\chi$ tensor networks \\
+Weak-dissipation stress test (Figure~\ref{fig:transfer}) & Documents 2.4$\times$ GQIN error rise ($0.051\to 0.122$) at $\gamma\in[0.005,0.020]$ & Reliable single-site accuracy in near-unitary high-entanglement regimes \\
+OpenQASM~3.0 bundle (Table~\ref{tab:openqasm}) & 20 validated circuits on Garnet/Cepheus grids; Qiskit Aer noise (\texttt{hardware\_executed = false}) & Physical QPU execution, readout drift, or coherent crosstalk calibration \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Instrument--collision message passing with canonical local-frame transport establishes a mathematically consistent local surrogate family for interacting open spin dynamics. Quantum instruments and Stiefel-QR collision channels enforce single-site density-matrix validity by construction. Canonical frames and link rotations ensure exact $SU(2)/SO(3)$ gauge equivariance on nondegenerate systems, while sensitivity and holonomy bounds define propagation limits. Across fixed-Hamiltonian six-spin XXZ rings and simulated seven-qubit device-noise circuits, structural CPTP constraints yield compact models without beating wider graph baselines in fixed-frame accuracy. On heterogeneous spin rings under independent local rotations, exact equivariance prevents representation collapse where non-equivariant baselines fail. GQIN also retains a 4.73\% relative reduction over gauge augmentation on independent confirmation, maintains invariant transient skill, and tracks gauge-invariant loop holonomy. Scaling evaluation to $N=20$ spins against an exact-verified folded-ring MPDO solver places GQIN clearly on the accuracy--speed--validity frontier. GQIN beats $\chi=8$ MPDO in both accuracy and physical validity while running 1,148--3,136$\times$ faster in batched single-core CPU inference than $\chi=16,32$ MPDOs. Higher-bond MPDOs retain superior accuracy whenever multi-site entanglement dominates under weak dissipation. Together with the staged zero-SWAP OpenQASM~3.0 ring-holonomy bundle, these findings clarify where physical structure secures valid, coordinate-invariant dynamics and where many-body tensor-network solvers remain necessary.
+
+\section*{Declarations}
+Authors' contributions: Nguyen Minh Tuan led conceptualization, methodology, theoretical formulation, and supervision. Bui Phi Hung implemented software, MPDO and OpenQASM~3.0 numerical experiments, and data analysis. Huynh Trong Thua contributed methodology validation and manuscript preparation. Nguyen Hong Son contributed investigation, validation, and manuscript review.
+Availability of data and materials: All code, folded-ring MPDO benchmarks, OpenQASM~3.0 circuits, processed result tables, and figure scripts are publicly available at \url{https://github.com/Thien-y1502/gqin-instrument-collision-artifact}.
+Competing interests: The authors confirm no competing interests.
+Funding: Not applicable.
+Ethics approval and consent to participate: Not applicable.
+Acknowledgments: The authors thank the anonymous reviewers for constructive advice and helpful discussions.
+
+\begin{thebibliography}{99}
+
+\bibitem{lindblad1976} G. Lindblad, ``On the generators of quantum dynamical semigroups,'' Commun. Math. Phys., vol. 48, no. 2, pp. 119--130, Jun. 1976, doi: 10.1007/BF01608499.
+
+\bibitem{gks1976} V. Gorini, A. Kossakowski, and E. C. G. Sudarshan, ``Completely positive dynamical semigroups of N-level systems,'' J. Math. Phys., vol. 17, no. 5, pp. 821--825, May 1976, doi: 10.1063/1.522979.
+
+\bibitem{ciccarello2022} F. Ciccarello, S. Lorenzo, V. Giovannetti, and G. M. Palma, ``Quantum collision models: Open system dynamics from repeated interactions,'' Phys. Rep., vol. 954, pp. 1--70, Apr. 2022, doi: 10.1016/j.physrep.2022.01.001.
+
+\bibitem{ahmed2023} S. Ahmed, F. Quijandr\'{\i}a, and A. F. Kockum, ``Gradient-descent quantum process tomography by learning Kraus operators,'' Phys. Rev. Lett., vol. 130, no. 15, Art. no. 150402, Apr. 2023, doi: 10.1103/PhysRevLett.130.150402.
+
+\bibitem{wallace2025} S. Wallace, Y. Altmann, B. D. Gerardot, E. M. Gauger, and C. Bonato, ``Learning the dynamics of Markovian open quantum systems from experimental data,'' Phys. Rev. Res., vol. 7, no. 3, Art. no. 033217, Sep. 2025, doi: 10.1103/m66m-lnjh.
+
+\bibitem{xie2026} P. Xie, K. Wang, A. Mitra, Y. Zhu, X. Li, W. A. de Jong, and C. Yang, ``Predicting open quantum dynamics with data-informed quantum-classical dynamics,'' Phys. Rev. Lett., vol. 136, no. 1, Art. no. 010402, Jan. 2026, doi: 10.1103/7lsx-ssjl.
+
+\bibitem{chenkuo2025} C.-S. Chen and E.-J. Kuo, ``Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics,'' Phys. Rev. A, vol. 112, no. 4, Art. no. 042227, Oct. 2025, doi: 10.1103/gsxk-45mk.
+
+\bibitem{luo2021} D. Luo, G. Carleo, B. K. Clark, and J. Stokes, ``Gauge equivariant neural networks for quantum lattice gauge theories,'' Phys. Rev. Lett., vol. 127, no. 27, Art. no. 276402, Dec. 2021, doi: 10.1103/PhysRevLett.127.276402.
+
+\bibitem{favoni2022} M. Favoni, A. Ipp, D. I. M\"uller, and D. Schuh, ``Lattice gauge equivariant convolutional neural networks,'' Phys. Rev. Lett., vol. 128, no. 3, Art. no. 032003, Jan. 2022, doi: 10.1103/PhysRevLett.128.032003.
+
+\bibitem{rayat2026prb} A. Rayat and G.-W. Chern, ``Graph neural networks in the Wilson loop representation of Abelian lattice gauge theories,'' Phys. Rev. B, vol. 114, no. 18, Art. no. 185136, Nov. 2026, doi: 10.1103/9lf3-7p6p.
+
+\bibitem{verstraete2004} F. Verstraete, J. J. Garc\'{\i}a-Ripoll, and J. I. Cirac, ``Matrix product density operators: Simulation of finite-temperature and dissipative systems,'' Phys. Rev. Lett., vol. 93, no. 20, Art. no. 207204, Nov. 2004, doi: 10.1103/PhysRevLett.93.207204.
+
+\bibitem{zwolak2004} M. Zwolak and G. Vidal, ``Mixed-state dynamics in one-dimensional quantum lattice systems: A time-dependent superoperator renormalization algorithm,'' Phys. Rev. Lett., vol. 93, no. 20, Art. no. 207205, Nov. 2004, doi: 10.1103/PhysRevLett.93.207205.
+
+\bibitem{biswas2026} S. Biswas and E. Paspalakis, ``Learning and inverting driven open quantum systems via physics-informed neural networks,'' Mach. Learn.: Sci. Technol., vol. 7, no. 2, Art. no. 025022, 2026, doi: 10.1088/2632-2153/ae4b84.
+
+\bibitem{cemin2024} G. Cemin, M. Cech, E. Weiss, S. Soltan, D. Braun, I. Lesanovsky, and F. Carollo, ``Machine learning of reduced quantum channels on noisy intermediate-scale quantum devices,'' Phys. Rev. A, vol. 110, no. 5, Art. no. 052418, Nov. 2024, doi: 10.1103/PhysRevA.110.052418.
+
+\bibitem{ilin2024} Y. Ilin and I. Arad, ``Learning a quantum channel from its steady-state,'' New J. Phys., vol. 26, no. 7, Art. no. 073003, Jul. 2024, doi: 10.1088/1367-2630/ad5464.
+
+\bibitem{belov2026} M. G. Belov, V. V. Dubov, V. K. Ivanov, A. Y. Maslov, O. V. Proshina, and V. G. Malyshkin, ``Semidefinite programming for quantum channel learning,'' Phys. Rev. E, vol. 114, no. 3, Art. no. 035302, Sep. 2026, doi: 10.1103/kdl5-smrh.
+
+\bibitem{liu2026global} Z. Liu and D. S. Wild, ``Efficiently learning global quantum channels with local tomography,'' PRX Quantum, vol. 7, no. 4, Art. no. 043015, 2026, doi: 10.1103/51mt-ghpn.
+
+\bibitem{lin2024} J. Lin, D. Luo, X. Yao, and P. E. Shanahan, ``Real-time dynamics of the Schwinger model as an open quantum system with Neural Density Operators,'' J. High Energy Phys., vol. 2024, no. 6, Art. no. 211, Jun. 2024, doi: 10.1007/JHEP06(2024)211.
+
+\bibitem{mellak2024} J. Mellak, E. Arrigoni, and W. von der Linden, ``Deep neural networks as variational solutions for correlated open quantum systems,'' Commun. Phys., vol. 7, no. 1, Art. no. 268, Aug. 2024, doi: 10.1038/s42005-024-01757-9.
+
+\bibitem{cao2026} L. Cao et al., ``Simulating non-Markovian open quantum dynamics with neural quantum states,'' Phys. Rev. B, vol. 113, no. 14, Art. no. L140301, Apr. 2026, doi: 10.1103/f6dt-qxvr.
+
+\bibitem{liu2026parent} Y. Liu, A. Ruiz-de-Alarc\'on, G. Styliaris, X.-Q. Sun, D. P\'erez-Garc\'{\i}a, and J. I. Cirac, ``Parent Lindbladians for matrix product density operators,'' Phys. Rev. Res., vol. 8, no. 1, Art. no. 013210, 2026, doi: 10.1103/1qyd-59z7.
+
+\bibitem{stucchi2026} G. Stucchi, J. I. Cirac, R. Trivedi, and G. Styliaris, ``Structure and classification of matrix product quantum channels,'' Phys. Rev. Lett., vol. 137, no. 12, Art. no. 120401, Sep. 2026, doi: 10.1103/4216-bgrp.
+
+\bibitem{nguyen2024eqnn} Q. T. Nguyen et al., ``Theory for equivariant quantum neural networks,'' PRX Quantum, vol. 5, no. 2, Art. no. 020328, May 2024, doi: 10.1103/PRXQuantum.5.020328.
+
+\bibitem{rudnicki2026} \L. Rudnicki, A. B. Klimov, A. Mu\~noz, G. Leuchs, and L. L. S\'anchez-Soto, ``SU(2)-covariant quantum channels,'' Symmetry, vol. 18, no. 7, Art. no. 1146, Jul. 2026, doi: 10.3390/sym18071146.
+
+\bibitem{kaba2023} S.-O. Kaba, A. K. Mondal, Y. Zhang, Y. Bengio, and S. Ravanbakhsh, ``Equivariance with learned canonicalization functions,'' in Proc. 40th Int. Conf. Mach. Learn. (ICML), PMLR, vol. 202, pp. 15546--15566, 2023. [Online]. Available: \url{https://proceedings.mlr.press/v202/kaba23a.html}
+
+\bibitem{chen2026noise} E. H. Chen et al., ``Disambiguating Pauli noise in quantum computers,'' PRX Quantum, vol. 7, no. 3, Art. no. 033045, 2026, doi: 10.1103/69wc-gzl6.
+
+\bibitem{raissi2019} M. Raissi, P. Perdikaris, and G. E. Karniadakis, ``Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,'' J. Comput. Phys., vol. 378, pp. 686--707, Feb. 2019, doi: 10.1016/j.jcp.2018.10.045.
+
+\bibitem{tuanthua2026} Nguyen Minh Tuan and H. T. Thua, ``On implementing Hirota bilinear neural network method and physic-informed of a new fourth-order nonlinear (3+1)-dimensional Ablowitz--Kaup--Newell--Segur equation,'' J. Comput. Math. Data Sci., vol. 21, Art. no. 100138, 2026, doi: 10.1016/j.jcmds.2026.100138.
+
+\bibitem{tuan2025zamp} Nguyen Minh Tuan and P. Meesad, ``New solutions of sixth-order Benney--Luke equation using bilinear neural network method,'' Z. Angew. Math. Phys., vol. 76, no. 4, Art. no. 133, Aug. 2025, doi: 10.1007/s00033-025-02516-8.
+
+\bibitem{tuan2025ijtp} Nguyen Minh Tuan, ``A novel softmax building method for finding solutions of Benney-Luke equation,'' Int. J. Theor. Phys., vol. 64, no. 5, Art. no. 145, May 2025, doi: 10.1007/s10773-025-06002-9.
+
+\bibitem{choi2022} M. Choi, D. Flam-Shepherd, T. H. Kyaw, and A. Aspuru-Guzik, ``Learning quantum dynamics with latent neural ordinary differential equations,'' Phys. Rev. A, vol. 105, no. 4, Art. no. 042403, Apr. 2022, doi: 10.1103/PhysRevA.105.042403.
+
+\bibitem{schorling2026} L. Schorling et al., ``Metalearning characteristics and dynamics of quantum systems,'' Phys. Rev. Res., vol. 8, no. 3, Art. no. 033248, 2026, doi: 10.1103/6m8t-r5qk.
+
+\bibitem{vaidh2026} P. Vaidhyanathan, F. Marquardt, M. T. Mitchison, and N. Ares, ``Quantum feedback control with a transformer neural network architecture,'' Phys. Rev. Res., vol. 8, no. 1, Art. no. L012043, 2026, doi: 10.1103/m429-jy1j.
+
+\bibitem{jerbi2026} S. Jerbi, J. Gibbs, M. S. Rudolph, M. C. Caro, P. J. Coles, H.-Y. Huang, and Z. Holmes, ``Power and limitations of learning quantum dynamics incoherently,'' Phys. Rev. Res., vol. 8, no. 2, Art. no. 023141, 2026, doi: 10.1103/s5xy-lk91.
+
+\bibitem{kato2026} J. Kato, K. Wada, K. Ito, and N. Yamamoto, ``Exponentially accurate open quantum simulation via randomized dissipation with minimal ancilla,'' PRX Quantum, vol. 7, no. 3, Art. no. 033046, 2026, doi: 10.1103/91yq-swlv.
+
+\bibitem{huang2025} J.-C. Huang, H.-E. Li, Y.-C. Wang, G.-Z. Zhang, J. Li, and H.-S. Hu, ``Towards robust variational quantum simulation of Lindblad dynamics via stochastic Magnus expansion,'' PRX Quantum, vol. 6, no. 4, Art. no. 040312, Oct. 2025, doi: 10.1103/yyln-q22s.
+
+\bibitem{attal2012} S. Attal, F. Petruccione, C. Sabot, and I. Sinayskiy, ``Open quantum random walks,'' J. Stat. Phys., vol. 147, no. 4, pp. 832--852, May 2012, doi: 10.1007/s10955-012-0491-0.
+
+\bibitem{catalano2026} G. Catalano, F. Kianvash, and V. Giovannetti, ``Quantum channels on graphs: A resonant tunneling perspective,'' Phys. Rev. Lett., vol. 137, no. 14, Art. no. 140202, Oct. 2026, doi: 10.1103/21c5-cvnn.
+
+\bibitem{jing2026} M. Jing, M. Guo, L. Zhu, H. Yao, and X. Wang, ``Programmable open quantum systems,'' Phys. Rev. Lett., vol. 137, no. 4, Art. no. 040403, Jul. 2026, doi: 10.1103/yqlr-2dhr.
+
+\bibitem{tuan2026slot} N. M. Tuan, P. Meesad, B. P. Hung, and M. Maliyaem, ``SLOT-GUARD-LRU: A Smoothing-Aware Page Replacement Policy for Heterogeneous Slot-Based Caches,'' Lecture Notes in Networks and Systems, pp. 88--98, 2026, doi: \url{10.1007/978-3-032-28048-0_9}.
+
+\bibitem{tuan2026fedpuc} N. M. Tuan and B. P. Hung, ``FedPUC: Support-Adaptive Perturbed Summary Communication for Model-Heterogeneous Federated Learning,'' 2026 10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC), pp. 798--803, 2026, doi: 10.1109/i-smac70384.2026.11747489.
+
+\bibitem{tuan2026retarded} N. M. Tuan and B. P. Hung, ``Failure boundaries of a rigid wave prior in operator learning: a controlled study of retarded--dispersion attention,'' Machine Learning for Computational Science and Engineering, vol. 2, no. 2, p. 65, 2026, doi: 10.1007/s44379-026-00111-w.
+
+\end{thebibliography}
+
+\end{document}

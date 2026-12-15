@@ -18,6 +18,17 @@ Reproducibility code, verified experimental data, folded-ring MPDO tensor-networ
 - `figures_studio/` — Earlier standalone figure studio archive.
 - `requirements.txt`, `SHA256SUMS.txt`, `CITATION.cff`, `.zenodo.json` — Dependencies, integrity manifests, and archival metadata.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+To run a lightweight CPU-only `scikit-learn` companion pipeline — simulating exact open spin-ring Lindblad dynamics in pure NumPy, training and comparing `Gauge-CPTP-Ridge` and `Gauge-CPTP-MLP` (with Stiefel-QR CPTP Kraus projection, zero negative eigenvalues, and machine-precision $SO(3)$ gauge equivariance) against an unconstrained `MLPRegressor`, and auditing all archived $N=6\dots 20$ MPDO/GQIN benchmark CSVs without installing PyTorch or QuTiP:
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
+Verified summary JSON and diagnostic figures are written to `outputs_cpu/`. All original PyTorch GQIN/MPDO training code (`q1_upgrade/code/`, `reproducibility/`) and archived results remain intact for full provenance.
+
 ## Reproducing the Q1 Upgrade
 
 ```bash
