@@ -27,27 +27,35 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-import torch
-
-# Strictly enforce CPU-only execution
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
-torch.set_num_threads(min(8, os.cpu_count() or 4))
 
 ROOT = Path(__file__).resolve().parents[1]
-REPRO_DIR = ROOT / "reproducibility" / "P1P3_merged_GQIN"
-P3_CODE_DIR = REPRO_DIR / "P3" / "code"
-P3_RUN_DIR = REPRO_DIR / "P3" / "results" / "run"
-P3_CONFIRM_DIR = REPRO_DIR / "P3" / "results" / "confirm"
-P1_ANALYSIS_DIR = REPRO_DIR / "P1" / "results" / "analysis"
 
-RESULTS_DIR = ROOT / "experiments" / "results"
-CKPT_DIR = RESULTS_DIR / "checkpoints_cpu"
+try:
+    import torch
+    HAS_TORCH = True
+except ImportError:
+    torch = None
+    HAS_TORCH = False
 
-sys.path.insert(0, str(P3_CODE_DIR))
-import p3gqin as p3  # noqa: E402
+if HAS_TORCH:
+    # Strictly enforce CPU-only execution
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    torch.set_num_threads(min(8, os.cpu_count() or 4))
 
-# Force p3gqin module to CPU strictly
-p3.DEV = torch.device("cpu")
+    REPRO_DIR = ROOT / "reproducibility" / "P1P3_merged_GQIN"
+    P3_CODE_DIR = REPRO_DIR / "P3" / "code"
+    P3_RUN_DIR = REPRO_DIR / "P3" / "results" / "run"
+    P3_CONFIRM_DIR = REPRO_DIR / "P3" / "results" / "confirm"
+    P1_ANALYSIS_DIR = REPRO_DIR / "P1" / "results" / "analysis"
+
+    RESULTS_DIR = ROOT / "experiments" / "results"
+    CKPT_DIR = RESULTS_DIR / "checkpoints_cpu"
+
+    sys.path.insert(0, str(P3_CODE_DIR))
+    import p3gqin as p3  # noqa: E402
+
+    # Force p3gqin module to CPU strictly
+    p3.DEV = torch.device("cpu")
 
 
 def sha256_file(path: Path) -> str:
@@ -457,4 +465,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if not HAS_TORCH:
+        print("PyTorch not installed; running pure-CPU NumPy/SciPy/scikit-learn companion pipeline.", flush=True)
+        sys.path.insert(0, str(ROOT))
+        import run_sklearn_repro
+        run_sklearn_repro.main()
+    else:
+        main()

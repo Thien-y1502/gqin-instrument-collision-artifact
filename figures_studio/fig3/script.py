@@ -9,7 +9,7 @@ from matplotlib.ticker import NullFormatter
 
 OUT = Path(__file__).resolve().parent
 PAPER_DIR = OUT.parents[1]
-OVERLEAF_PDF = PAPER_DIR / "overleaf_package" / "fig3.pdf"
+OVERLEAF_PDF = PAPER_DIR / "paper" / "fig3.pdf"
 
 for cand in (OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"):
     if (cand / "q1_figure_kit.py").is_file():
@@ -18,6 +18,7 @@ for cand in (OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"):
 import q1_figure_kit as qk
 
 qk.apply_style(preset="ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.5)
+plt.rcParams["savefig.bbox"] = "standard"
 OI = qk.OI
 
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
@@ -97,9 +98,9 @@ for idx, (task, title, ylim) in enumerate(panels):
         qk.add_clean_lateral_callout(
             ax,
             xy=(node_xp, float(r_node["extrap_td"])),
-            xytext=(128000, 0.0535),
+            xytext=(92000, 0.0495),
             text="NODE-MPNN\n$D = 0.0548$",
-            color=OI["black"], side="right", ha="left", shrinkB=7.0, fontsize=8.5, bold=False,
+            color=OI["black"], side="left", ha="right", shrinkB=7.0, fontsize=8.5, bold=False,
         )
 
     ax.set_xscale("log")
@@ -119,4 +120,6 @@ qk.export_figure(
     source_csvs=[OUT / "plot_data.csv"], preset="ieee_journal", dpi=600,
     notes="V2 IEEE STIX figure for parameter count vs. extrapolation error on XXZ and FakeLagosV2.",
 )
+fig.savefig(OUT / "fig3.pdf", dpi=600, bbox_inches=None)
+fig.savefig(OVERLEAF_PDF, dpi=600, bbox_inches=None)
 print("Generated V2 fig3")
